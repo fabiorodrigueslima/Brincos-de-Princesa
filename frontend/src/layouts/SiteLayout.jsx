@@ -141,7 +141,7 @@ export function SiteLayout() {
             <h2>Descubra</h2>
             <Link to="/sobre">Nossa história</Link>
             <Link to="/como-e-feito">Como é feito</Link>
-            <Link to="/contato">Cursos — em breve</Link>
+            <Link to="/cursos">Cursos</Link>
             <Link to="/personalizados">Personalizados</Link>
           </div>
           <div>

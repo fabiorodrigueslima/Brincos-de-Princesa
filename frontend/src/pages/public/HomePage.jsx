@@ -21,7 +21,12 @@ const processSteps = [
   "Montagem",
   "Biojoia",
 ];
-const categories = ["Brincos", "Anéis", "Colares", "Pulseiras"];
+const categories = [
+  ["/brincos", "Brincos"],
+  ["/aneis", "Anéis"],
+  ["/colares", "Colares"],
+  ["/pulseiras", "Pulseiras"],
+];
 
 export function HomePage() {
   const [newProducts, setNewProducts] = useState([]);
@@ -131,14 +136,14 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Encontre sua peça"
             title="Escolha pelo que acompanha você"
-            text="As categorias comerciais serão conectadas aos filtros do catálogo na próxima etapa."
+            text="Brincos, anéis, colares e pulseiras feitos à mão, para cada estilo e ocasião."
           />
           <div className="category-links">
-            {categories.map((category, index) => (
+            {categories.map(([to, category], index) => (
               <Link
-                key={category}
-                to="/loja"
-                aria-label={`Explorar o catálogo de ${category}`}
+                key={to}
+                to={to}
+                aria-label={`Explorar ${category}`}
               >
                 <span>0{index + 1}</span>
                 <strong>{category}</strong>
@@ -223,8 +228,8 @@ export function HomePage() {
             Em breve, a Brinco de Princesa também abrirá espaço para
             compartilhar processos, técnicas e experiências através de cursos.
           </p>
-          <Link className="button button-light" to="/contato">
-            Cursos — em breve
+          <Link className="button button-light" to="/cursos">
+            Conheça os cursos
           </Link>
         </div>
       </section>
