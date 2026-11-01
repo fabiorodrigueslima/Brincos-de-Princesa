@@ -2726,3 +2726,229 @@ p.admin-alert {
     height: 3.9rem;
   }
 }
+
+/* Painel: cadastro e edição de peças (situação, fotos, variações). */
+.admin-create {
+  max-width: 46rem;
+}
+.admin-create > summary {
+  display: inline-flex;
+  padding: 0.7rem 1.2rem;
+  border: 1px dashed var(--gold);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.admin-create > summary::-webkit-details-marker {
+  display: none;
+}
+.admin-create[open] > summary {
+  margin-bottom: 1rem;
+}
+.admin-shell .checkout-form small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.admin-status {
+  justify-self: start;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.admin-status-active {
+  background: #e3f3e8;
+  color: #1d6b3a;
+}
+.admin-status-draft {
+  background: var(--cream);
+  color: var(--gold-readable);
+}
+.admin-status-archived {
+  background: #eee;
+  color: #666;
+}
+.admin-edit {
+  justify-self: start;
+  margin-top: 0.4rem;
+  cursor: pointer;
+}
+.admin-back {
+  justify-self: start;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--wine);
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin-editor {
+  display: grid;
+  gap: 1.25rem;
+}
+.admin-panel-section {
+  display: grid;
+  gap: 0.9rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border: 1px solid var(--beige);
+  border-radius: 1rem;
+  background: var(--white);
+}
+.admin-status-bar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.admin-status-bar > div:first-child {
+  display: grid;
+  gap: 0.4rem;
+}
+.admin-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: flex-end;
+}
+.admin-status-actions .button {
+  cursor: pointer;
+}
+.admin-status-message {
+  grid-column: 1 / -1;
+  color: var(--wine-dark);
+  font-weight: 600;
+}
+.admin-danger {
+  padding: 0.5rem 1rem;
+  border: 1px solid #d9a3a9;
+  border-radius: 999px;
+  background: var(--white);
+  color: #9b1c2a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-danger:hover {
+  background: #fbeff0;
+}
+.admin-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-images li {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.6rem;
+  border: 1px solid var(--beige);
+  border-radius: 0.8rem;
+  background: var(--ivory);
+}
+.admin-images img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: var(--cream);
+}
+.admin-images p {
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.admin-images div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.admin-images button:not(.admin-danger) {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.admin-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.admin-panel-section > form:not(.checkout-form) {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1px dashed var(--gold-light);
+  border-radius: 0.75rem;
+  background: var(--ivory);
+}
+.admin-panel-section > form:not(.checkout-form) label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.admin-panel-section > form:not(.checkout-form) label:has(> input[type="checkbox"]),
+.admin-check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-panel-section > form:not(.checkout-form) input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--gold-light);
+  border-radius: 0.5rem;
+  background: var(--white);
+  font-size: 0.9rem;
+}
+.admin-panel-section > form:not(.checkout-form) button {
+  justify-self: start;
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.admin-panel-section > form:not(.checkout-form) button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.admin-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--wine);
+}
+.admin-muted {
+  opacity: 0.7;
+}
+@media (max-width: 640px) {
+  .admin-status-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-status-actions {
+    justify-content: flex-start;
+  }
+}

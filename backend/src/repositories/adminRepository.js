@@ -16,6 +16,18 @@ export const adminRepository = {
     });
     return result.rows;
   },
+  async product(id) {
+    const product = await query({
+      text: `SELECT id,nome,slug,descricao,materiais,medidas,peso_gramas,cuidados,prazo_producao_dias,categoria_id,status,publicado_em,atualizado_em FROM app.produtos WHERE id=$1`,
+      values: [id],
+    });
+    if (!product.rowCount) throw new AppError(404, "PRODUCT_NOT_FOUND", "Produto não encontrado.");
+    const [variants, images] = await Promise.all([
+      query({ text: `SELECT id,nome,sku,preco,preco_promocional,estoque,estoque_reservado,ativa,atributos FROM app.produto_variantes WHERE produto_id=$1 ORDER BY id`, values: [id] }),
+      query({ text: `SELECT id,url,alt_text,principal,ordem FROM app.produto_imagens WHERE produto_id=$1 ORDER BY principal DESC,ordem,id`, values: [id] }),
+    ]);
+    return { ...product.rows[0], variants: variants.rows, images: images.rows };
+  },
   async createProduct(value) {
     // Product and its first variant are created together or not at all.
     return transaction(async (client) => {
@@ -299,6 +311,15 @@ export const adminRepository = {
         values: [productId, url, alt, mime ?? null, nextOrder.rows[0].ordem, primary, key],
       });
       return result.rows[0];
+    });
+  },
+  // Only one primary image per product: the previous one is unmarked in the same transaction.
+  async setPrimaryImage(id) {
+    return transaction(async (client) => {
+      const image = await client.query({ text: `SELECT produto_id FROM app.produto_imagens WHERE id=$1 FOR UPDATE`, values: [id] });
+      if (!image.rowCount) throw new AppError(404, "IMAGE_NOT_FOUND", "Imagem não encontrada.");
+      await client.query({ text: `UPDATE app.produto_imagens SET principal=(id=$1) WHERE produto_id=$2`, values: [id, image.rows[0].produto_id] });
+      return { id, principal: true };
     });
   },
   async findImage(id) {

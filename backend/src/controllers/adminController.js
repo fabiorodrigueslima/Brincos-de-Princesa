@@ -34,6 +34,9 @@ export async function dashboard(_req, res) {
 export async function products(req, res) {
   res.json({ data: await adminRepository.products(req.validated.query) });
 }
+export async function product(req, res) {
+  res.json({ data: await adminRepository.product(req.validated.params.id) });
+}
 export async function createProduct(req, res) {
   res.status(201).json({
     data: await audited(req, "PRODUCT_CREATE", "PRODUCT", () =>
@@ -197,6 +200,7 @@ export async function updateSettings(req, res) {
 }
 
 export async function uploadImage(req,res) { res.status(201).json({data:await audited(req,'IMAGE_UPLOAD','PRODUCT',()=>imageService.upload({...req.validated.query,mime:req.get('content-type'),buffer:req.body}))}); }
+export async function setPrimaryImage(req,res) { res.json({data:await audited(req,'IMAGE_SET_PRIMARY','PRODUCT',()=>adminRepository.setPrimaryImage(req.validated.params.id))}); }
 export async function deleteImage(req,res) { await audited(req,'IMAGE_DELETE','PRODUCT',()=>imageService.delete(req.validated.params.id));res.status(204).end(); }
 export async function paymentIncidents(req,res) { res.json({data:await adminRepository.paymentIncidents(req.validated.query)}); }
 export async function resolvePaymentIncident(req,res) { res.json({data:await audited(req,'PAYMENT_INCIDENT_RESOLVE','PAYMENT_INCIDENT',()=>adminRepository.resolvePaymentIncident(req.validated.params.id,req.validated.body.resolution,req.admin.admin_id))}); }

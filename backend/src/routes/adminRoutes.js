@@ -13,6 +13,8 @@ import {
   collections,
   courses,
   createProduct,
+  product,
+  setPrimaryImage,
   createVariant,
   dashboard,
   order,
@@ -74,6 +76,7 @@ adminRouter.get(
   validateRequest(adminListSchema, "query"),
   products,
 );
+adminRouter.get("/products/:id", validateRequest(idParamsSchema, "params"), product);
 adminRouter.post(
   "/products",
   requireCsrf,
@@ -133,6 +136,7 @@ adminRouter.post("/collections",requireCsrf,requireRole("OWNER","MANAGER"),valid
 adminRouter.put("/collections/:id",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),validateRequest(collectionSchema,"body"),updateCollection);
 adminRouter.delete("/collections/:id",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),deactivateCollection);
 adminRouter.post("/images",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(imageUploadQuerySchema,"query"),express.raw({type:["image/jpeg","image/png","image/webp"],limit:"4mb"}),uploadImage);
+adminRouter.post("/images/:id/primary",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),setPrimaryImage);
 adminRouter.delete("/images/:id",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),deleteImage);
 // Financial and personal-data queues: not available to the FULFILLMENT role.
 adminRouter.get("/payment-incidents",requireRole("OWNER","MANAGER"),validateRequest(incidentListSchema,"query"),paymentIncidents);
