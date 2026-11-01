@@ -34,11 +34,16 @@ import {
   deactivateCollection,
   uploadImage,
   deleteImage,
+  paymentIncidents,
+  resolvePaymentIncident,
+  privacyRequests,
+  updatePrivacyRequest,
 } from "../controllers/adminController.js";
 import {
   adminListSchema,
   idParamsSchema,
   productSchema,
+  productCreateSchema,
   settingSchema,
   statusSchema,
   stockSchema,
@@ -46,6 +51,10 @@ import {
   categorySchema,
   collectionSchema,
   imageUploadQuerySchema,
+  incidentListSchema,
+  incidentResolutionSchema,
+  privacyListSchema,
+  privacyStatusSchema,
 } from "../validators/adminValidators.js";
 
 export const adminRouter = Router();
@@ -69,7 +78,7 @@ adminRouter.post(
   "/products",
   requireCsrf,
   requireRole("OWNER", "MANAGER"),
-  validateRequest(productSchema, "body"),
+  validateRequest(productCreateSchema, "body"),
   createProduct,
 );
 adminRouter.put(
@@ -125,6 +134,11 @@ adminRouter.put("/collections/:id",requireCsrf,requireRole("OWNER","MANAGER"),va
 adminRouter.delete("/collections/:id",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),deactivateCollection);
 adminRouter.post("/images",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(imageUploadQuerySchema,"query"),express.raw({type:["image/jpeg","image/png","image/webp"],limit:"4mb"}),uploadImage);
 adminRouter.delete("/images/:id",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),deleteImage);
+// Financial and personal-data queues: not available to the FULFILLMENT role.
+adminRouter.get("/payment-incidents",requireRole("OWNER","MANAGER"),validateRequest(incidentListSchema,"query"),paymentIncidents);
+adminRouter.post("/payment-incidents/:id/resolve",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),validateRequest(incidentResolutionSchema,"body"),resolvePaymentIncident);
+adminRouter.get("/privacy-requests",requireRole("OWNER","MANAGER"),validateRequest(privacyListSchema,"query"),privacyRequests);
+adminRouter.post("/privacy-requests/:id/status",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),validateRequest(privacyStatusSchema,"body"),updatePrivacyRequest);
 adminRouter.get("/settings", requireRole("OWNER", "MANAGER"), settings);
 adminRouter.put(
   "/settings",

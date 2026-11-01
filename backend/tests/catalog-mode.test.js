@@ -12,6 +12,9 @@ function catalogProduction() {
   vi.stubEnv('FRONTEND_ORIGINS', 'https://shop.example.com');
 }
 
+// Each case re-imports the whole app from scratch, which is slow under a parallel suite.
+const COLD_IMPORT_TIMEOUT_MS = 30_000;
+
 describe('catalog-only publication', () => {
   it('boots production without commerce credentials and disables provider transports', async () => {
     catalogProduction();
@@ -19,7 +22,7 @@ describe('catalog-only publication', () => {
     vi.stubEnv('EMAIL_PROVIDER', 'http');
     const { env } = await import('../src/config/env.js');
     for (const field of ['PAYMENT_PROVIDER', 'SHIPPING_PROVIDER', 'EMAIL_PROVIDER', 'STORAGE_PROVIDER']) expect(env[field]).toBe('disabled');
-  });
+  }, COLD_IMPORT_TIMEOUT_MS);
 
   it('keeps HTTPS and database requirements in catalog production', async () => {
     catalogProduction();
@@ -29,7 +32,7 @@ describe('catalog-only publication', () => {
     vi.stubEnv('FRONTEND_ORIGINS', 'https://shop.example.com');
     vi.stubEnv('DATABASE_URL', '');
     await expect(import('../src/config/env.js')).rejects.toThrow(/DATABASE_URL/);
-  });
+  }, COLD_IMPORT_TIMEOUT_MS);
 
   it('rejects direct commerce, account, webhook and job requests before database access', async () => {
     vi.stubEnv('SITE_MODE', 'catalog');
@@ -41,5 +44,5 @@ describe('catalog-only publication', () => {
     }
     expect((await request(app).get('/api/v1/storefront')).body.data.mode).toBe('catalog');
     expect((await request(app).get('/api/v1/admin/auth/me')).status).toBe(401);
-  });
+  }, COLD_IMPORT_TIMEOUT_MS);
 });

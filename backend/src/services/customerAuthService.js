@@ -1,20 +1,24 @@
 import { createHash, randomBytes } from "node:crypto";
 import { env } from "../config/env.js";
 import { customerRepository } from "../repositories/customerRepository.js";
-import { hashPassword, verifyPassword } from "../security/password.js";
+import { hashPassword, timingDummyHash, verifyPassword } from "../security/password.js";
+import { loginThrottle, sourceKey } from "../security/loginThrottle.js";
 import { AppError } from "../utils/AppError.js";
 import { emailProvider } from "../providers/emailProvider.js";
+import { deriveCsrf } from "../security/csrf.js";
 
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 const randomToken = () => randomBytes(32).toString("base64url");
+const csrfFor = (token) => deriveCsrf(token, "customer");
 
 export function createCustomerAuthService(
   repository = customerRepository,
   email = emailProvider,
+  throttle = loginThrottle,
 ) {
   const session = async (customer) => {
     const token = randomToken();
-    const csrf = randomToken();
+    const csrf = csrfFor(token);
     await repository.createSession(
       customer.id,
       hash(token),
@@ -70,32 +74,38 @@ export function createCustomerAuthService(
       await repository.consumeActivation(hash(token), await hashPassword(password));
       return { activated: true };
     },
-    async login(value) {
+    async login(value, ip) {
       const customer = await repository.findByEmail(value.email);
+      const source = sourceKey(ip);
+      const blocked = Boolean(customer) && (await throttle.isBlocked("CUSTOMER", customer.id, source));
+      // Always hash, so timing does not reveal unknown, passwordless or locked accounts.
+      const passwordOk = await verifyPassword(value.password, customer?.password_hash || (await timingDummyHash()));
       const valid =
         customer?.ativo &&
         !customer.anonimizado_em &&
         customer.password_hash &&
-        (!customer.bloqueado_ate ||
-          new Date(customer.bloqueado_ate) <= new Date()) &&
-        (await verifyPassword(value.password, customer.password_hash));
+        !blocked &&
+        passwordOk;
       if (!valid) {
-        if (customer) await repository.recordFailure(customer.id);
+        if (customer && !blocked) await throttle.recordFailure("CUSTOMER", customer.id, source);
         throw new AppError(
           401,
           "INVALID_CREDENTIALS",
           "Credenciais inválidas.",
         );
       }
+      await throttle.recordSuccess("CUSTOMER", customer.id, source);
       await repository.recordSuccess(customer.id);
       return session(customer);
     },
     async authenticate(token) {
       return token ? repository.findSession(hash(token)) : null;
     },
-    async refreshCsrf(sessionValue) {
-      const csrf = randomToken();
-      await repository.rotateCsrf(sessionValue.id, hash(csrf));
+    // Same token for every tab of the session; legacy random tokens are migrated once.
+    async refreshCsrf(sessionValue, token) {
+      const csrf = csrfFor(token);
+      if (hash(csrf) !== sessionValue.csrf_secret_hash)
+        await repository.rotateCsrf(sessionValue.id, hash(csrf));
       return csrf;
     },
     async logout(token) {

@@ -15,7 +15,10 @@ import {
   privacyRequest,
   requestActivation,
   activate,
+  order,
+  privacyRequests,
 } from "../controllers/customerController.js";
+import { orderParamsSchema } from "../validators/orderValidators.js";
 import {
   requireCustomer,
   requireCustomerCsrf,
@@ -81,6 +84,8 @@ customerRouter.put(
   changePassword,
 );
 customerRouter.get("/orders", orders);
+customerRouter.get("/orders/:code", validateRequest(orderParamsSchema, "params"), order);
+customerRouter.get("/privacy-requests", privacyRequests);
 customerRouter.post(
   "/addresses",
   requireCustomerCsrf,

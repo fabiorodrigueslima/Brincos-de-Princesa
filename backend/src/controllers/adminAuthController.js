@@ -27,7 +27,7 @@ export async function me(req, res) {
         email: req.admin.email,
         role: req.admin.papel,
       },
-      csrfToken: await adminAuthService.refreshCsrf(req.admin),
+      csrfToken: await adminAuthService.refreshCsrf(req.admin, req.adminToken),
     },
   });
 }

@@ -10,6 +10,13 @@ export async function hashPassword(password) {
   return `scrypt$32768$8$1$${salt.toString('base64url')}$${derived.toString('base64url')}`
 }
 
+// A real scrypt hash of a random secret, used to spend the same time on unknown accounts.
+let dummyHash
+export function timingDummyHash() {
+  dummyHash ??= hashPassword(randomBytes(32).toString('base64url'))
+  return dummyHash
+}
+
 export async function verifyPassword(password, encoded) {
   try {
     const [algorithm, n, r, p, salt, expected] = encoded.split('$')

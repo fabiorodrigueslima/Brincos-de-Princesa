@@ -4,6 +4,7 @@ import { AppError } from "../utils/AppError.js";
 
 const statusMap = { approved: "APPROVED", authorized: "AUTHORIZED", pending: "PENDING", in_process: "PENDING", rejected: "DECLINED", cancelled: "CANCELLED", refunded: "REFUNDED", charged_back: "CHARGEBACK" };
 import { toCents, toDecimal } from '../utils/money.js';
+export const EXCLUDED_PAYMENT_TYPES = [{ id: "ticket" }, { id: "atm" }];
 const normalizedAmount = (value) => Number(toDecimal(toCents(value)));
 
 async function json(response, errorCode) {
@@ -17,7 +18,7 @@ export function createMercadoPagoProvider({ fetchImpl = fetch, config = env, now
   const authorization = `Bearer ${config.MERCADO_PAGO_ACCESS_TOKEN}`;
   return {
     name: "mercado-pago",
-    async createPayment({ reference, amount, shipping = "0.00", items = [], method, idempotencyKey, payer }) {
+    async createPayment({ reference, amount, shipping = "0.00", items = [], method, idempotencyKey, payer, expiresAt }) {
       const preferenceItems = items.length ? items.map((item, index) => ({
         id: String(item.variante_id ?? item.variantId ?? item.sku ?? `${reference}-${index}`),
         title: String(item.nome_produto ?? item.productName ?? "Produto"),
@@ -31,6 +32,8 @@ export function createMercadoPagoProvider({ fetchImpl = fetch, config = env, now
         return total + toCents(item.unit_price) * item.quantity;
       }, 0);
       if (!Number.isSafeInteger(subtotal) || subtotal + toCents(shipping) !== toCents(amount)) throw new AppError(422, 'PAYMENT_AMOUNT_INVALID', 'Total do pagamento divergente.');
+      const deadline = new Date(expiresAt);
+      if (Number.isNaN(deadline.getTime()) || deadline.getTime() <= now()) throw new AppError(409, 'RESERVATION_EXPIRING', 'A reserva deste pedido terminou. Refaça o pedido.');
       const response = await fetchImpl(`${apiUrl}/checkout/preferences`, {
         method: "POST",
         headers: { Authorization: authorization, "Content-Type": "application/json", "X-Idempotency-Key": idempotencyKey },
@@ -46,6 +49,13 @@ export function createMercadoPagoProvider({ fetchImpl = fetch, config = env, now
             failure: `${config.PUBLIC_FRONTEND_URL.replace(/\/$/, "")}/pedido/${reference}`,
           },
           auto_return: "approved",
+          // The checkout must close when the stock reservation ends. Boleto and
+          // lottery payments settle days later, after the reservation is gone.
+          expires: true,
+          expiration_date_from: new Date(now()).toISOString(),
+          expiration_date_to: deadline.toISOString(),
+          date_of_expiration: deadline.toISOString(),
+          payment_methods: { excluded_payment_types: EXCLUDED_PAYMENT_TYPES },
           metadata: { order_reference: reference, payment_method: method, payment_attempt: idempotencyKey },
         }),
         signal: AbortSignal.timeout(config.EXTERNAL_REQUEST_TIMEOUT_MS),

@@ -60,6 +60,7 @@ describe('environment configuration', () => {
     vi.stubEnv('EMAIL_PROVIDER','http')
     vi.stubEnv('EMAIL_WEBHOOK_URL','https://mail.example.com/send')
     vi.stubEnv('EMAIL_WEBHOOK_TOKEN','test-only')
+    vi.stubEnv('OPS_ALERT_EMAIL','loja@example.com')
     delete process.env.STORAGE_HTTP_URL
     delete process.env.STORAGE_HTTP_TOKEN
     delete process.env.STORAGE_PUBLIC_URL

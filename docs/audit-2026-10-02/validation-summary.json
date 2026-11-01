@@ -1,0 +1,36 @@
+{
+  "referenceDate": "2026-10-02",
+  "timezone": "America/Sao_Paulo",
+  "commit": "1452390e3478b0e9b54a892f54a163cefa3b50a5",
+  "environment": { "node": "24.18.1", "npm": "11.16.0", "postgres": "18.4", "os": "Windows" },
+  "checks": {
+    "lint": { "exitCode": 0 },
+    "backendUnit": { "passed": 120, "files": 29 },
+    "frontend": { "passed": 34, "files": 9 },
+    "postgresMigrations": { "passed": 3, "files": 1 },
+    "postgresIntegration": { "passed": 27, "files": 6 },
+    "totalExistingTestsPassed": 184,
+    "build": { "exitCode": 0, "modules": 63, "javascriptKB": 329.88, "javascriptGzipKB": 98.42, "cssKB": 30.33, "cssGzipKB": 6.79 },
+    "previousDiagnosticsReexecuted": 6,
+    "newIsolatedDiagnostics": 3,
+    "newPostgresDiagnostics": 6
+  },
+  "onlineDependencyAudit": {
+    "allPackages": { "high": 1, "moderate": 3, "critical": 0, "totalFlaggedPackages": 4 },
+    "productionOnly": { "high": 0, "moderate": 1, "critical": 0, "totalFlaggedPackages": 1 },
+    "flaggedInstalledPackages": [
+      { "name": "vitest", "version": "3.2.7", "dev": true, "severity": "moderate" },
+      { "name": "@vitest/mocker", "version": "3.2.7", "dev": true, "severity": "moderate" },
+      { "name": "brace-expansion", "version": "5.0.9", "dev": true, "severity": "high" },
+      { "name": "ip-address", "version": "10.4.0", "dev": false, "severity": "moderate" }
+    ],
+    "note": "Pacotes sinalizados não equivalem a vulnerabilidades independentes ou exploração comprovada. Consulta offline foi descartada."
+  },
+  "limitations": [
+    "Navegador integrado indisponível: duas tentativas terminaram em timeout de conexão ao webview.",
+    "Sem medição visual, Lighthouse, leitor de tela ou Core Web Vitals.",
+    "Sem pagamentos, e-mails ou operações de storage externos reais.",
+    "Deploy, DNS, TLS, backup, restauração e painéis externos não inspecionados."
+  ],
+  "applicationSourceChanged": false
+}

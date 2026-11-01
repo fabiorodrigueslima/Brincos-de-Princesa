@@ -17,7 +17,7 @@ export function createOrderRepository(runTransaction = transaction) {
           values: [input.keyHash, input.requestHash],
         });
         const keyState = await client.query({
-          text: `SELECT id,request_hash,response_body,status_code FROM app.idempotency_keys WHERE escopo='CREATE_ORDER' AND chave_hash=$1 FOR UPDATE`,
+          text: `SELECT id,request_hash,response_body,status_code,recurso_id FROM app.idempotency_keys WHERE escopo='CREATE_ORDER' AND chave_hash=$1 FOR UPDATE`,
           values: [input.keyHash],
         });
         const key = keyState.rows[0];
@@ -28,8 +28,16 @@ export function createOrderRepository(runTransaction = transaction) {
               "IDEMPOTENCY_KEY_REUSED",
               "A chave de idempotência já foi usada com outros dados.",
             );
-          if (key.response_body)
-            return { ...key.response_body, replayed: true };
+          if (key.response_body) {
+            // The stored response never contains the order access token. A replay
+            // by the same authenticated customer receives a freshly issued token.
+            const rotated = await client.query({
+              text: `UPDATE app.pedidos SET access_token_hash=$1 WHERE id=$2`,
+              values: [input.accessTokenHash, key.recurso_id],
+            });
+            if (rotated.rowCount !== 1) throw new Error("IDEMPOTENT_ORDER_MISSING");
+            return { ...key.response_body, accessToken: input.accessToken, replayed: true };
+          }
           throw new AppError(
             409,
             "IDEMPOTENCY_IN_PROGRESS",
@@ -162,33 +170,45 @@ export function createOrderRepository(runTransaction = transaction) {
           createdAt: order.rows[0].criado_em,
           replayed: false,
         };
+        const storedResponse = { ...response };
+        delete storedResponse.accessToken;
         await client.query({
           text: `UPDATE app.idempotency_keys SET status_code=201,response_body=$1,recurso_id=$2 WHERE id=$3`,
-          values: [response, String(orderId), key.id],
+          values: [storedResponse, String(orderId), key.id],
         });
         return response;
       });
     },
 
     async findPublic(code, tokenHash) {
-      return runTransaction(async (client) => {
-        await releaseExpiredReservations(client);
-        const result = await client.query({
-          text: `SELECT p.codigo_publico,p.status,p.nome_cliente,p.email_cliente,p.subtotal,p.frete,p.frete_metodo,p.frete_transportadora,p.frete_prazo_dias,p.endereco_entrega,p.total,p.criado_em,pa.status pagamento_status,pa.metodo FROM app.pedidos p LEFT JOIN LATERAL (SELECT status,metodo FROM app.pagamentos WHERE pedido_id=p.id ORDER BY id DESC LIMIT 1) pa ON TRUE WHERE p.codigo_publico=$1 AND p.access_token_hash=$2`,
-          values: [code, tokenHash],
-        });
-        if (!result.rowCount) return null;
-        const items = await client.query({
-          text: `SELECT nome_produto,nome_variante,quantidade,preco_unitario,subtotal FROM app.pedido_itens WHERE pedido_id=(SELECT id FROM app.pedidos WHERE codigo_publico=$1) ORDER BY id`,
-          values: [code],
-        });
-        return { ...result.rows[0], items: items.rows };
-      });
+      return findOrder(runTransaction, "p.access_token_hash=$2", [code, tokenHash]);
+    },
+    // Lets a signed-in customer reopen their own order from any device or tab.
+    async findForCustomer(code, customerId) {
+      return findOrder(runTransaction, "p.cliente_id=$2", [code, customerId]);
     },
     async expireReservations() {
       return runTransaction((client) => releaseExpiredReservations(client));
     },
   };
+}
+
+// accessCondition is one of two fixed SQL fragments chosen in this module, never user input.
+async function findOrder(runTransaction, accessCondition, values) {
+  return runTransaction(async (client) => {
+    await releaseExpiredReservations(client);
+    const result = await client.query({
+      text: `SELECT p.id,p.codigo_publico,p.status,p.nome_cliente,p.email_cliente,p.subtotal,p.frete,p.frete_metodo,p.frete_transportadora,p.frete_prazo_dias,p.endereco_entrega,p.total,p.criado_em,pa.status pagamento_status,pa.metodo FROM app.pedidos p LEFT JOIN LATERAL (SELECT status,metodo FROM app.pagamentos WHERE pedido_id=p.id ORDER BY id DESC LIMIT 1) pa ON TRUE WHERE p.codigo_publico=$1 AND ${accessCondition}`,
+      values,
+    });
+    if (!result.rowCount) return null;
+    const { id, ...order } = result.rows[0];
+    const items = await client.query({
+      text: `SELECT nome_produto,nome_variante,quantidade,preco_unitario,subtotal FROM app.pedido_itens WHERE pedido_id=$1 ORDER BY id`,
+      values: [id],
+    });
+    return { ...order, items: items.rows };
+  });
 }
 
 async function releaseExpiredReservations(client) {

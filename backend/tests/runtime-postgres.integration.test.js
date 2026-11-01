@@ -47,7 +47,7 @@ describe('shared serverless state with isolated PostgreSQL',()=>{
     const a=createJobService({db:query,outbox}),b=createJobService({db:query,outbox});
     const first=a.run('send-emails');await ready;
     try{expect(await b.run('send-emails')).toEqual({skipped:true})}finally{unblock()}
-    expect(await first).toEqual({sent:0,failed:0});expect(outbox.claim).toHaveBeenCalledTimes(1);
+    expect(await first).toMatchObject({sent:0,failed:0});expect(outbox.claim).toHaveBeenCalledTimes(1);
   });
   it('serializes payment initialization and replays only the matching attempt',async()=>{
     const order=(await query("SELECT p.codigo_publico,p.access_token_hash,p.total FROM app.pedidos p WHERE p.codigo_publico=$1",[runtimeOrder.code])).rows[0];

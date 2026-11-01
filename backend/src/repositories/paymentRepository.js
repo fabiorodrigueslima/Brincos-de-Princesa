@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { transaction } from "../config/database.js";
 import { AppError } from "../utils/AppError.js";
+import { enqueueOpsAlert } from "../services/opsAlerts.js";
 
 export function createPaymentRepository(runTransaction = transaction) {
   return {
@@ -9,18 +10,34 @@ export function createPaymentRepository(runTransaction = transaction) {
         await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [input.idempotencyKey]);
         const order = await client.query('SELECT id,status,total FROM app.pedidos WHERE codigo_publico=$1 AND access_token_hash=$2 FOR UPDATE', [input.code, input.tokenHash]);
         if (!order.rowCount) throw new AppError(404, 'ORDER_NOT_FOUND', 'Pedido não encontrado.');
-        const existing = await client.query('SELECT * FROM app.pagamentos WHERE idempotency_key=$1', [input.idempotencyKey]);
+        const existing = await client.query("SELECT *,(initiation_state='UNKNOWN' OR (initiation_state='CREATING' AND atualizado_em<now()-interval '2 minutes')) retryable FROM app.pagamentos WHERE idempotency_key=$1", [input.idempotencyKey]);
+        const payable = () => {
+          if (order.rows[0].status !== 'PENDING_PAYMENT' || String(order.rows[0].total) !== input.amount) throw new AppError(409, 'ORDER_NOT_PAYABLE', 'Pedido não disponível para pagamento.');
+        };
+        // The checkout link must stop working before the stock reservation does.
+        const reservationDeadline = async () => {
+          const reservation = await client.query("SELECT min(expira_em) expira_em,min(expira_em)>now()+interval '3 minutes' usable FROM app.reservas_estoque WHERE pedido_id=$1 AND status='ACTIVE'", [order.rows[0].id]);
+          if (!reservation.rows[0].usable) throw new AppError(409, 'RESERVATION_EXPIRING', 'A reserva deste pedido está terminando. Refaça o pedido para pagar com segurança.');
+          return reservation.rows[0].expira_em;
+        };
         if (existing.rowCount) {
           const row = existing.rows[0];
           if (String(row.pedido_id) !== String(order.rows[0].id) || row.metodo !== input.method || row.provedor !== input.provider || String(row.valor) !== input.amount) throw new AppError(409, 'IDEMPOTENCY_KEY_REUSED', 'Chave usada com outros dados.');
-          if (!row.checkout_url) throw new AppError(409, 'PAYMENT_INITIALIZATION_PENDING', 'A tentativa anterior aguarda conciliação. Não repita o pagamento.');
-          return { replayed: true, checkoutUrl: row.checkout_url, status: row.status, metodo: row.metodo, valor: row.valor };
+          if (row.checkout_url) return { replayed: true, checkoutUrl: row.checkout_url, status: row.status, metodo: row.metodo, valor: row.valor };
+          if (!row.retryable) throw new AppError(409, 'PAYMENT_INITIALIZATION_PENDING', 'A tentativa anterior ainda está em andamento. Aguarde alguns instantes.');
+          // The provider never delivered a checkout link for this attempt, so the
+          // customer cannot have paid it; retrying with the same key is safe.
+          payable();
+          const expiresAt = await reservationDeadline();
+          await client.query("UPDATE app.pagamentos SET initiation_state='CREATING' WHERE id=$1", [row.id]);
+          return { id: row.id, expiresAt };
         }
-        if (order.rows[0].status !== 'PENDING_PAYMENT' || String(order.rows[0].total) !== input.amount) throw new AppError(409, 'ORDER_NOT_PAYABLE', 'Pedido não disponível para pagamento.');
-        const pending = await client.query("SELECT id FROM app.pagamentos WHERE pedido_id=$1 AND initiation_state IN ('CREATING','UNKNOWN')", [order.rows[0].id]);
-        if (pending.rowCount) throw new AppError(409, 'PAYMENT_INITIALIZATION_PENDING', 'Uma tentativa aguarda conciliação.');
+        payable();
+        const pending = await client.query("SELECT id FROM app.pagamentos WHERE pedido_id=$1 AND initiation_state='CREATING' AND atualizado_em>=now()-interval '2 minutes'", [order.rows[0].id]);
+        if (pending.rowCount) throw new AppError(409, 'PAYMENT_INITIALIZATION_PENDING', 'Uma tentativa de pagamento ainda está em andamento. Aguarde alguns instantes.');
+        const expiresAt = await reservationDeadline();
         const inserted = await client.query("INSERT INTO app.pagamentos(pedido_id,provedor,idempotency_key,status,metodo,valor,initiation_state) VALUES($1,$2,$3,'PENDING',$4,$5,'CREATING') RETURNING id", [order.rows[0].id,input.provider,input.idempotencyKey,input.method,input.amount]);
-        return { id: inserted.rows[0].id };
+        return { id: inserted.rows[0].id, expiresAt };
       });
     },
     async complete(id, external) {
@@ -101,6 +118,9 @@ export function createPaymentRepository(runTransaction = transaction) {
         let state = candidates[0];
         if (String(state.valor) !== event.amount || state.moeda !== event.currency || state.codigo_publico !== event.reference) {
           await finishEvent(client, inserted.rows[0].id, "FAILED", "PAYMENT_RECONCILIATION_FAILED");
+          // Money moved with an amount that does not match the order: never confirm
+          // the order automatically, but keep the case open for a human decision.
+          if (event.status === "APPROVED") return { rejected: true, incident: await openIncident(client, state, event, "AMOUNT_MISMATCH") };
           return { rejected: true };
         }
         // Checkout Pro can create multiple payment IDs from the same preference.
@@ -127,7 +147,7 @@ export function createPaymentRepository(runTransaction = transaction) {
               "FAILED",
               "LATE_PAYMENT_REQUIRES_REVIEW",
             );
-            return { latePayment: true };
+            return { latePayment: true, incident: await approveWithoutFulfillment(client, state, event, "LATE_PAYMENT") };
           }
           const reservations = await client.query({
             text: `SELECT id,variante_id,quantidade FROM app.reservas_estoque WHERE pedido_id=$1 AND status='ACTIVE' AND expira_em>now() ORDER BY variante_id FOR UPDATE`,
@@ -144,7 +164,7 @@ export function createPaymentRepository(runTransaction = transaction) {
               "FAILED",
               "RESERVATION_NOT_ACTIVE",
             );
-            return { latePayment: true };
+            return { latePayment: true, incident: await approveWithoutFulfillment(client, state, event, "RESERVATION_EXPIRED") };
           }
           for (const reservation of reservations.rows) {
             const stock = await client.query({
@@ -182,6 +202,7 @@ export function createPaymentRepository(runTransaction = transaction) {
           await finishEvent(client, inserted.rows[0].id, "PROCESSED");
           return { approved: true };
         }
+        let incident = null;
         if (
           ["DECLINED", "CANCELLED"].includes(event.status) &&
           !["APPROVED", "REFUNDED", "CHARGEBACK"].includes(state.status)
@@ -197,17 +218,50 @@ export function createPaymentRepository(runTransaction = transaction) {
           await client.query({ text: `UPDATE app.pagamentos SET status='REFUNDED' WHERE id=$1`, values: [state.id] });
           const changed = await client.query({ text: `UPDATE app.pedidos SET status='REFUNDED' WHERE id=$1 AND status <> 'REFUNDED' AND $2::boolean RETURNING status`, values: [state.pedido_id, Boolean(state.aprovado_em)] });
           if (changed.rowCount) await client.query({ text: `INSERT INTO app.pedido_status_historico(pedido_id,status_novo,motivo,origem) VALUES($1,'REFUNDED','Estorno confirmado pelo provedor; reposição de estoque requer revisão operacional','WEBHOOK')`, values: [state.pedido_id] });
+          if (state.aprovado_em) incident = await openIncident(client, state, event, "REFUND");
         }
         if (event.status === "CHARGEBACK" && state.status !== "CHARGEBACK") {
           await client.query({ text: `UPDATE app.pagamentos SET status='CHARGEBACK' WHERE id=$1`, values: [state.id] });
           const changed = await client.query({ text: `UPDATE app.pedidos SET status='CHARGEBACK' WHERE id=$1 AND status <> 'CHARGEBACK' AND $2::boolean RETURNING status`, values: [state.pedido_id, Boolean(state.aprovado_em)] });
           if (changed.rowCount) await client.query({ text: `INSERT INTO app.pedido_status_historico(pedido_id,status_novo,motivo,origem) VALUES($1,'CHARGEBACK','Contestação confirmada pelo provedor; requer revisão operacional','WEBHOOK')`, values: [state.pedido_id] });
+          incident = await openIncident(client, state, event, "CHARGEBACK");
         }
         await finishEvent(client, inserted.rows[0].id, "PROCESSED");
-        return { processed: true };
+        return incident ? { processed: true, incident } : { processed: true };
       });
     },
   };
+}
+
+// Records a payment that needs a human decision. Idempotent per provider payment and type.
+async function openIncident(client, state, event, type) {
+  const result = await client.query({
+    text: `INSERT INTO app.pagamento_ocorrencias(pedido_id,pagamento_id,provedor,gateway_payment_id,tipo,status_pedido,valor,moeda) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(provedor,gateway_payment_id,tipo) DO NOTHING RETURNING id`,
+    values: [state.pedido_id, state.id, event.provider, event.paymentId, type, state.pedido_status, event.amount, event.currency],
+  });
+  const created = result.rowCount === 1;
+  if (created) await enqueueOpsAlert(client, { key: `payment-incident:${result.rows[0].id}`, kind: `PAYMENT_${type}`, title: INCIDENT_TITLES[type], reference: event.reference, adminSection: "payment-incidents" });
+  return { type, created, reference: event.reference };
+}
+
+const INCIDENT_TITLES = {
+  LATE_PAYMENT: "Pagamento recebido para pedido encerrado ou já pago",
+  RESERVATION_EXPIRED: "Pagamento recebido após a reserva de estoque vencer",
+  AMOUNT_MISMATCH: "Valor pago diferente do total do pedido",
+  REFUND: "Estorno de pedido pago",
+  CHARGEBACK: "Contestação (chargeback) de pagamento",
+};
+
+// The provider captured the money, so the payment record must say so even though
+// the order can no longer be fulfilled automatically (stock was already released).
+// aprovado_em stays NULL: it marks only the approval that confirmed the order, so a
+// later refund of this payment never changes the status of the order itself.
+async function approveWithoutFulfillment(client, state, event, type) {
+  await client.query({
+    text: `UPDATE app.pagamentos SET status='APPROVED' WHERE id=$1`,
+    values: [state.id],
+  });
+  return openIncident(client, state, event, type);
 }
 
 async function finishEvent(client, id, status, error = null) {

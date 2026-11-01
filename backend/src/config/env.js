@@ -90,6 +90,8 @@ const schema = z
     EMAIL_PROVIDER: z.enum(["disabled", "http"]).default("disabled"),
     EMAIL_WEBHOOK_URL: z.string().url().optional(),
     EMAIL_WEBHOOK_TOKEN: z.string().min(1).optional(),
+    // Store inbox for operational alerts (payment incidents, LGPD deadlines).
+    OPS_ALERT_EMAIL: z.string().trim().email().max(254).optional(),
     STORAGE_PROVIDER: z
       .enum(["disabled", "local", "http", "cloudinary"])
       .default("disabled"),
@@ -118,6 +120,8 @@ const schema = z
       if (value.SITE_MODE !== 'catalog' && (!value.CRON_SECRET || /^CHANGEME/i.test(value.CRON_SECRET))) issue('CRON_SECRET');
       if (value.RATE_LIMIT_STORE === 'memory') issue('RATE_LIMIT_STORE');
       if (value.SITE_MODE !== 'catalog' && value.EMAIL_PROVIDER !== 'http') issue('EMAIL_PROVIDER');
+      // Selling without anyone being alerted about payment incidents is not allowed.
+      if (value.SITE_MODE !== 'catalog' && !value.OPS_ALERT_EMAIL) issue('OPS_ALERT_EMAIL');
     }
     if (value.NODE_ENV === "production" && !value.DATABASE_URL) {
       context.addIssue({

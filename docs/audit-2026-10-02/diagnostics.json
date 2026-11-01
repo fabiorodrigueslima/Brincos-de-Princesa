@@ -1,0 +1,14 @@
+[
+  {
+    "id": "GUEST_ACCOUNT_CLAIM",
+    "evidence": "Conta sem senha foi assumida e autenticada sem prova de controle do e-mail."
+  },
+  {
+    "id": "CSRF_ROTATION",
+    "evidence": "A segunda consulta de sessão invalida o token entregue à primeira aba/contexto."
+  },
+  {
+    "id": "IDEMPOTENCY_BEFORE_QUOTE",
+    "evidence": "Falha de cotação impede consultar a resposta idempotente já persistida."
+  }
+]

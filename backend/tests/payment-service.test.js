@@ -10,7 +10,8 @@ describe("payment provider boundary", () => {
         checkoutUrl: "https://checkout.test",
       })),
     };
-    const repository = { prepare: vi.fn(async () => ({ id: 1 })), complete: vi.fn(async () => ({})) };
+    const expiresAt = new Date("2026-10-29T12:25:00Z");
+    const repository = { prepare: vi.fn(async () => ({ id: 1, expiresAt })), complete: vi.fn(async () => ({})) };
     const service = createPaymentService({
       provider,
       repository,
@@ -26,7 +27,7 @@ describe("payment provider boundary", () => {
       amount: "0.01",
     });
     expect(provider.createPayment).toHaveBeenCalledWith(
-      expect.objectContaining({ amount: "120.50" }),
+      expect.objectContaining({ amount: "120.50", expiresAt }),
     );
     expect(repository.prepare).toHaveBeenCalledWith(
       expect.objectContaining({ amount: "120.50" }),
@@ -40,6 +41,17 @@ describe("payment provider boundary", () => {
     await expect(
       service.webhook({ providerName: "forged", payload: { status: "paid" } }),
     ).rejects.toMatchObject({ code: "PAYMENT_PROVIDER_NOT_FOUND" });
+  });
+  it("logs an alert only for newly opened payment incidents", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const provider = { name: "official", verifyWebhook: vi.fn(async () => ({ status: "APPROVED" })) };
+    for (const created of [true, false]) {
+      const repository = { processWebhook: vi.fn(async () => ({ latePayment: true, incident: { type: "LATE_PAYMENT", created, reference: "BP-1" } })) };
+      await createPaymentService({ provider, repository }).webhook({ providerName: "official", payload: {} });
+    }
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(log.mock.calls[0][0])).toEqual({ event: "PAYMENT_INCIDENT_OPENED", type: "LATE_PAYMENT", reference: "BP-1" });
+    log.mockRestore();
   });
   it("processes only the normalized event returned after provider verification", async () => {
     const repository = {

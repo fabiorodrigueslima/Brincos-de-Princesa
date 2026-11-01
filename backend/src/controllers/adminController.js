@@ -198,3 +198,7 @@ export async function updateSettings(req, res) {
 
 export async function uploadImage(req,res) { res.status(201).json({data:await audited(req,'IMAGE_UPLOAD','PRODUCT',()=>imageService.upload({...req.validated.query,mime:req.get('content-type'),buffer:req.body}))}); }
 export async function deleteImage(req,res) { await audited(req,'IMAGE_DELETE','PRODUCT',()=>imageService.delete(req.validated.params.id));res.status(204).end(); }
+export async function paymentIncidents(req,res) { res.json({data:await adminRepository.paymentIncidents(req.validated.query)}); }
+export async function resolvePaymentIncident(req,res) { res.json({data:await audited(req,'PAYMENT_INCIDENT_RESOLVE','PAYMENT_INCIDENT',()=>adminRepository.resolvePaymentIncident(req.validated.params.id,req.validated.body.resolution,req.admin.admin_id))}); }
+export async function privacyRequests(req,res) { res.json({data:await adminRepository.privacyRequests(req.validated.query)}); }
+export async function updatePrivacyRequest(req,res) { res.json({data:await audited(req,'PRIVACY_REQUEST_UPDATE','PRIVACY_REQUEST',()=>adminRepository.updatePrivacyRequest(req.validated.params.id,req.validated.body.status,req.validated.body.note,req.admin.admin_id))}); }

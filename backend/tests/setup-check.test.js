@@ -28,6 +28,7 @@ function runSetupCheck(storageProvider, storageConfig = {}) {
     EMAIL_PROVIDER:'http',
     EMAIL_WEBHOOK_URL:'https://mail.example.com/send',
     EMAIL_WEBHOOK_TOKEN:'test-only',
+    OPS_ALERT_EMAIL:'loja@example.com',
     ...storageConfig,
   }
   return spawnSync(process.execPath, [setupCheck], {
@@ -37,17 +38,20 @@ function runSetupCheck(storageProvider, storageConfig = {}) {
   })
 }
 
+// Each case spawns a Node process; under a parallel suite on Windows that exceeds the 5s default.
+const SUBPROCESS_TIMEOUT_MS = 30_000
+
 describe('production setup check', () => {
   it('passes only with complete Cloudinary storage configuration', () => {
     const result = runSetupCheck('cloudinary')
 
     expect(result.status).toBe(0)
     expect(result.stdout).toContain('Storage provider')
-  })
+  }, SUBPROCESS_TIMEOUT_MS)
 
   it('fails before accepting the disabled storage configuration', () => {
     const result = runSetupCheck('disabled')
 
     expect(result.status).not.toBe(0)
-  })
+  }, SUBPROCESS_TIMEOUT_MS)
 })

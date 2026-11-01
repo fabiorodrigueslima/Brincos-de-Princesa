@@ -15,7 +15,7 @@ const response = body => ({ok:true,json:async()=>body});
 describe('production integration contracts',()=>{
   it.each([['20.00','120.00'],['0.00','100.00']])('includes shipping %s in the authoritative total',async(shipping,amount)=>{
     const fetchImpl=vi.fn(async()=>response({id:'pref',init_point:'https://checkout.example.com'}));
-    await createMercadoPagoProvider({config,fetchImpl}).createPayment({reference:'BP-TEST',amount,shipping,items:[{quantity:2,unitPrice:'33.33'},{quantity:1,unitPrice:'33.34'}],idempotencyKey:'test-key'});
+    await createMercadoPagoProvider({config,fetchImpl}).createPayment({reference:'BP-TEST',amount,shipping,items:[{quantity:2,unitPrice:'33.33'},{quantity:1,unitPrice:'33.34'}],idempotencyKey:'test-key',expiresAt:new Date(Date.now()+20*60000)});
     const body=JSON.parse(fetchImpl.mock.calls[0][1].body);
     expect(body.items.reduce((sum,item)=>sum+toCents(item.unit_price)*item.quantity,0)+toCents(body.shipments.cost)).toBe(toCents(amount));
     expect(body.metadata.payment_attempt).toBe('test-key');
@@ -74,6 +74,6 @@ describe('production integration contracts',()=>{
   });
   it('records provider failures in the outbox and releases the lease',async()=>{
     const db=vi.fn(async()=>({rowCount:1}));const outbox={claim:async()=>[{id:1,event_key:'event',template:'order-received',recipient:'test@example.com',variables:{}}],failed:vi.fn(),sent:vi.fn()};
-    expect(await createJobService({db,outbox,email:{send:async()=>{throw new Error('unavailable')}}}).run('send-emails')).toEqual({sent:0,failed:1});expect(outbox.failed).toHaveBeenCalled();expect(outbox.sent).not.toHaveBeenCalled();expect(db.mock.calls.at(-1)[0]).toContain('DELETE FROM app.job_leases');
+    expect(await createJobService({db,outbox,email:{send:async()=>{throw new Error('unavailable')}}}).run('send-emails')).toEqual({sent:0,failed:1,privacyAlerts:{dueSoon:0,overdue:0}});expect(outbox.failed).toHaveBeenCalled();expect(outbox.sent).not.toHaveBeenCalled();expect(db.mock.calls.at(-1)[0]).toContain('DELETE FROM app.job_leases');
   });
 });

@@ -1,0 +1,110 @@
+{
+  "results": [
+    {
+      "id": "PERSISTED_DIMENSIONS_LOST",
+      "evidence": {
+        "persisted": {
+          "width": 10,
+          "height": 2,
+          "length": 15
+        },
+        "returned": null
+      }
+    },
+    {
+      "id": "CHECKOUT_DISABLED_IGNORED",
+      "evidence": {
+        "flag": false,
+        "orderCreated": "PENDING_PAYMENT"
+      }
+    },
+    {
+      "id": "PAYMENT_ID_MISMATCH_MUTATES_ORDER",
+      "evidence": {
+        "gateway_payment_id": "payment-A",
+        "status": "DECLINED",
+        "pedido_status": "CANCELLED"
+      }
+    },
+    {
+      "id": "EARLY_WEBHOOK_LOST",
+      "evidence": {
+        "first": "ignored",
+        "retryAfterPaymentExists": "duplicate"
+      }
+    },
+    {
+      "id": "REFUND_LEAKS_RESERVATION",
+      "evidence": {
+        "status": "REFUNDED",
+        "reserva_status": "ACTIVE"
+      }
+    },
+    {
+      "id": "LAST_UNIT_IDEMPOTENCY_FAILS",
+      "evidence": {
+        "reservedBefore": 2,
+        "retry": "CART_CHANGED"
+      }
+    }
+  ],
+  "inventory": {
+    "tables": 33,
+    "migrations": [
+      {
+        "version": 1,
+        "name": "baseline"
+      },
+      {
+        "version": 2,
+        "name": "commercial_categories"
+      },
+      {
+        "version": 3,
+        "name": "courses"
+      },
+      {
+        "version": 4,
+        "name": "orders_payments"
+      },
+      {
+        "version": 5,
+        "name": "admin_security"
+      },
+      {
+        "version": 6,
+        "name": "mercado_pago_checkout"
+      },
+      {
+        "version": 7,
+        "name": "shipping_and_customer_accounts"
+      },
+      {
+        "version": 8,
+        "name": "order_history_and_shipping_snapshot"
+      },
+      {
+        "version": 9,
+        "name": "image_storage"
+      },
+      {
+        "version": 10,
+        "name": "admin_crud_permissions"
+      },
+      {
+        "version": 11,
+        "name": "transactional_email_outbox"
+      },
+      {
+        "version": 12,
+        "name": "privacy_requests"
+      },
+      {
+        "version": 13,
+        "name": "chargeback_order_status"
+      }
+    ],
+    "postgres": "18.4"
+  },
+  "rollback": true
+}

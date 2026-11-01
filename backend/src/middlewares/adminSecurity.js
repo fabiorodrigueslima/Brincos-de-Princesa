@@ -10,11 +10,13 @@ export function sensitiveNoStore(_req, res, next) {
   return next();
 }
 
+// A malformed cookie (e.g. a stray "%") must not turn into a 500 error.
+const safeDecode = (value) => { try { return decodeURIComponent(value); } catch { return ""; } };
 const parseCookies = (header = "") =>
   Object.fromEntries(
     header
       .split(";")
-      .map((part) => part.trim().split("=").map(decodeURIComponent))
+      .map((part) => part.trim().split("=").map(safeDecode))
       .filter(([key, value]) => key && value),
   );
 
@@ -60,9 +62,9 @@ export function requireRole(...roles) {
 }
 
 export function requireCsrf(req, _res, next) {
+  // Browsers may send "Origin: null"; any unparsable value is simply not allowed.
   const origin = req.get("origin");
-  const allowedOrigin = origin && new URL(origin).origin;
-  if (!allowedOrigin || !req.app.get("adminOrigins")?.includes(allowedOrigin))
+  if (!origin || !req.app.get("adminOrigins")?.includes(origin))
     return next(
       new AppError(403, "CSRF_INVALID", "Origem administrativa inválida."),
     );

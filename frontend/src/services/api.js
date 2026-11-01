@@ -245,6 +245,14 @@ export function customerDeleteAddress(id, csrfToken, signal) {
   });
 }
 
+export function customerOrder(code, signal) {
+  return request(`/customers/orders/${encodeURIComponent(code)}`, { signal });
+}
+
+export function customerPrivacyRequests(signal) {
+  return request("/customers/privacy-requests", { signal });
+}
+
 export function customerPrivacyRequest(type, csrfToken, signal) {
   return request("/customers/privacy-requests", {
     signal,

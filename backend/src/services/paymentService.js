@@ -38,6 +38,7 @@ export function createPaymentService({
         method,
         idempotencyKey,
         payer: { name: order.nome_cliente, email: order.email_cliente },
+        expiresAt: attempt.expiresAt,
       });
       } catch (error) { await repository.uncertain(attempt.id); throw error; }
       const persisted = await repository.complete(attempt.id, external);
@@ -56,11 +57,15 @@ export function createPaymentService({
         dataId,
         payload,
       });
-      return repository.processWebhook({
+      const result = await repository.processWebhook({
         ...event,
         provider: provider.name,
         payloadHash: hash(JSON.stringify(payload)),
       });
+      // Logged after commit so log-based alerts never fire for a rolled-back event.
+      if (result.incident?.created)
+        console.error(JSON.stringify({ event: "PAYMENT_INCIDENT_OPENED", type: result.incident.type, reference: result.incident.reference }));
+      return result;
     },
   };
 }

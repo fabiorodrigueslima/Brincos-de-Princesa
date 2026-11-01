@@ -55,6 +55,7 @@ Cadastre no painel Vercel os valores correspondentes ao ambiente. Segredos somen
 | Integrações | `EXTERNAL_REQUEST_TIMEOUT_MS` | `4000` padrão, máximo `15000`. |
 | E-mail | `EMAIL_PROVIDER` | `http`. É necessário um serviço que implemente o contrato abaixo. |
 | E-mail | `EMAIL_WEBHOOK_URL`, `EMAIL_WEBHOOK_TOKEN` | Endpoint HTTPS e token de autenticação. |
+| Alertas | `OPS_ALERT_EMAIL` | Caixa da loja que recebe alertas de ocorrências de pagamento e prazos LGPD. Obrigatória em produção com `SITE_MODE=commerce`. |
 | Sessões | `CUSTOMER_SESSION_HOURS`, `ADMIN_SESSION_HOURS` | `168` e `8` por padrão. Cookies HttpOnly/Secure/SameSite em produção, sem Domain. |
 | Rate limit | `RATE_LIMIT_STORE` | `postgres`, ou omitido em produção. `memory` é recusado em produção. |
 | Cron | `CRON_SECRET` | Segredo aleatório exclusivo com pelo menos 32 caracteres; a Vercel envia `Authorization: Bearer …`. |
@@ -99,7 +100,7 @@ O cron de expiração remove uploads abandonados em lotes. Exclusão remota incl
 
 ## E-mail e jobs
 
-O adaptador HTTP envia `POST` com `Authorization: Bearer`, JSON `{template,to,variables}`. Templates exigidos: `password-reset` (`resetUrl`), `account-activation` (`activationUrl`), `order-received` e `payment-confirmed` (código do pedido nas variáveis persistidas). O serviço receptor deve renderizar e entregar essas mensagens e retornar HTTP 2xx somente após aceitar o envio.
+O adaptador HTTP envia `POST` com `Authorization: Bearer`, JSON `{template,to,variables}`. Templates exigidos: `password-reset` (`resetUrl`), `account-activation` (`activationUrl`), `order-received` e `payment-confirmed` (código do pedido nas variáveis persistidas) e `ops-alert` (`kind`, `title`, `reference`, `adminSection`; enviado para `OPS_ALERT_EMAIL`, sem dados pessoais de clientes). O serviço receptor deve renderizar e entregar essas mensagens e retornar HTTP 2xx somente após aceitar o envio.
 
 A outbox é persistente e o job usa `Idempotency-Key` derivado de `event_key`. O receptor deve deduplicar essa chave: a entrega é pelo menos uma vez, e interrupção após envio pode provocar repetição. Lotes de 10, até cinco tentativas, retomada de itens PROCESSING após dez minutos. Monitore FAILED com cinco tentativas, idade dos pendentes e falhas do cron; reprocessamento exige investigação da causa e ação administrativa deliberada.
 

@@ -1,5 +1,7 @@
 import { query, transaction } from "../config/database.js";
 import { AppError } from "../utils/AppError.js";
+import { PRIVACY_DEADLINES } from "../services/privacyDeadlines.js";
+import { enqueueOpsAlert } from "../services/opsAlerts.js";
 
 export const customerRepository = {
   async findByEmail(email) {
@@ -189,10 +191,18 @@ export const customerRepository = {
       })
     ).rows;
   },
+  async privacyRequests(customerId) {
+    return (await query({ text: `SELECT id,tipo,status,criado_em,prazo_em,prazo_fundamento,concluido_em,resposta FROM app.privacy_requests WHERE cliente_id=$1 ORDER BY criado_em DESC`, values: [customerId] })).rows;
+  },
   async createPrivacyRequest(customerId, type) {
-    const result = await query({ text: `INSERT INTO app.privacy_requests(cliente_id,tipo) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING id,tipo,status,criado_em`, values: [customerId,type] });
-    if (!result.rowCount) throw new AppError(409,"PRIVACY_REQUEST_EXISTS","Já existe uma solicitação deste tipo em análise.");
-    return result.rows[0];
+    const deadline = PRIVACY_DEADLINES[type];
+    return transaction(async (client) => {
+      const result = await client.query({ text: `INSERT INTO app.privacy_requests(cliente_id,tipo,prazo_em,prazo_fundamento) VALUES($1,$2,now()+make_interval(days => $3::integer),$4) ON CONFLICT DO NOTHING RETURNING id,tipo,status,criado_em,prazo_em,prazo_fundamento`, values: [customerId,type,deadline.days,deadline.basis] });
+      if (!result.rowCount) throw new AppError(409,"PRIVACY_REQUEST_EXISTS","Já existe uma solicitação deste tipo em análise.");
+      await client.query({ text: `INSERT INTO app.privacy_request_eventos(request_id,status_novo) VALUES($1,'OPEN')`, values: [result.rows[0].id] });
+      await enqueueOpsAlert(client, { key: `privacy-received:${result.rows[0].id}`, kind: "PRIVACY_RECEIVED", title: "Nova solicitação LGPD recebida", reference: `LGPD-${result.rows[0].id}`, adminSection: "privacy-requests" });
+      return result.rows[0];
+    });
   },
   async addAddress(id, value) {
     return transaction(async (client) => {

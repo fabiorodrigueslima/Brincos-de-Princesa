@@ -19,6 +19,7 @@ describe("privacy requests with isolated PostgreSQL", () => {
   });
   afterAll(async () => {
     if (!admin) return;
+    await admin.query({ text: `DELETE FROM app.privacy_request_eventos WHERE request_id IN (SELECT id FROM app.privacy_requests WHERE cliente_id=$1)`, values: [customerId] });
     await admin.query({ text: `DELETE FROM app.privacy_requests WHERE cliente_id=$1`, values: [customerId] });
     await admin.query({ text: `DELETE FROM app.clientes WHERE id=$1`, values: [customerId] });
     if (registeredCustomerId) {

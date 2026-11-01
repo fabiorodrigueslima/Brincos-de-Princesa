@@ -40,7 +40,7 @@ describe("customer authentication", () => {
         recordFailure: vi.fn(),
       };
       await expect(
-        createCustomerAuthService(repository).login({
+        createCustomerAuthService(repository, undefined, { isBlocked: async () => false, recordFailure: vi.fn(), recordSuccess: vi.fn() }).login({
           email: "x@example.com",
           password: "senha-errada-123",
         }),

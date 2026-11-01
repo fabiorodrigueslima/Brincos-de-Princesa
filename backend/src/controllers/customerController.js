@@ -1,5 +1,6 @@
 import { customerAuthService } from "../services/customerAuthService.js";
 import { customerRepository } from "../repositories/customerRepository.js";
+import { orderService } from "../services/orderService.js";
 import {
   CUSTOMER_COOKIE,
   customerCookieOptions,
@@ -15,7 +16,7 @@ export async function register(req, res) {
   sendSession(res, await customerAuthService.register(req.validated.body), 201);
 }
 export async function login(req, res) {
-  sendSession(res, await customerAuthService.login(req.validated.body));
+  sendSession(res, await customerAuthService.login(req.validated.body, req.ip));
 }
 export async function requestActivation(req, res) {
   res.status(202).json({ data: await customerAuthService.requestActivation(req.validated.body.email) });
@@ -37,7 +38,7 @@ export async function me(req, res) {
   res.json({
     data: {
       profile: await customerRepository.profile(req.customer.cliente_id),
-      csrfToken: await customerAuthService.refreshCsrf(req.customer),
+      csrfToken: await customerAuthService.refreshCsrf(req.customer, req.customerToken),
     },
   });
 }
@@ -110,4 +111,10 @@ export async function privacyRequest(req, res) {
         req.validated.body.type,
       ),
     });
+}
+export async function order(req, res) {
+  res.json({ data: await orderService.getForCustomer(req.validated.params.code, req.customer.cliente_id) });
+}
+export async function privacyRequests(req, res) {
+  res.json({ data: await customerRepository.privacyRequests(req.customer.cliente_id) });
 }

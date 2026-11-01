@@ -4,6 +4,7 @@ import { app } from '../src/app.js'
 import { adminLoginSchema } from '../src/validators/adminValidators.js'
 import { customerRegisterSchema, customerLoginSchema, customerActivationSchema, customerResetSchema, customerPasswordSchema } from '../src/validators/customerValidators.js'
 import { createCustomerAuthService, customerAuthService } from '../src/services/customerAuthService.js'
+const openThrottle = () => ({ isBlocked: async () => false, recordFailure: vi.fn(), recordSuccess: vi.fn() })
 import { adminAuthService } from '../src/services/adminAuthService.js'
 import { hashPassword, verifyPassword } from '../src/security/password.js'
 
@@ -50,6 +51,7 @@ describe('password API compatibility', () => {
       const response = await request(app).post(`/api/v1/customers/auth/${path}`).send(payload(password))
       expect(response.status).toBe(status)
       if (method === 'activate' || method === 'reset') expect(service).toHaveBeenLastCalledWith(token, password)
+      else if (method === 'login') expect(service).toHaveBeenLastCalledWith(payload(password), expect.any(String))
       else expect(service).toHaveBeenLastCalledWith(payload(password))
     }
   })
@@ -68,7 +70,7 @@ describe('password hashing and authentication compatibility', () => {
       create: vi.fn(async (value, password_hash) => (customer = { ...value, id: 1, ativo: true, password_hash })),
       createSession: vi.fn(), recordSuccess: vi.fn(), recordFailure: vi.fn(), updatePassword: vi.fn(),
     }
-    const service = createCustomerAuthService(repository)
+    const service = createCustomerAuthService(repository, undefined, openThrottle())
     await service.register(customerRegisterSchema.parse({ ...registration, password }))
     const storedHash = customer.password_hash
     expect(await verifyPassword(password, storedHash)).toBe(true)

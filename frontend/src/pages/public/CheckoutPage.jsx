@@ -68,7 +68,11 @@ export function CheckoutPage() {
       sessionStorage.removeItem(attemptKey)
       clearCart()
       window.location.assign(payment.checkoutUrl)
-    } catch (error) { setMessage(error.message); setLoading(false) }
+    } catch (error) {
+      // An expired or closed order cannot be paid again; the next attempt must create a new one.
+      if (['RESERVATION_EXPIRING', 'ORDER_NOT_PAYABLE', 'ORDER_NOT_FOUND'].includes(error.code)) { try { sessionStorage.removeItem('brinco-de-princesa:checkout:' + user.id) } catch { /* Storage indisponível: a próxima tentativa revalida no servidor. */ } }
+      setMessage(error.message); setLoading(false)
+    }
   }
 
   if (!items.length) return <section className="cart-empty container"><PageMeta title="Checkout" description="Checkout da Brinco de Princesa." noindex /><h1>Seu carrinho está vazio.</h1><p>Escolha uma peça antes de iniciar o checkout.</p><Link className="button button-primary" to="/loja">Continuar comprando</Link></section>

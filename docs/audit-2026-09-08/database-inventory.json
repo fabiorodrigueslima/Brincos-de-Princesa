@@ -1,0 +1,5728 @@
+{
+  "server": [
+    {
+      "server_version": "18.4"
+    }
+  ],
+  "tables": [
+    {
+      "table_name": "audit_logs"
+    },
+    {
+      "table_name": "banners"
+    },
+    {
+      "table_name": "categorias"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens"
+    },
+    {
+      "table_name": "cliente_sessoes"
+    },
+    {
+      "table_name": "clientes"
+    },
+    {
+      "table_name": "colecoes"
+    },
+    {
+      "table_name": "configuracoes"
+    },
+    {
+      "table_name": "cupom_categorias"
+    },
+    {
+      "table_name": "cupom_produtos"
+    },
+    {
+      "table_name": "cupom_utilizacoes"
+    },
+    {
+      "table_name": "cupons"
+    },
+    {
+      "table_name": "curso_sessoes"
+    },
+    {
+      "table_name": "cursos"
+    },
+    {
+      "table_name": "email_outbox"
+    },
+    {
+      "table_name": "enderecos"
+    },
+    {
+      "table_name": "idempotency_keys"
+    },
+    {
+      "table_name": "movimentos_estoque"
+    },
+    {
+      "table_name": "pagamentos"
+    },
+    {
+      "table_name": "password_reset_tokens"
+    },
+    {
+      "table_name": "pedido_itens"
+    },
+    {
+      "table_name": "pedido_status_historico"
+    },
+    {
+      "table_name": "pedidos"
+    },
+    {
+      "table_name": "privacy_requests"
+    },
+    {
+      "table_name": "produto_colecoes"
+    },
+    {
+      "table_name": "produto_imagens"
+    },
+    {
+      "table_name": "produto_variantes"
+    },
+    {
+      "table_name": "produtos"
+    },
+    {
+      "table_name": "reservas_estoque"
+    },
+    {
+      "table_name": "schema_migrations"
+    },
+    {
+      "table_name": "sessoes"
+    },
+    {
+      "table_name": "usuarios_admin"
+    },
+    {
+      "table_name": "webhook_eventos"
+    }
+  ],
+  "columns": [
+    {
+      "table_name": "audit_logs",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "admin_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "acao",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "tipo_recurso",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "recurso_id",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "resultado",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "request_id",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "ip_hash",
+      "data_type": "character",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "metadados",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "table_name": "audit_logs",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "banners",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "titulo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "subtitulo",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "imagem_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "link_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "texto_botao",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "posicao",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'HOME_HERO'::character varying"
+    },
+    {
+      "table_name": "banners",
+      "column_name": "ativo",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "banners",
+      "column_name": "ordem",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "banners",
+      "column_name": "inicia_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "termina_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "banners",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "banners",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "categoria_pai_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "slug",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "descricao",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "ativa",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "ordem",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "categorias",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "column_name": "cliente_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "column_name": "token_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "column_name": "usado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "cliente_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "token_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "csrf_secret_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "revogada_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "public_id",
+      "data_type": "uuid",
+      "is_nullable": "NO",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "email",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "sobrenome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "telefone",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "ativo",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "password_hash",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "email_verificado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "tentativas_login_falhas",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "bloqueado_ate",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "clientes",
+      "column_name": "anonimizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "slug",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "descricao",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "imagem_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "ativa",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "destaque",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "publicada_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "colecoes",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "configuracoes",
+      "column_name": "chave",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "configuracoes",
+      "column_name": "valor",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "configuracoes",
+      "column_name": "descricao",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "configuracoes",
+      "column_name": "publica",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "configuracoes",
+      "column_name": "atualizado_por",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "configuracoes",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cupom_categorias",
+      "column_name": "cupom_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_categorias",
+      "column_name": "categoria_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_produtos",
+      "column_name": "cupom_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_produtos",
+      "column_name": "produto_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "cupom_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "pedido_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "cliente_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "email_normalizado",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "desconto_aplicado",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "codigo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "descricao",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "tipo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "valor",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "pedido_minimo",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "desconto_maximo",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "limite_usos",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "limite_por_cliente",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "1"
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "usos",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "inicia_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "ativo",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cupons",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "curso_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "inicia_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "termina_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "local",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "vagas",
+      "data_type": "smallint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'SCHEDULED'::character varying"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "publica",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "slug",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "resumo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "''::character varying"
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "descricao",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "''::text"
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "imagem_url",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "imagem_alt",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'DRAFT'::character varying"
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "destaque",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "publicado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "cursos",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "event_key",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "template",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "recipient",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "variables",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'PENDING'::character varying"
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "attempts",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "available_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "locked_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "sent_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "last_error",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "email_outbox",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "cliente_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "apelido",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "cep",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "rua",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "numero",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "complemento",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "bairro",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "cidade",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "uf",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "destinatario",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "principal",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "enderecos",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "escopo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "chave_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "request_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "status_code",
+      "data_type": "smallint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "response_body",
+      "data_type": "jsonb",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "recurso_id",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "idempotency_keys",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "variante_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "pedido_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "admin_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "tipo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "quantidade",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "saldo_apos",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "motivo",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "pedido_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "provedor",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "gateway_payment_id",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "idempotency_key",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'PENDING'::character varying"
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "metodo",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "moeda",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": "'BRL'::bpchar"
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "valor",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "aprovado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pagamentos",
+      "column_name": "gateway_preference_id",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "column_name": "admin_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "column_name": "token_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "column_name": "usado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "pedido_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "produto_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "variante_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "nome_produto",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "sku",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "nome_variante",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "atributos_variante",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "quantidade",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "preco_unitario",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_itens",
+      "column_name": "subtotal",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "pedido_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "status_anterior",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "status_novo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "admin_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "motivo",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "column_name": "origem",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'SYSTEM'::character varying"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "codigo_publico",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "access_token_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "cliente_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "cupom_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'PENDING_PAYMENT'::character varying"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "email_cliente",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "nome_cliente",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "telefone_cliente",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "endereco_entrega",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "moeda",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": "'BRL'::bpchar"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "subtotal",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "desconto",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "frete",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "total",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "observacoes_cliente",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "cancelado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "frete_metodo",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "frete_transportadora",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "pedidos",
+      "column_name": "frete_prazo_dias",
+      "data_type": "smallint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "privacy_requests",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "privacy_requests",
+      "column_name": "cliente_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "privacy_requests",
+      "column_name": "tipo",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "privacy_requests",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'OPEN'::character varying"
+    },
+    {
+      "table_name": "privacy_requests",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "privacy_requests",
+      "column_name": "concluido_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_colecoes",
+      "column_name": "produto_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_colecoes",
+      "column_name": "colecao_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_colecoes",
+      "column_name": "ordem",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "produto_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "variante_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "url",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "alt_text",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "mime_type",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "largura_px",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "altura_px",
+      "data_type": "integer",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "ordem",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "principal",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "produto_imagens",
+      "column_name": "storage_key",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "produto_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "sku",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "atributos",
+      "data_type": "jsonb",
+      "is_nullable": "NO",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "preco",
+      "data_type": "numeric",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "preco_promocional",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "estoque",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "estoque_reservado",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "ativa",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "peso_gramas",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "largura_cm",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "altura_cm",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produto_variantes",
+      "column_name": "comprimento_cm",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "categoria_id",
+      "data_type": "bigint",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "slug",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "descricao",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": "''::text"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "materiais",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "medidas",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "peso_gramas",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "cuidados",
+      "data_type": "text",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "prazo_producao_dias",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'DRAFT'::character varying"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "destaque",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "novidade",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "false"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "meta_title",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "meta_description",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "publicado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "largura_cm",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "altura_cm",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "produtos",
+      "column_name": "comprimento_cm",
+      "data_type": "numeric",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "pedido_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "variante_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "quantidade",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'ACTIVE'::character varying"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "version",
+      "data_type": "integer",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "name",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "checksum",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "schema_migrations",
+      "column_name": "applied_at",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "admin_id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "token_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "csrf_secret_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "ip_hash",
+      "data_type": "character",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "user_agent_hash",
+      "data_type": "character",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "expira_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "ultimo_uso_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "revogada_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "sessoes",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "email",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "nome",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "password_hash",
+      "data_type": "text",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "papel",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'MANAGER'::character varying"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "ativo",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": "true"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "tentativas_login_falhas",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "bloqueado_ate",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "ultimo_login_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "senha_alterada_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "criado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "column_name": "atualizado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "id",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "provedor",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "gateway_event_id",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "tipo_evento",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "payload_hash",
+      "data_type": "character",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "assinatura_valida",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "status_processamento",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "column_default": "'RECEIVED'::character varying"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "tentativas",
+      "data_type": "smallint",
+      "is_nullable": "NO",
+      "column_default": "0"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "erro_codigo",
+      "data_type": "character varying",
+      "is_nullable": "YES",
+      "column_default": null
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "recebido_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "NO",
+      "column_default": "now()"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "column_name": "processado_em",
+      "data_type": "timestamp with time zone",
+      "is_nullable": "YES",
+      "column_default": null
+    }
+  ],
+  "constraints": [
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_acao_not_null",
+      "contype": "n",
+      "definition": "NOT NULL acao"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_admin_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (admin_id) REFERENCES app.usuarios_admin(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_metadados_not_null",
+      "contype": "n",
+      "definition": "NOT NULL metadados"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_resultado_check",
+      "contype": "c",
+      "definition": "CHECK (((resultado)::text = ANY ((ARRAY['SUCCESS'::character varying, 'DENIED'::character varying, 'FAILED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_resultado_not_null",
+      "contype": "n",
+      "definition": "NOT NULL resultado"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_metadados_objeto",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(metadados) = 'object'::text))"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_ativo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativo"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_ordem_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ordem"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_periodo_valido",
+      "contype": "c",
+      "definition": "CHECK (((termina_em IS NULL) OR (inicia_em IS NULL) OR (termina_em > inicia_em)))"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_posicao_not_null",
+      "contype": "n",
+      "definition": "NOT NULL posicao"
+    },
+    {
+      "table_name": "banners",
+      "conname": "banners_titulo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL titulo"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_ativa_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativa"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_categoria_pai_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (categoria_pai_id) REFERENCES app.categorias(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_ordem_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ordem"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_sem_auto_referencia",
+      "contype": "c",
+      "definition": "CHECK (((categoria_pai_id IS NULL) OR (categoria_pai_id <> id)))"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_slug_formato",
+      "contype": "c",
+      "definition": "CHECK (((slug)::text ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'::text))"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_slug_key",
+      "contype": "u",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "categorias",
+      "conname": "categorias_slug_not_null",
+      "contype": "n",
+      "definition": "NOT NULL slug"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_cliente_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cliente_id) REFERENCES app.clientes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_cliente_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cliente_id"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_expira_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expira_em"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_token_hash_key",
+      "contype": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_password_reset_tokens_token_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL token_hash"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "conname": "cliente_reset_expiracao",
+      "contype": "c",
+      "definition": "CHECK ((expira_em > criado_em))"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_cliente_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cliente_id) REFERENCES app.clientes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_cliente_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cliente_id"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_csrf_secret_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL csrf_secret_hash"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_expira_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expira_em"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_expiracao",
+      "contype": "c",
+      "definition": "CHECK ((expira_em > criado_em))"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_token_hash_key",
+      "contype": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "conname": "cliente_sessoes_token_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL token_hash"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_ativo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativo"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_email_formato",
+      "contype": "c",
+      "definition": "CHECK ((POSITION(('@'::text) IN (email)) > 1))"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_email_not_null",
+      "contype": "n",
+      "definition": "NOT NULL email"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_public_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (public_id)"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_public_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL public_id"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_sobrenome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL sobrenome"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_tentativas_login_falhas_check",
+      "contype": "c",
+      "definition": "CHECK ((tentativas_login_falhas >= 0))"
+    },
+    {
+      "table_name": "clientes",
+      "conname": "clientes_tentativas_login_falhas_not_null",
+      "contype": "n",
+      "definition": "NOT NULL tentativas_login_falhas"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_ativa_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativa"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_destaque_not_null",
+      "contype": "n",
+      "definition": "NOT NULL destaque"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_slug_formato",
+      "contype": "c",
+      "definition": "CHECK (((slug)::text ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'::text))"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_slug_key",
+      "contype": "u",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "colecoes",
+      "conname": "colecoes_slug_not_null",
+      "contype": "n",
+      "definition": "NOT NULL slug"
+    },
+    {
+      "table_name": "configuracoes",
+      "conname": "configuracoes_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "configuracoes",
+      "conname": "configuracoes_atualizado_por_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (atualizado_por) REFERENCES app.usuarios_admin(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "configuracoes",
+      "conname": "configuracoes_chave_not_null",
+      "contype": "n",
+      "definition": "NOT NULL chave"
+    },
+    {
+      "table_name": "configuracoes",
+      "conname": "configuracoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (chave)"
+    },
+    {
+      "table_name": "configuracoes",
+      "conname": "configuracoes_publica_not_null",
+      "contype": "n",
+      "definition": "NOT NULL publica"
+    },
+    {
+      "table_name": "configuracoes",
+      "conname": "configuracoes_valor_not_null",
+      "contype": "n",
+      "definition": "NOT NULL valor"
+    },
+    {
+      "table_name": "cupom_categorias",
+      "conname": "cupom_categorias_categoria_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (categoria_id) REFERENCES app.categorias(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "cupom_categorias",
+      "conname": "cupom_categorias_categoria_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL categoria_id"
+    },
+    {
+      "table_name": "cupom_categorias",
+      "conname": "cupom_categorias_cupom_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cupom_id) REFERENCES app.cupons(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "cupom_categorias",
+      "conname": "cupom_categorias_cupom_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cupom_id"
+    },
+    {
+      "table_name": "cupom_categorias",
+      "conname": "cupom_categorias_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (cupom_id, categoria_id)"
+    },
+    {
+      "table_name": "cupom_produtos",
+      "conname": "cupom_produtos_cupom_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cupom_id) REFERENCES app.cupons(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "cupom_produtos",
+      "conname": "cupom_produtos_cupom_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cupom_id"
+    },
+    {
+      "table_name": "cupom_produtos",
+      "conname": "cupom_produtos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (cupom_id, produto_id)"
+    },
+    {
+      "table_name": "cupom_produtos",
+      "conname": "cupom_produtos_produto_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (produto_id) REFERENCES app.produtos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "cupom_produtos",
+      "conname": "cupom_produtos_produto_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL produto_id"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_cliente_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cliente_id) REFERENCES app.clientes(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_cupom_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cupom_id) REFERENCES app.cupons(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_cupom_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cupom_id"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_desconto_aplicado_check",
+      "contype": "c",
+      "definition": "CHECK ((desconto_aplicado >= (0)::numeric))"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_desconto_aplicado_not_null",
+      "contype": "n",
+      "definition": "NOT NULL desconto_aplicado"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_email_normalizado_not_null",
+      "contype": "n",
+      "definition": "NOT NULL email_normalizado"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_pedido_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (pedido_id) REFERENCES app.pedidos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_pedido_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (pedido_id)"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_pedido_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL pedido_id"
+    },
+    {
+      "table_name": "cupom_utilizacoes",
+      "conname": "cupom_utilizacoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_ativo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativo"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_codigo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL codigo"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_desconto_maximo_check",
+      "contype": "c",
+      "definition": "CHECK (((desconto_maximo IS NULL) OR (desconto_maximo > (0)::numeric)))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_limite_por_cliente_check",
+      "contype": "c",
+      "definition": "CHECK ((limite_por_cliente > 0))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_limite_por_cliente_not_null",
+      "contype": "n",
+      "definition": "NOT NULL limite_por_cliente"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_limite_usos_check",
+      "contype": "c",
+      "definition": "CHECK (((limite_usos IS NULL) OR (limite_usos > 0)))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_pedido_minimo_check",
+      "contype": "c",
+      "definition": "CHECK ((pedido_minimo >= (0)::numeric))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_pedido_minimo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL pedido_minimo"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_percentual_valido",
+      "contype": "c",
+      "definition": "CHECK ((((tipo)::text <> 'PERCENT'::text) OR (valor <= (100)::numeric)))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_periodo_valido",
+      "contype": "c",
+      "definition": "CHECK (((expira_em IS NULL) OR (inicia_em IS NULL) OR (expira_em > inicia_em)))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_tipo_check",
+      "contype": "c",
+      "definition": "CHECK (((tipo)::text = ANY ((ARRAY['PERCENT'::character varying, 'FIXED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_tipo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL tipo"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_usos_check",
+      "contype": "c",
+      "definition": "CHECK ((usos >= 0))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_usos_not_null",
+      "contype": "n",
+      "definition": "NOT NULL usos"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_valor_check",
+      "contype": "c",
+      "definition": "CHECK ((valor > (0)::numeric))"
+    },
+    {
+      "table_name": "cupons",
+      "conname": "cupons_valor_not_null",
+      "contype": "n",
+      "definition": "NOT NULL valor"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_curso_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (curso_id) REFERENCES app.cursos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_curso_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL curso_id"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_periodo_valido",
+      "contype": "c",
+      "definition": "CHECK (((termina_em IS NULL) OR (inicia_em IS NULL) OR (termina_em > inicia_em)))"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_publica_not_null",
+      "contype": "n",
+      "definition": "NOT NULL publica"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['SCHEDULED'::character varying, 'CANCELLED'::character varying, 'COMPLETED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "conname": "curso_sessoes_vagas_check",
+      "contype": "c",
+      "definition": "CHECK (((vagas IS NULL) OR (vagas > 0)))"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_descricao_not_null",
+      "contype": "n",
+      "definition": "NOT NULL descricao"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_destaque_not_null",
+      "contype": "n",
+      "definition": "NOT NULL destaque"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_imagem_coerente",
+      "contype": "c",
+      "definition": "CHECK (((imagem_url IS NOT NULL) OR (imagem_alt IS NULL)))"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_publicacao_coerente",
+      "contype": "c",
+      "definition": "CHECK ((((status)::text <> 'PUBLISHED'::text) OR (publicado_em IS NOT NULL)))"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_resumo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL resumo"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_slug_formato",
+      "contype": "c",
+      "definition": "CHECK (((slug)::text ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'::text))"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_slug_key",
+      "contype": "u",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_slug_not_null",
+      "contype": "n",
+      "definition": "NOT NULL slug"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying, 'ARCHIVED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "cursos",
+      "conname": "cursos_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_attempts_check",
+      "contype": "c",
+      "definition": "CHECK ((attempts >= 0))"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_attempts_not_null",
+      "contype": "n",
+      "definition": "NOT NULL attempts"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_available_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL available_at"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_event_key_key",
+      "contype": "u",
+      "definition": "UNIQUE (event_key)"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_event_key_not_null",
+      "contype": "n",
+      "definition": "NOT NULL event_key"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_recipient_not_null",
+      "contype": "n",
+      "definition": "NOT NULL recipient"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'PROCESSING'::character varying, 'SENT'::character varying, 'FAILED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_template_not_null",
+      "contype": "n",
+      "definition": "NOT NULL template"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_variables_check",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(variables) = 'object'::text))"
+    },
+    {
+      "table_name": "email_outbox",
+      "conname": "email_outbox_variables_not_null",
+      "contype": "n",
+      "definition": "NOT NULL variables"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_bairro_not_null",
+      "contype": "n",
+      "definition": "NOT NULL bairro"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_cep_formato",
+      "contype": "c",
+      "definition": "CHECK (((cep)::text ~ '^[0-9]{5}-?[0-9]{3}$'::text))"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_cep_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cep"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_cidade_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cidade"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_cliente_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cliente_id) REFERENCES app.clientes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_cliente_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cliente_id"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_destinatario_not_null",
+      "contype": "n",
+      "definition": "NOT NULL destinatario"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_numero_not_null",
+      "contype": "n",
+      "definition": "NOT NULL numero"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_principal_not_null",
+      "contype": "n",
+      "definition": "NOT NULL principal"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_rua_not_null",
+      "contype": "n",
+      "definition": "NOT NULL rua"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_uf_formato",
+      "contype": "c",
+      "definition": "CHECK ((uf ~ '^[A-Z]{2}$'::text))"
+    },
+    {
+      "table_name": "enderecos",
+      "conname": "enderecos_uf_not_null",
+      "contype": "n",
+      "definition": "NOT NULL uf"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_expiracao_valida",
+      "contype": "c",
+      "definition": "CHECK ((expira_em > criado_em))"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_chave_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL chave_hash"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_escopo_chave_hash_key",
+      "contype": "u",
+      "definition": "UNIQUE (escopo, chave_hash)"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_escopo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL escopo"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_expira_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expira_em"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_request_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL request_hash"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "conname": "idempotency_keys_status_code_check",
+      "contype": "c",
+      "definition": "CHECK (((status_code IS NULL) OR ((status_code >= 100) AND (status_code <= 599))))"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_admin_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (admin_id) REFERENCES app.usuarios_admin(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_pedido_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (pedido_id) REFERENCES app.pedidos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_quantidade_check",
+      "contype": "c",
+      "definition": "CHECK ((quantidade <> 0))"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_quantidade_not_null",
+      "contype": "n",
+      "definition": "NOT NULL quantidade"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_saldo_apos_check",
+      "contype": "c",
+      "definition": "CHECK ((saldo_apos >= 0))"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_saldo_apos_not_null",
+      "contype": "n",
+      "definition": "NOT NULL saldo_apos"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_tipo_check",
+      "contype": "c",
+      "definition": "CHECK (((tipo)::text = ANY ((ARRAY['INITIAL'::character varying, 'ADJUSTMENT'::character varying, 'RESERVATION'::character varying, 'RELEASE'::character varying, 'SALE'::character varying, 'RETURN'::character varying])::text[])))"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_tipo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL tipo"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_variante_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (variante_id) REFERENCES app.produto_variantes(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "conname": "movimentos_estoque_variante_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL variante_id"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_idempotency_key_key",
+      "contype": "u",
+      "definition": "UNIQUE (idempotency_key)"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_idempotency_key_not_null",
+      "contype": "n",
+      "definition": "NOT NULL idempotency_key"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_moeda_check",
+      "contype": "c",
+      "definition": "CHECK ((moeda ~ '^[A-Z]{3}$'::text))"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_moeda_not_null",
+      "contype": "n",
+      "definition": "NOT NULL moeda"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_pedido_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (pedido_id) REFERENCES app.pedidos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_pedido_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL pedido_id"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_provedor_gateway_payment_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (provedor, gateway_payment_id)"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_provedor_not_null",
+      "contype": "n",
+      "definition": "NOT NULL provedor"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['PENDING'::character varying, 'AUTHORIZED'::character varying, 'APPROVED'::character varying, 'DECLINED'::character varying, 'CANCELLED'::character varying, 'REFUNDED'::character varying, 'CHARGEBACK'::character varying])::text[])))"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_valor_check",
+      "contype": "c",
+      "definition": "CHECK ((valor >= (0)::numeric))"
+    },
+    {
+      "table_name": "pagamentos",
+      "conname": "pagamentos_valor_not_null",
+      "contype": "n",
+      "definition": "NOT NULL valor"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_admin_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (admin_id) REFERENCES app.usuarios_admin(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_admin_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL admin_id"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_expira_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expira_em"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_token_hash_key",
+      "contype": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "password_reset_tokens_token_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL token_hash"
+    },
+    {
+      "table_name": "password_reset_tokens",
+      "conname": "reset_expiracao_valida",
+      "contype": "c",
+      "definition": "CHECK ((expira_em > criado_em))"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_atributos_objeto",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(atributos_variante) = 'object'::text))"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_atributos_variante_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atributos_variante"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_nome_produto_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome_produto"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_nome_variante_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome_variante"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_pedido_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (pedido_id) REFERENCES app.pedidos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_pedido_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL pedido_id"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_preco_unitario_check",
+      "contype": "c",
+      "definition": "CHECK ((preco_unitario >= (0)::numeric))"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_preco_unitario_not_null",
+      "contype": "n",
+      "definition": "NOT NULL preco_unitario"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_produto_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (produto_id) REFERENCES app.produtos(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_quantidade_check",
+      "contype": "c",
+      "definition": "CHECK ((quantidade > 0))"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_quantidade_not_null",
+      "contype": "n",
+      "definition": "NOT NULL quantidade"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_sku_not_null",
+      "contype": "n",
+      "definition": "NOT NULL sku"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_subtotal_check",
+      "contype": "c",
+      "definition": "CHECK ((subtotal >= (0)::numeric))"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_subtotal_coerente",
+      "contype": "c",
+      "definition": "CHECK ((subtotal = (preco_unitario * (quantidade)::numeric)))"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_subtotal_not_null",
+      "contype": "n",
+      "definition": "NOT NULL subtotal"
+    },
+    {
+      "table_name": "pedido_itens",
+      "conname": "pedido_itens_variante_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (variante_id) REFERENCES app.produto_variantes(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_admin_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (admin_id) REFERENCES app.usuarios_admin(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_origem_check",
+      "contype": "c",
+      "definition": "CHECK (((origem)::text = ANY ((ARRAY['SYSTEM'::character varying, 'WEBHOOK'::character varying, 'ADMIN'::character varying, 'CUSTOMER'::character varying])::text[])))"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_origem_not_null",
+      "contype": "n",
+      "definition": "NOT NULL origem"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_pedido_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (pedido_id) REFERENCES app.pedidos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_pedido_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL pedido_id"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "conname": "pedido_status_historico_status_novo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status_novo"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_access_token_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL access_token_hash"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_cliente_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cliente_id) REFERENCES app.clientes(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_codigo_publico_key",
+      "contype": "u",
+      "definition": "UNIQUE (codigo_publico)"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_codigo_publico_not_null",
+      "contype": "n",
+      "definition": "NOT NULL codigo_publico"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_cupom_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cupom_id) REFERENCES app.cupons(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_desconto_check",
+      "contype": "c",
+      "definition": "CHECK ((desconto >= (0)::numeric))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_desconto_not_null",
+      "contype": "n",
+      "definition": "NOT NULL desconto"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_desconto_valido",
+      "contype": "c",
+      "definition": "CHECK ((desconto <= subtotal))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_email_cliente_not_null",
+      "contype": "n",
+      "definition": "NOT NULL email_cliente"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_email_formato",
+      "contype": "c",
+      "definition": "CHECK ((POSITION(('@'::text) IN (email_cliente)) > 1))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_endereco_entrega_not_null",
+      "contype": "n",
+      "definition": "NOT NULL endereco_entrega"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_endereco_objeto",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(endereco_entrega) = 'object'::text))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_frete_check",
+      "contype": "c",
+      "definition": "CHECK ((frete >= (0)::numeric))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_frete_not_null",
+      "contype": "n",
+      "definition": "NOT NULL frete"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_frete_prazo_dias_check",
+      "contype": "c",
+      "definition": "CHECK (((frete_prazo_dias IS NULL) OR (frete_prazo_dias >= 0)))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_moeda_check",
+      "contype": "c",
+      "definition": "CHECK ((moeda ~ '^[A-Z]{3}$'::text))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_moeda_not_null",
+      "contype": "n",
+      "definition": "NOT NULL moeda"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_nome_cliente_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome_cliente"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['PENDING_PAYMENT'::character varying, 'PAID'::character varying, 'IN_PRODUCTION'::character varying, 'READY_TO_SHIP'::character varying, 'SHIPPED'::character varying, 'DELIVERED'::character varying, 'CANCELLED'::character varying, 'REFUNDED'::character varying, 'CHARGEBACK'::character varying])::text[])))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_subtotal_check",
+      "contype": "c",
+      "definition": "CHECK ((subtotal >= (0)::numeric))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_subtotal_not_null",
+      "contype": "n",
+      "definition": "NOT NULL subtotal"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_total_check",
+      "contype": "c",
+      "definition": "CHECK ((total >= (0)::numeric))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_total_coerente",
+      "contype": "c",
+      "definition": "CHECK ((total = ((subtotal - desconto) + frete)))"
+    },
+    {
+      "table_name": "pedidos",
+      "conname": "pedidos_total_not_null",
+      "contype": "n",
+      "definition": "NOT NULL total"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_cliente_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (cliente_id) REFERENCES app.clientes(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_cliente_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL cliente_id"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['OPEN'::character varying, 'IN_REVIEW'::character varying, 'COMPLETED'::character varying, 'DENIED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_tipo_check",
+      "contype": "c",
+      "definition": "CHECK (((tipo)::text = ANY ((ARRAY['ACCESS'::character varying, 'CORRECTION'::character varying, 'DELETION'::character varying])::text[])))"
+    },
+    {
+      "table_name": "privacy_requests",
+      "conname": "privacy_requests_tipo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL tipo"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "conname": "produto_colecoes_colecao_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (colecao_id) REFERENCES app.colecoes(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "conname": "produto_colecoes_colecao_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL colecao_id"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "conname": "produto_colecoes_ordem_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ordem"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "conname": "produto_colecoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (produto_id, colecao_id)"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "conname": "produto_colecoes_produto_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (produto_id) REFERENCES app.produtos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "conname": "produto_colecoes_produto_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL produto_id"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_alt_text_not_null",
+      "contype": "n",
+      "definition": "NOT NULL alt_text"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_altura_px_check",
+      "contype": "c",
+      "definition": "CHECK (((altura_px IS NULL) OR (altura_px > 0)))"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_largura_px_check",
+      "contype": "c",
+      "definition": "CHECK (((largura_px IS NULL) OR (largura_px > 0)))"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_ordem_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ordem"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_principal_not_null",
+      "contype": "n",
+      "definition": "NOT NULL principal"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_produto_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (produto_id) REFERENCES app.produtos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_produto_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL produto_id"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_url_not_null",
+      "contype": "n",
+      "definition": "NOT NULL url"
+    },
+    {
+      "table_name": "produto_imagens",
+      "conname": "produto_imagens_variante_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (variante_id) REFERENCES app.produto_variantes(id) ON DELETE SET NULL"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_altura_cm_check",
+      "contype": "c",
+      "definition": "CHECK (((altura_cm IS NULL) OR (altura_cm > (0)::numeric)))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_ativa_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativa"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_atributos_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atributos"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_comprimento_cm_check",
+      "contype": "c",
+      "definition": "CHECK (((comprimento_cm IS NULL) OR (comprimento_cm > (0)::numeric)))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_estoque_check",
+      "contype": "c",
+      "definition": "CHECK ((estoque >= 0))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_estoque_not_null",
+      "contype": "n",
+      "definition": "NOT NULL estoque"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_estoque_reservado_check",
+      "contype": "c",
+      "definition": "CHECK ((estoque_reservado >= 0))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_estoque_reservado_not_null",
+      "contype": "n",
+      "definition": "NOT NULL estoque_reservado"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_largura_cm_check",
+      "contype": "c",
+      "definition": "CHECK (((largura_cm IS NULL) OR (largura_cm > (0)::numeric)))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_peso_gramas_check",
+      "contype": "c",
+      "definition": "CHECK (((peso_gramas IS NULL) OR (peso_gramas > (0)::numeric)))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_preco_check",
+      "contype": "c",
+      "definition": "CHECK ((preco >= (0)::numeric))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_preco_not_null",
+      "contype": "n",
+      "definition": "NOT NULL preco"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_produto_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (produto_id) REFERENCES app.produtos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_produto_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL produto_id"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_sku_key",
+      "contype": "u",
+      "definition": "UNIQUE (sku)"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "produto_variantes_sku_not_null",
+      "contype": "n",
+      "definition": "NOT NULL sku"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "variantes_atributos_objeto",
+      "contype": "c",
+      "definition": "CHECK ((jsonb_typeof(atributos) = 'object'::text))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "variantes_promocao_valida",
+      "contype": "c",
+      "definition": "CHECK (((preco_promocional IS NULL) OR ((preco_promocional >= (0)::numeric) AND (preco_promocional < preco))))"
+    },
+    {
+      "table_name": "produto_variantes",
+      "conname": "variantes_reserva_valida",
+      "contype": "c",
+      "definition": "CHECK ((estoque_reservado <= estoque))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_altura_cm_check",
+      "contype": "c",
+      "definition": "CHECK (((altura_cm IS NULL) OR (altura_cm > (0)::numeric)))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_categoria_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (categoria_id) REFERENCES app.categorias(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_comprimento_cm_check",
+      "contype": "c",
+      "definition": "CHECK (((comprimento_cm IS NULL) OR (comprimento_cm > (0)::numeric)))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_descricao_not_null",
+      "contype": "n",
+      "definition": "NOT NULL descricao"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_destaque_not_null",
+      "contype": "n",
+      "definition": "NOT NULL destaque"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_largura_cm_check",
+      "contype": "c",
+      "definition": "CHECK (((largura_cm IS NULL) OR (largura_cm > (0)::numeric)))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_novidade_not_null",
+      "contype": "n",
+      "definition": "NOT NULL novidade"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_peso_gramas_check",
+      "contype": "c",
+      "definition": "CHECK (((peso_gramas IS NULL) OR (peso_gramas >= (0)::numeric)))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_prazo_producao_dias_check",
+      "contype": "c",
+      "definition": "CHECK ((prazo_producao_dias >= 0))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_prazo_producao_dias_not_null",
+      "contype": "n",
+      "definition": "NOT NULL prazo_producao_dias"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_slug_formato",
+      "contype": "c",
+      "definition": "CHECK (((slug)::text ~ '^[a-z0-9]+(?:-[a-z0-9]+)*$'::text))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_slug_key",
+      "contype": "u",
+      "definition": "UNIQUE (slug)"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_slug_not_null",
+      "contype": "n",
+      "definition": "NOT NULL slug"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'ACTIVE'::character varying, 'ARCHIVED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "produtos",
+      "conname": "produtos_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_expira_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expira_em"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_pedido_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (pedido_id) REFERENCES app.pedidos(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_pedido_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL pedido_id"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_pedido_id_variante_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (pedido_id, variante_id)"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_quantidade_check",
+      "contype": "c",
+      "definition": "CHECK ((quantidade > 0))"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_quantidade_not_null",
+      "contype": "n",
+      "definition": "NOT NULL quantidade"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_status_check",
+      "contype": "c",
+      "definition": "CHECK (((status)::text = ANY ((ARRAY['ACTIVE'::character varying, 'CONSUMED'::character varying, 'RELEASED'::character varying, 'EXPIRED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_status_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_variante_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (variante_id) REFERENCES app.produto_variantes(id) ON DELETE RESTRICT"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "conname": "reservas_estoque_variante_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL variante_id"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_applied_at_not_null",
+      "contype": "n",
+      "definition": "NOT NULL applied_at"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_checksum_check",
+      "contype": "c",
+      "definition": "CHECK ((checksum ~ '^[a-f0-9]{64}$'::text))"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_checksum_not_null",
+      "contype": "n",
+      "definition": "NOT NULL checksum"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_name_key",
+      "contype": "u",
+      "definition": "UNIQUE (name)"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_name_not_null",
+      "contype": "n",
+      "definition": "NOT NULL name"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_version_check",
+      "contype": "c",
+      "definition": "CHECK ((version > 0))"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_version_key",
+      "contype": "u",
+      "definition": "UNIQUE (version)"
+    },
+    {
+      "table_name": "schema_migrations",
+      "conname": "schema_migrations_version_not_null",
+      "contype": "n",
+      "definition": "NOT NULL version"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_admin_id_fkey",
+      "contype": "f",
+      "definition": "FOREIGN KEY (admin_id) REFERENCES app.usuarios_admin(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_admin_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL admin_id"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_csrf_secret_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL csrf_secret_hash"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_expira_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL expira_em"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_expiracao_valida",
+      "contype": "c",
+      "definition": "CHECK ((expira_em > criado_em))"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_token_hash_key",
+      "contype": "u",
+      "definition": "UNIQUE (token_hash)"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_token_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL token_hash"
+    },
+    {
+      "table_name": "sessoes",
+      "conname": "sessoes_ultimo_uso_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ultimo_uso_em"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_ativo_not_null",
+      "contype": "n",
+      "definition": "NOT NULL ativo"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_atualizado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL atualizado_em"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_criado_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL criado_em"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_email_formato",
+      "contype": "c",
+      "definition": "CHECK ((POSITION(('@'::text) IN (email)) > 1))"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_email_not_null",
+      "contype": "n",
+      "definition": "NOT NULL email"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_nome_not_null",
+      "contype": "n",
+      "definition": "NOT NULL nome"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_papel_check",
+      "contype": "c",
+      "definition": "CHECK (((papel)::text = ANY ((ARRAY['OWNER'::character varying, 'MANAGER'::character varying, 'FULFILLMENT'::character varying])::text[])))"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_papel_not_null",
+      "contype": "n",
+      "definition": "NOT NULL papel"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_password_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL password_hash"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_senha_alterada_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL senha_alterada_em"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_tentativas_login_falhas_check",
+      "contype": "c",
+      "definition": "CHECK ((tentativas_login_falhas >= 0))"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "conname": "usuarios_admin_tentativas_login_falhas_not_null",
+      "contype": "n",
+      "definition": "NOT NULL tentativas_login_falhas"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_assinatura_valida_not_null",
+      "contype": "n",
+      "definition": "NOT NULL assinatura_valida"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_gateway_event_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL gateway_event_id"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_id_not_null",
+      "contype": "n",
+      "definition": "NOT NULL id"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_payload_hash_not_null",
+      "contype": "n",
+      "definition": "NOT NULL payload_hash"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_pkey",
+      "contype": "p",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_provedor_gateway_event_id_key",
+      "contype": "u",
+      "definition": "UNIQUE (provedor, gateway_event_id)"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_provedor_not_null",
+      "contype": "n",
+      "definition": "NOT NULL provedor"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_recebido_em_not_null",
+      "contype": "n",
+      "definition": "NOT NULL recebido_em"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_status_processamento_check",
+      "contype": "c",
+      "definition": "CHECK (((status_processamento)::text = ANY ((ARRAY['RECEIVED'::character varying, 'PROCESSED'::character varying, 'IGNORED'::character varying, 'FAILED'::character varying])::text[])))"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_status_processamento_not_null",
+      "contype": "n",
+      "definition": "NOT NULL status_processamento"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_tentativas_check",
+      "contype": "c",
+      "definition": "CHECK ((tentativas >= 0))"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "conname": "webhook_eventos_tentativas_not_null",
+      "contype": "n",
+      "definition": "NOT NULL tentativas"
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_admin_criado_idx",
+      "indexdef": "CREATE INDEX audit_logs_admin_criado_idx ON app.audit_logs USING btree (admin_id, criado_em DESC) WHERE (admin_id IS NOT NULL)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON app.audit_logs USING btree (id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_recurso_idx",
+      "indexdef": "CREATE INDEX audit_logs_recurso_idx ON app.audit_logs USING btree (tipo_recurso, recurso_id, criado_em DESC)"
+    },
+    {
+      "tablename": "banners",
+      "indexname": "banners_pkey",
+      "indexdef": "CREATE UNIQUE INDEX banners_pkey ON app.banners USING btree (id)"
+    },
+    {
+      "tablename": "categorias",
+      "indexname": "categorias_pkey",
+      "indexdef": "CREATE UNIQUE INDEX categorias_pkey ON app.categorias USING btree (id)"
+    },
+    {
+      "tablename": "categorias",
+      "indexname": "categorias_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX categorias_slug_key ON app.categorias USING btree (slug)"
+    },
+    {
+      "tablename": "cliente_password_reset_tokens",
+      "indexname": "cliente_password_reset_tokens_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cliente_password_reset_tokens_pkey ON app.cliente_password_reset_tokens USING btree (id)"
+    },
+    {
+      "tablename": "cliente_password_reset_tokens",
+      "indexname": "cliente_password_reset_tokens_token_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX cliente_password_reset_tokens_token_hash_key ON app.cliente_password_reset_tokens USING btree (token_hash)"
+    },
+    {
+      "tablename": "cliente_password_reset_tokens",
+      "indexname": "cliente_reset_ativos_idx",
+      "indexdef": "CREATE INDEX cliente_reset_ativos_idx ON app.cliente_password_reset_tokens USING btree (cliente_id, expira_em) WHERE (usado_em IS NULL)"
+    },
+    {
+      "tablename": "cliente_sessoes",
+      "indexname": "cliente_sessoes_ativas_idx",
+      "indexdef": "CREATE INDEX cliente_sessoes_ativas_idx ON app.cliente_sessoes USING btree (cliente_id, expira_em) WHERE (revogada_em IS NULL)"
+    },
+    {
+      "tablename": "cliente_sessoes",
+      "indexname": "cliente_sessoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cliente_sessoes_pkey ON app.cliente_sessoes USING btree (id)"
+    },
+    {
+      "tablename": "cliente_sessoes",
+      "indexname": "cliente_sessoes_token_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX cliente_sessoes_token_hash_key ON app.cliente_sessoes USING btree (token_hash)"
+    },
+    {
+      "tablename": "clientes",
+      "indexname": "clientes_email_lower_uk",
+      "indexdef": "CREATE UNIQUE INDEX clientes_email_lower_uk ON app.clientes USING btree (lower((email)::text))"
+    },
+    {
+      "tablename": "clientes",
+      "indexname": "clientes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX clientes_pkey ON app.clientes USING btree (id)"
+    },
+    {
+      "tablename": "clientes",
+      "indexname": "clientes_public_id_key",
+      "indexdef": "CREATE UNIQUE INDEX clientes_public_id_key ON app.clientes USING btree (public_id)"
+    },
+    {
+      "tablename": "colecoes",
+      "indexname": "colecoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX colecoes_pkey ON app.colecoes USING btree (id)"
+    },
+    {
+      "tablename": "colecoes",
+      "indexname": "colecoes_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX colecoes_slug_key ON app.colecoes USING btree (slug)"
+    },
+    {
+      "tablename": "configuracoes",
+      "indexname": "configuracoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX configuracoes_pkey ON app.configuracoes USING btree (chave)"
+    },
+    {
+      "tablename": "cupom_categorias",
+      "indexname": "cupom_categorias_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cupom_categorias_pkey ON app.cupom_categorias USING btree (cupom_id, categoria_id)"
+    },
+    {
+      "tablename": "cupom_produtos",
+      "indexname": "cupom_produtos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cupom_produtos_pkey ON app.cupom_produtos USING btree (cupom_id, produto_id)"
+    },
+    {
+      "tablename": "cupom_utilizacoes",
+      "indexname": "cupom_utilizacoes_cupom_cliente_idx",
+      "indexdef": "CREATE INDEX cupom_utilizacoes_cupom_cliente_idx ON app.cupom_utilizacoes USING btree (cupom_id, cliente_id) WHERE (cliente_id IS NOT NULL)"
+    },
+    {
+      "tablename": "cupom_utilizacoes",
+      "indexname": "cupom_utilizacoes_cupom_email_idx",
+      "indexdef": "CREATE INDEX cupom_utilizacoes_cupom_email_idx ON app.cupom_utilizacoes USING btree (cupom_id, email_normalizado)"
+    },
+    {
+      "tablename": "cupom_utilizacoes",
+      "indexname": "cupom_utilizacoes_pedido_id_key",
+      "indexdef": "CREATE UNIQUE INDEX cupom_utilizacoes_pedido_id_key ON app.cupom_utilizacoes USING btree (pedido_id)"
+    },
+    {
+      "tablename": "cupom_utilizacoes",
+      "indexname": "cupom_utilizacoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cupom_utilizacoes_pkey ON app.cupom_utilizacoes USING btree (id)"
+    },
+    {
+      "tablename": "cupons",
+      "indexname": "cupons_codigo_upper_uk",
+      "indexdef": "CREATE UNIQUE INDEX cupons_codigo_upper_uk ON app.cupons USING btree (upper((codigo)::text))"
+    },
+    {
+      "tablename": "cupons",
+      "indexname": "cupons_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cupons_pkey ON app.cupons USING btree (id)"
+    },
+    {
+      "tablename": "curso_sessoes",
+      "indexname": "curso_sessoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX curso_sessoes_pkey ON app.curso_sessoes USING btree (id)"
+    },
+    {
+      "tablename": "curso_sessoes",
+      "indexname": "curso_sessoes_publicas_idx",
+      "indexdef": "CREATE INDEX curso_sessoes_publicas_idx ON app.curso_sessoes USING btree (curso_id, inicia_em) WHERE ((publica = true) AND ((status)::text = 'SCHEDULED'::text))"
+    },
+    {
+      "tablename": "cursos",
+      "indexname": "cursos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX cursos_pkey ON app.cursos USING btree (id)"
+    },
+    {
+      "tablename": "cursos",
+      "indexname": "cursos_publicos_idx",
+      "indexdef": "CREATE INDEX cursos_publicos_idx ON app.cursos USING btree (publicado_em DESC, id DESC) WHERE ((status)::text = 'PUBLISHED'::text)"
+    },
+    {
+      "tablename": "cursos",
+      "indexname": "cursos_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX cursos_slug_key ON app.cursos USING btree (slug)"
+    },
+    {
+      "tablename": "email_outbox",
+      "indexname": "email_outbox_event_key_key",
+      "indexdef": "CREATE UNIQUE INDEX email_outbox_event_key_key ON app.email_outbox USING btree (event_key)"
+    },
+    {
+      "tablename": "email_outbox",
+      "indexname": "email_outbox_pending_idx",
+      "indexdef": "CREATE INDEX email_outbox_pending_idx ON app.email_outbox USING btree (available_at, id) WHERE ((status)::text = ANY ((ARRAY['PENDING'::character varying, 'FAILED'::character varying])::text[]))"
+    },
+    {
+      "tablename": "email_outbox",
+      "indexname": "email_outbox_pkey",
+      "indexdef": "CREATE UNIQUE INDEX email_outbox_pkey ON app.email_outbox USING btree (id)"
+    },
+    {
+      "tablename": "enderecos",
+      "indexname": "enderecos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX enderecos_pkey ON app.enderecos USING btree (id)"
+    },
+    {
+      "tablename": "enderecos",
+      "indexname": "enderecos_um_principal_por_cliente_uk",
+      "indexdef": "CREATE UNIQUE INDEX enderecos_um_principal_por_cliente_uk ON app.enderecos USING btree (cliente_id) WHERE (principal = true)"
+    },
+    {
+      "tablename": "idempotency_keys",
+      "indexname": "idempotency_keys_escopo_chave_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX idempotency_keys_escopo_chave_hash_key ON app.idempotency_keys USING btree (escopo, chave_hash)"
+    },
+    {
+      "tablename": "idempotency_keys",
+      "indexname": "idempotency_keys_expiracao_idx",
+      "indexdef": "CREATE INDEX idempotency_keys_expiracao_idx ON app.idempotency_keys USING btree (expira_em)"
+    },
+    {
+      "tablename": "idempotency_keys",
+      "indexname": "idempotency_keys_pkey",
+      "indexdef": "CREATE UNIQUE INDEX idempotency_keys_pkey ON app.idempotency_keys USING btree (id)"
+    },
+    {
+      "tablename": "movimentos_estoque",
+      "indexname": "movimentos_estoque_pkey",
+      "indexdef": "CREATE UNIQUE INDEX movimentos_estoque_pkey ON app.movimentos_estoque USING btree (id)"
+    },
+    {
+      "tablename": "movimentos_estoque",
+      "indexname": "movimentos_estoque_variante_idx",
+      "indexdef": "CREATE INDEX movimentos_estoque_variante_idx ON app.movimentos_estoque USING btree (variante_id, criado_em DESC)"
+    },
+    {
+      "tablename": "pagamentos",
+      "indexname": "pagamentos_idempotency_key_key",
+      "indexdef": "CREATE UNIQUE INDEX pagamentos_idempotency_key_key ON app.pagamentos USING btree (idempotency_key)"
+    },
+    {
+      "tablename": "pagamentos",
+      "indexname": "pagamentos_pedido_idx",
+      "indexdef": "CREATE INDEX pagamentos_pedido_idx ON app.pagamentos USING btree (pedido_id, criado_em DESC)"
+    },
+    {
+      "tablename": "pagamentos",
+      "indexname": "pagamentos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX pagamentos_pkey ON app.pagamentos USING btree (id)"
+    },
+    {
+      "tablename": "pagamentos",
+      "indexname": "pagamentos_provedor_gateway_payment_id_key",
+      "indexdef": "CREATE UNIQUE INDEX pagamentos_provedor_gateway_payment_id_key ON app.pagamentos USING btree (provedor, gateway_payment_id)"
+    },
+    {
+      "tablename": "pagamentos",
+      "indexname": "pagamentos_provedor_preferencia_uk",
+      "indexdef": "CREATE UNIQUE INDEX pagamentos_provedor_preferencia_uk ON app.pagamentos USING btree (provedor, gateway_preference_id) WHERE (gateway_preference_id IS NOT NULL)"
+    },
+    {
+      "tablename": "pagamentos",
+      "indexname": "pagamentos_status_idx",
+      "indexdef": "CREATE INDEX pagamentos_status_idx ON app.pagamentos USING btree (status, criado_em DESC)"
+    },
+    {
+      "tablename": "password_reset_tokens",
+      "indexname": "password_reset_admin_ativos_idx",
+      "indexdef": "CREATE INDEX password_reset_admin_ativos_idx ON app.password_reset_tokens USING btree (admin_id, expira_em) WHERE (usado_em IS NULL)"
+    },
+    {
+      "tablename": "password_reset_tokens",
+      "indexname": "password_reset_tokens_pkey",
+      "indexdef": "CREATE UNIQUE INDEX password_reset_tokens_pkey ON app.password_reset_tokens USING btree (id)"
+    },
+    {
+      "tablename": "password_reset_tokens",
+      "indexname": "password_reset_tokens_token_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX password_reset_tokens_token_hash_key ON app.password_reset_tokens USING btree (token_hash)"
+    },
+    {
+      "tablename": "pedido_itens",
+      "indexname": "pedido_itens_pedido_idx",
+      "indexdef": "CREATE INDEX pedido_itens_pedido_idx ON app.pedido_itens USING btree (pedido_id)"
+    },
+    {
+      "tablename": "pedido_itens",
+      "indexname": "pedido_itens_pkey",
+      "indexdef": "CREATE UNIQUE INDEX pedido_itens_pkey ON app.pedido_itens USING btree (id)"
+    },
+    {
+      "tablename": "pedido_status_historico",
+      "indexname": "pedido_status_historico_pedido_idx",
+      "indexdef": "CREATE INDEX pedido_status_historico_pedido_idx ON app.pedido_status_historico USING btree (pedido_id, criado_em)"
+    },
+    {
+      "tablename": "pedido_status_historico",
+      "indexname": "pedido_status_historico_pkey",
+      "indexdef": "CREATE UNIQUE INDEX pedido_status_historico_pkey ON app.pedido_status_historico USING btree (id)"
+    },
+    {
+      "tablename": "pedidos",
+      "indexname": "pedidos_cliente_criado_idx",
+      "indexdef": "CREATE INDEX pedidos_cliente_criado_idx ON app.pedidos USING btree (cliente_id, criado_em DESC) WHERE (cliente_id IS NOT NULL)"
+    },
+    {
+      "tablename": "pedidos",
+      "indexname": "pedidos_codigo_publico_key",
+      "indexdef": "CREATE UNIQUE INDEX pedidos_codigo_publico_key ON app.pedidos USING btree (codigo_publico)"
+    },
+    {
+      "tablename": "pedidos",
+      "indexname": "pedidos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX pedidos_pkey ON app.pedidos USING btree (id)"
+    },
+    {
+      "tablename": "pedidos",
+      "indexname": "pedidos_status_criado_idx",
+      "indexdef": "CREATE INDEX pedidos_status_criado_idx ON app.pedidos USING btree (status, criado_em DESC)"
+    },
+    {
+      "tablename": "privacy_requests",
+      "indexname": "privacy_requests_open_uk",
+      "indexdef": "CREATE UNIQUE INDEX privacy_requests_open_uk ON app.privacy_requests USING btree (cliente_id, tipo) WHERE ((status)::text = ANY ((ARRAY['OPEN'::character varying, 'IN_REVIEW'::character varying])::text[]))"
+    },
+    {
+      "tablename": "privacy_requests",
+      "indexname": "privacy_requests_pkey",
+      "indexdef": "CREATE UNIQUE INDEX privacy_requests_pkey ON app.privacy_requests USING btree (id)"
+    },
+    {
+      "tablename": "produto_colecoes",
+      "indexname": "produto_colecoes_colecao_ordem_idx",
+      "indexdef": "CREATE INDEX produto_colecoes_colecao_ordem_idx ON app.produto_colecoes USING btree (colecao_id, ordem, produto_id)"
+    },
+    {
+      "tablename": "produto_colecoes",
+      "indexname": "produto_colecoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX produto_colecoes_pkey ON app.produto_colecoes USING btree (produto_id, colecao_id)"
+    },
+    {
+      "tablename": "produto_imagens",
+      "indexname": "produto_imagens_pkey",
+      "indexdef": "CREATE UNIQUE INDEX produto_imagens_pkey ON app.produto_imagens USING btree (id)"
+    },
+    {
+      "tablename": "produto_imagens",
+      "indexname": "produto_imagens_produto_ordem_idx",
+      "indexdef": "CREATE INDEX produto_imagens_produto_ordem_idx ON app.produto_imagens USING btree (produto_id, ordem, id)"
+    },
+    {
+      "tablename": "produto_imagens",
+      "indexname": "produto_imagens_storage_key_uk",
+      "indexdef": "CREATE UNIQUE INDEX produto_imagens_storage_key_uk ON app.produto_imagens USING btree (storage_key) WHERE (storage_key IS NOT NULL)"
+    },
+    {
+      "tablename": "produto_imagens",
+      "indexname": "produto_imagens_uma_principal_uk",
+      "indexdef": "CREATE UNIQUE INDEX produto_imagens_uma_principal_uk ON app.produto_imagens USING btree (produto_id) WHERE (principal = true)"
+    },
+    {
+      "tablename": "produto_variantes",
+      "indexname": "produto_variantes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX produto_variantes_pkey ON app.produto_variantes USING btree (id)"
+    },
+    {
+      "tablename": "produto_variantes",
+      "indexname": "produto_variantes_sku_key",
+      "indexdef": "CREATE UNIQUE INDEX produto_variantes_sku_key ON app.produto_variantes USING btree (sku)"
+    },
+    {
+      "tablename": "produto_variantes",
+      "indexname": "variantes_estoque_baixo_idx",
+      "indexdef": "CREATE INDEX variantes_estoque_baixo_idx ON app.produto_variantes USING btree (((estoque - estoque_reservado))) WHERE (ativa = true)"
+    },
+    {
+      "tablename": "produto_variantes",
+      "indexname": "variantes_produto_ativas_idx",
+      "indexdef": "CREATE INDEX variantes_produto_ativas_idx ON app.produto_variantes USING btree (produto_id) WHERE (ativa = true)"
+    },
+    {
+      "tablename": "produtos",
+      "indexname": "produtos_categoria_status_idx",
+      "indexdef": "CREATE INDEX produtos_categoria_status_idx ON app.produtos USING btree (categoria_id, status)"
+    },
+    {
+      "tablename": "produtos",
+      "indexname": "produtos_destaque_idx",
+      "indexdef": "CREATE INDEX produtos_destaque_idx ON app.produtos USING btree (destaque, publicado_em DESC) WHERE (((status)::text = 'ACTIVE'::text) AND (destaque = true))"
+    },
+    {
+      "tablename": "produtos",
+      "indexname": "produtos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX produtos_pkey ON app.produtos USING btree (id)"
+    },
+    {
+      "tablename": "produtos",
+      "indexname": "produtos_publicacao_idx",
+      "indexdef": "CREATE INDEX produtos_publicacao_idx ON app.produtos USING btree (publicado_em DESC) WHERE ((status)::text = 'ACTIVE'::text)"
+    },
+    {
+      "tablename": "produtos",
+      "indexname": "produtos_slug_key",
+      "indexdef": "CREATE UNIQUE INDEX produtos_slug_key ON app.produtos USING btree (slug)"
+    },
+    {
+      "tablename": "reservas_estoque",
+      "indexname": "reservas_estoque_expiracao_idx",
+      "indexdef": "CREATE INDEX reservas_estoque_expiracao_idx ON app.reservas_estoque USING btree (expira_em) WHERE ((status)::text = 'ACTIVE'::text)"
+    },
+    {
+      "tablename": "reservas_estoque",
+      "indexname": "reservas_estoque_pedido_id_variante_id_key",
+      "indexdef": "CREATE UNIQUE INDEX reservas_estoque_pedido_id_variante_id_key ON app.reservas_estoque USING btree (pedido_id, variante_id)"
+    },
+    {
+      "tablename": "reservas_estoque",
+      "indexname": "reservas_estoque_pkey",
+      "indexdef": "CREATE UNIQUE INDEX reservas_estoque_pkey ON app.reservas_estoque USING btree (id)"
+    },
+    {
+      "tablename": "schema_migrations",
+      "indexname": "schema_migrations_name_key",
+      "indexdef": "CREATE UNIQUE INDEX schema_migrations_name_key ON app.schema_migrations USING btree (name)"
+    },
+    {
+      "tablename": "schema_migrations",
+      "indexname": "schema_migrations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX schema_migrations_pkey ON app.schema_migrations USING btree (id)"
+    },
+    {
+      "tablename": "schema_migrations",
+      "indexname": "schema_migrations_version_key",
+      "indexdef": "CREATE UNIQUE INDEX schema_migrations_version_key ON app.schema_migrations USING btree (version)"
+    },
+    {
+      "tablename": "sessoes",
+      "indexname": "sessoes_admin_ativas_idx",
+      "indexdef": "CREATE INDEX sessoes_admin_ativas_idx ON app.sessoes USING btree (admin_id, expira_em) WHERE (revogada_em IS NULL)"
+    },
+    {
+      "tablename": "sessoes",
+      "indexname": "sessoes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX sessoes_pkey ON app.sessoes USING btree (id)"
+    },
+    {
+      "tablename": "sessoes",
+      "indexname": "sessoes_token_hash_key",
+      "indexdef": "CREATE UNIQUE INDEX sessoes_token_hash_key ON app.sessoes USING btree (token_hash)"
+    },
+    {
+      "tablename": "usuarios_admin",
+      "indexname": "usuarios_admin_email_lower_uk",
+      "indexdef": "CREATE UNIQUE INDEX usuarios_admin_email_lower_uk ON app.usuarios_admin USING btree (lower((email)::text))"
+    },
+    {
+      "tablename": "usuarios_admin",
+      "indexname": "usuarios_admin_pkey",
+      "indexdef": "CREATE UNIQUE INDEX usuarios_admin_pkey ON app.usuarios_admin USING btree (id)"
+    },
+    {
+      "tablename": "webhook_eventos",
+      "indexname": "webhook_eventos_pendentes_idx",
+      "indexdef": "CREATE INDEX webhook_eventos_pendentes_idx ON app.webhook_eventos USING btree (recebido_em) WHERE ((status_processamento)::text = ANY ((ARRAY['RECEIVED'::character varying, 'FAILED'::character varying])::text[]))"
+    },
+    {
+      "tablename": "webhook_eventos",
+      "indexname": "webhook_eventos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX webhook_eventos_pkey ON app.webhook_eventos USING btree (id)"
+    },
+    {
+      "tablename": "webhook_eventos",
+      "indexname": "webhook_eventos_provedor_gateway_event_id_key",
+      "indexdef": "CREATE UNIQUE INDEX webhook_eventos_provedor_gateway_event_id_key ON app.webhook_eventos USING btree (provedor, gateway_event_id)"
+    }
+  ],
+  "migrations": [
+    {
+      "version": 1,
+      "name": "baseline"
+    },
+    {
+      "version": 2,
+      "name": "commercial_categories"
+    },
+    {
+      "version": 3,
+      "name": "courses"
+    },
+    {
+      "version": 4,
+      "name": "orders_payments"
+    },
+    {
+      "version": 5,
+      "name": "admin_security"
+    },
+    {
+      "version": 6,
+      "name": "mercado_pago_checkout"
+    },
+    {
+      "version": 7,
+      "name": "shipping_and_customer_accounts"
+    },
+    {
+      "version": 8,
+      "name": "order_history_and_shipping_snapshot"
+    },
+    {
+      "version": 9,
+      "name": "image_storage"
+    },
+    {
+      "version": 10,
+      "name": "admin_crud_permissions"
+    },
+    {
+      "version": 11,
+      "name": "transactional_email_outbox"
+    },
+    {
+      "version": 12,
+      "name": "privacy_requests"
+    },
+    {
+      "version": 13,
+      "name": "chargeback_order_status"
+    }
+  ],
+  "permissions": [
+    {
+      "table_name": "audit_logs",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "audit_logs",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "audit_logs",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "categorias",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "categorias",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "categorias",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "categorias",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "cliente_password_reset_tokens",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "cliente_sessoes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "clientes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "clientes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "clientes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "colecoes",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "colecoes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "colecoes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "colecoes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "configuracoes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "configuracoes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "configuracoes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "curso_sessoes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "cursos",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "cursos",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "cursos",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "email_outbox",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "email_outbox",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "email_outbox",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "enderecos",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "enderecos",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "enderecos",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "enderecos",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "idempotency_keys",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "movimentos_estoque",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "pagamentos",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "pagamentos",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "pagamentos",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "pedido_itens",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "pedido_itens",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "pedido_status_historico",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "pedidos",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "pedidos",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "pedidos",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "privacy_requests",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "privacy_requests",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "privacy_requests",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "produto_colecoes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "produto_imagens",
+      "privilege_type": "DELETE"
+    },
+    {
+      "table_name": "produto_imagens",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "produto_imagens",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "produto_imagens",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "produto_variantes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "produto_variantes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "produto_variantes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "produtos",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "produtos",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "produtos",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "reservas_estoque",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "sessoes",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "sessoes",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "sessoes",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "usuarios_admin",
+      "privilege_type": "UPDATE"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "privilege_type": "INSERT"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "privilege_type": "SELECT"
+    },
+    {
+      "table_name": "webhook_eventos",
+      "privilege_type": "UPDATE"
+    }
+  ]
+}

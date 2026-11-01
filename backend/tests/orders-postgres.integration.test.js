@@ -126,6 +126,9 @@ describe("orders, stock and payment with isolated PostgreSQL", () => {
       text: `DELETE FROM app.webhook_eventos WHERE gateway_event_id LIKE $1`,
       values: [`evt-${suffix}%`],
     });
+    await admin.query(
+      `DELETE FROM app.pagamento_ocorrencias WHERE pedido_id IN (SELECT id FROM app.pedidos WHERE codigo_publico LIKE 'BP-7%')`,
+    );
     await admin.query({
       text: `DELETE FROM app.movimentos_estoque WHERE variante_id=ANY($1)`,
       values: [[variantId, expiryVariantId, highVariantId]],
@@ -257,7 +260,7 @@ describe("orders, stock and payment with isolated PostgreSQL", () => {
         currency: "BRL",
         payloadHash: hash("expired-event"),
       }),
-    ).resolves.toEqual({ latePayment: true });
+    ).resolves.toEqual({ latePayment: true, incident: { type: "LATE_PAYMENT", created: true, reference: created.code } });
     expect(
       (
         await admin.query({
@@ -333,8 +336,20 @@ describe("orders, stock and payment with isolated PostgreSQL", () => {
     for (let attempt = 0; attempt < 10; attempt += 1)
       await expect(orderRepo.create(winnerInput)).resolves.toMatchObject({
         code: winner.code,
+        accessToken: winnerInput.accessToken,
         replayed: true,
       });
+    const stored = await admin.query({
+      text: `SELECT response_body FROM app.idempotency_keys WHERE escopo='CREATE_ORDER' AND chave_hash=$1`,
+      values: [winnerInput.keyHash],
+    });
+    expect(stored.rows[0].response_body).not.toHaveProperty("accessToken");
+    // A replay rotates the order token: the previous bearer token stops working.
+    const rotated = { ...winnerInput, accessToken: "rotated-token", accessTokenHash: hash("rotated-token") };
+    await expect(orderRepo.create(rotated)).resolves.toMatchObject({ accessToken: "rotated-token", replayed: true });
+    expect(await orderRepo.findPublic(winner.code, hash(winnerInput.accessToken))).toBeNull();
+    expect(await orderRepo.findPublic(winner.code, hash("rotated-token"))).toMatchObject({ codigo_publico: winner.code });
+    await orderRepo.create(winnerInput);
     await expect(
       orderRepo.create({ ...winnerInput, requestHash: hash("different") }),
     ).rejects.toMatchObject({ code: "IDEMPOTENCY_KEY_REUSED" });

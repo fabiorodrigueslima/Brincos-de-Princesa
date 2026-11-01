@@ -29,6 +29,11 @@ export function createOrderService({ checkout = checkoutService, repository = or
       if (!order) throw new AppError(404, 'ORDER_NOT_FOUND', 'Pedido não encontrado.')
       return order
     },
+    async getForCustomer(code, customerId) {
+      const order = await repository.findForCustomer(code, customerId)
+      if (!order) throw new AppError(404, 'ORDER_NOT_FOUND', 'Pedido não encontrado.')
+      return order
+    },
   }
 }
 
