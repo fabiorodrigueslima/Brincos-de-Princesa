@@ -42,6 +42,7 @@ describe('contact channels', () => {
   })
 
   it('publishes every configured brand channel', () => {
-    expect(contactChannels(contact).map((channel) => channel.key)).toEqual(['instagram', 'tiktok', 'facebook', 'youtube'])
+    expect(contactChannels(contact).map((channel) => channel.key)).toEqual(['whatsapp', 'instagram', 'tiktok', 'facebook', 'youtube'])
+    expect(orderChannel(contact).key).toBe('whatsapp')
   })
 })

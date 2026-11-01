@@ -2,7 +2,7 @@
 // canais vazios não aparecem no site. Use os endereços sem parâmetros de rastreio (?igsh=, ?si=...).
 export const contact = {
   // Somente números, com DDI e DDD. Ex.: '5561999999999'
-  whatsapp: '',
+  whatsapp: '5561999353291',
   instagram: 'https://www.instagram.com/brinco_de_princesa__/',
   tiktok: 'https://www.tiktok.com/@brinco.de.princes',
   facebook: 'https://www.facebook.com/share/1ETwNcWhKS/',
