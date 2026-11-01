@@ -16,7 +16,7 @@
     "setup:check": "node --env-file-if-exists=.env src/scripts/setupCheck.js",
     "lint": "eslint .",
     "test": "npm run test:unit && npm run test:postgres",
-    "test:unit": "vitest run --exclude tests/*-postgres.integration.test.js",
+    "test:unit": "vitest run --exclude \"tests/*-postgres.integration.test.js\"",
     "test:postgres": "node tests/run-postgres-integration.js"
   },
   "dependencies": {
