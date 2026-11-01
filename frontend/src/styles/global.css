@@ -2225,3 +2225,410 @@ main {
     grid-column: 1 / -1;
   }
 }
+
+/* Painel administrativo: login e estrutura (menu lateral, métricas, cartões).
+   Antes desta seção o painel usava o estilo padrão do navegador. */
+.admin-login {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem 1rem;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(201, 165, 121, 0.28), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(112, 25, 33, 0.14), transparent 50%),
+    var(--cream);
+}
+.admin-login form,
+.admin-login > h1 {
+  width: 100%;
+  max-width: 26rem;
+}
+.admin-login form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.75rem, 6vw, 2.75rem);
+  border: 1px solid var(--beige);
+  border-top: 4px solid var(--wine);
+  border-radius: 1.25rem;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.admin-login .eyebrow {
+  margin: 0;
+}
+.admin-login h1 {
+  font-size: clamp(2rem, 7vw, 2.6rem);
+}
+.admin-login form > p:not(.eyebrow):not(.admin-message) {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.admin-login label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.admin-login input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--gold-light);
+  border-radius: 0.6rem;
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+  transition: border-color 0.2s, background 0.2s;
+}
+.admin-login input:hover {
+  border-color: var(--gold);
+}
+.admin-login input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  background: var(--white);
+}
+.admin-login .button {
+  width: 100%;
+  cursor: pointer;
+}
+.admin-login .button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}
+.admin-message:empty {
+  display: none;
+}
+.admin-message {
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--wine);
+  border-radius: 0.5rem;
+  background: #fbeff0;
+  color: var(--wine-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.admin-login > h1 + p {
+  max-width: 26rem;
+  color: var(--muted);
+}
+
+.admin-shell {
+  display: grid;
+  grid-template-columns: 16.5rem minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--cream);
+}
+.admin-shell > aside {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.75rem 1.1rem;
+  background: var(--wine-dark);
+  color: var(--ivory);
+}
+.admin-shell > aside > strong {
+  padding-inline: 0.6rem;
+  color: var(--white);
+  font-family: var(--font-brand);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.admin-shell > aside > span {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.admin-shell > aside > span small {
+  justify-self: start;
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--wine-dark);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.admin-shell > aside nav {
+  display: grid;
+  gap: 0.2rem;
+  overflow-y: auto;
+  scrollbar-color: rgba(254, 254, 251, 0.3) transparent;
+  scrollbar-width: thin;
+}
+.admin-shell > aside nav button,
+.admin-logout {
+  padding: 0.7rem 0.9rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: transparent;
+  color: rgba(254, 254, 251, 0.82);
+  font-size: 0.93rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.admin-shell > aside nav button:hover,
+.admin-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+.admin-shell > aside nav button.active {
+  background: var(--ivory);
+  color: var(--wine-dark);
+  font-weight: 700;
+}
+.admin-logout {
+  margin-top: auto;
+  border: 1px solid rgba(254, 254, 251, 0.25);
+  text-align: center;
+}
+.admin-shell > main {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.admin-shell > main > header .eyebrow {
+  margin-bottom: 0.35rem;
+}
+.admin-shell > main > header h1 {
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+}
+.admin-shell h2 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.admin-shell h3 {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
+}
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: 1rem;
+}
+.admin-metrics article,
+.admin-cards article,
+.admin-state,
+.admin-settings {
+  border: 1px solid var(--beige);
+  border-radius: 1rem;
+  background: var(--white);
+  box-shadow: 0 6px 24px rgba(84, 18, 25, 0.05);
+}
+.admin-metrics article {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.25rem 1.35rem;
+  border-top: 3px solid var(--gold);
+}
+.admin-metrics strong {
+  color: var(--wine);
+  font-family: var(--font-brand);
+  font-size: 2.3rem;
+  line-height: 1;
+}
+.admin-metrics span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+.admin-cards article {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.35rem;
+  overflow-wrap: anywhere;
+}
+.admin-cards article > p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.admin-cards article.admin-alert {
+  border-left: 4px solid var(--wine);
+  background: #fffafa;
+}
+p.admin-alert {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.5rem;
+  background: #fbeff0;
+  color: var(--wine-dark);
+  font-weight: 600;
+}
+.admin-state {
+  padding: 2rem 1.5rem;
+  color: var(--muted);
+  text-align: center;
+}
+/* "Verificando acesso…" aparece sozinho na página, antes do login. */
+#root > .admin-state {
+  max-width: 26rem;
+  margin: 20vh auto 0;
+}
+.admin-state[role="alert"] {
+  border-color: #e7c4c8;
+  color: var(--wine-dark);
+}
+.admin-settings {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 46rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+}
+.admin-settings h2:not(:first-child) {
+  margin-top: 1rem;
+}
+.admin-shell details {
+  border-top: 1px solid var(--beige);
+  padding-top: 0.6rem;
+}
+.admin-shell summary {
+  color: var(--wine);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin-shell details[open] summary {
+  margin-bottom: 0.5rem;
+}
+.admin-shell .checkout-form {
+  max-width: 46rem;
+}
+.admin-shell .checkout-form > button {
+  justify-self: start;
+  cursor: pointer;
+}
+.admin-shell [role="status"]:empty {
+  display: none;
+}
+.admin-action {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--beige);
+}
+.admin-action label,
+.admin-cards form label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.admin-action .button {
+  justify-self: start;
+  min-height: 2.6rem;
+  cursor: pointer;
+}
+/* Formulário de envio de imagem do produto (sem classe própria). */
+.admin-cards article > form:not(.admin-action) {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.9rem;
+  border: 1px dashed var(--gold-light);
+  border-radius: 0.75rem;
+  background: var(--ivory);
+}
+.admin-cards article > form:not(.admin-action) label {
+  display: grid;
+  gap: 0.3rem;
+}
+.admin-cards article > form:not(.admin-action) label:has(> input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.admin-cards article > form:not(.admin-action) input:not([type="checkbox"]) {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--gold-light);
+  border-radius: 0.5rem;
+  background: var(--white);
+  font-size: 0.9rem;
+}
+.admin-cards article > form:not(.admin-action) input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--wine);
+}
+.admin-cards article > form:not(.admin-action) button {
+  justify-self: start;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--wine);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.admin-cards article > form:not(.admin-action) button:hover {
+  border-color: var(--wine);
+}
+
+@media (max-width: 860px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-shell > aside {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    gap: 0.75rem 1rem;
+    padding: 1rem;
+  }
+  .admin-shell > aside > strong {
+    align-self: center;
+    padding: 0;
+    font-size: 1.15rem;
+  }
+  .admin-shell > aside > span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.6rem 0.8rem;
+  }
+  .admin-shell > aside nav {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.4rem;
+    margin-inline: -1rem;
+    padding: 0.1rem 1rem 0.3rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .admin-shell > aside nav button {
+    flex: 0 0 auto;
+    border: 1px solid rgba(254, 254, 251, 0.2);
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .admin-logout {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 0.45rem 0.9rem;
+  }
+}
