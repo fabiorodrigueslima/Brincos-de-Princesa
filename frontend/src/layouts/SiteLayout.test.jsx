@@ -13,6 +13,7 @@ vi.mock("../components/common/Icons.jsx", () => ({
   MenuIcon: () => null,
   ShoppingBagIcon: () => null,
   TikTokIcon: () => null,
+  WhatsAppIcon: () => null,
   XIcon: () => null,
   YoutubeIcon: () => null,
 }));

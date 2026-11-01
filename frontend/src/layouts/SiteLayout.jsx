@@ -11,6 +11,7 @@ import {
   YoutubeIcon,
 } from "../components/common/Icons.jsx";
 import { ScrollToTop } from "../components/common/ScrollToTop.jsx";
+import { WhatsAppButton } from "../components/common/WhatsAppButton.jsx";
 import { useCart } from "../context/cartContextValue.js";
 import { useCustomerAuth } from "../context/customerAuthContext.jsx";
 
@@ -167,6 +168,7 @@ export function SiteLayout() {
           <span>Matéria transformada à mão.</span>
         </div>
       </footer>
+      <WhatsAppButton />
     </div>
   );
 }
