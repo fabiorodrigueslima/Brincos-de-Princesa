@@ -206,7 +206,7 @@ export function ProductPage() {
               </button>
             ) : (
               <div className="product-image-placeholder">
-                <img src="/brand/brinco-de-princesa-logo.png" alt="" />
+                <img src="/brand/logo-selo.webp" alt="" />
                 <span>Imagem em preparação</span>
               </div>
             )}

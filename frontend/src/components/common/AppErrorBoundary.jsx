@@ -19,7 +19,7 @@ export class AppErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <main className="app-error" role="alert">
-          <img src="/brand/brinco-de-princesa-logo.png" alt="" />
+          <img src="/brand/logo-selo.webp" alt="" />
           <p className="eyebrow">Brinco de Princesa</p>
           <h1>Esta página encontrou um imprevisto.</h1>
           <p>Você pode voltar ao início e continuar navegando com segurança.</p>

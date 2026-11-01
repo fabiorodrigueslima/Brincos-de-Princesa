@@ -67,10 +67,10 @@ export function HomePage() {
         <div className="hero-visual">
           {/* Substituir por fotografia oficial de cerâmica quando o acervo da cliente estiver disponível. */}
           <img
-            src="/images/brinco-folha-terracota.png"
+            src="/images/brinco-folha-terracota.webp"
             alt="Par de brincos artesanais em tom terracota usado provisoriamente na apresentação da marca"
-            width="1536"
-            height="1024"
+            width="1200"
+            height="1200"
             fetchPriority="high"
           />
           <span className="hero-seal">
@@ -171,11 +171,11 @@ export function HomePage() {
       <section className="story-feature ceramic-feature">
         <div className="story-image">
           <img
-            src="/images/processo-artesanal-novo.png"
+            src="/images/processo-artesanal-novo.webp"
             alt="Artesã trabalhando manualmente em uma peça, em fotografia provisória"
             loading="lazy"
-            width="1122"
-            height="1402"
+            width="960"
+            height="1200"
           />
         </div>
         <div className="story-copy">
@@ -242,11 +242,11 @@ export function HomePage() {
           </Link>
         </div>
         <img
-          src="/images/brinco-folha-dourada.png"
+          src="/images/brinco-folha-dourada.webp"
           alt="Brincos artesanais dourados em formato de folha"
           loading="lazy"
-          width="1145"
-          height="1374"
+          width="1000"
+          height="1200"
         />
       </section>
 

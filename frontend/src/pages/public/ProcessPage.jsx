@@ -56,10 +56,10 @@ export function ProcessPage() {
       <section className="process-story container">
         <div className="process-sticky">
           <img
-            src="/images/processo-artesanal-novo.png"
+            src="/images/processo-artesanal-novo.webp"
             alt="Artesã trabalhando manualmente em uma peça, em fotografia provisória"
-            width="1122"
-            height="1402"
+            width="960"
+            height="1200"
           />
           <p>
             Imagem provisória. O registro oficial do processo em cerâmica será

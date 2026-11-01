@@ -30,11 +30,11 @@ export function PersonalizadosPage() {
           </p>
         </div>
         <img
-          src="/images/brinco-folha-dourada.png"
+          src="/images/brinco-folha-dourada.webp"
           alt="Composição de brincos artesanais usada como referência visual provisória"
           loading="lazy"
-          width="1145"
-          height="1374"
+          width="1000"
+          height="1200"
         />
       </section>
       <section className="section soft-section">

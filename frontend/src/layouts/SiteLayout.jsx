@@ -51,7 +51,7 @@ export function SiteLayout() {
           onClick={() => setMenuOpen(false)}
         >
           <img
-            src="/brand/brinco-de-princesa-logo.png"
+            src="/brand/logo-selo.webp"
             width="72"
             height="72"
             alt=""
@@ -85,7 +85,7 @@ export function SiteLayout() {
         {mode === 'commerce' && <div className="header-actions">
           {!authLoading && (user ? <div className="account-menu">
             <button className="account-trigger" type="button" aria-expanded={accountOpen} aria-controls="customer-account-menu" onClick={() => setAccountOpen((open) => !open)}>
-              <img src="/brand/brinco-de-princesa-logo.png" width="36" height="36" alt="" />
+              <img src="/brand/logo-selo.webp" width="36" height="36" alt="" />
               <span>{user.nome || user.name || "Minha conta"}</span>
             </button>
             {accountOpen && <div id="customer-account-menu" className="account-dropdown">
@@ -118,7 +118,7 @@ export function SiteLayout() {
         <div className="footer-grid container">
           <div className="footer-brand">
             <img
-              src="/brand/brinco-de-princesa-logo.png"
+              src="/brand/logo-selo.webp"
               width="84"
               height="84"
               alt=""
