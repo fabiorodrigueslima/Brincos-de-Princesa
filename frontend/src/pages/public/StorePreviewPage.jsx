@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { LaunchNotice } from '../../components/commerce/LaunchNotice.jsx'
 import { ProductCard } from '../../components/commerce/ProductCard.jsx'
 import { PageHero } from '../../components/common/PageHero.jsx'
 import { PageMeta } from '../../components/common/PageMeta.jsx'
@@ -44,6 +45,7 @@ export function StorePreviewPage({ category, promotions = false, title = 'Todos 
     <>
       <PageMeta title={title} description={description} />
       <PageHero eyebrow={eyebrow} title={title} text={description} />
+      <LaunchNotice />
       <section className="shop-section container">
         <div className="shop-toolbar">
           <form className="shop-search" role="search" onSubmit={submitSearch}>

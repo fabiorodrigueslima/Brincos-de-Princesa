@@ -1,4 +1,5 @@
 import { useStorefront } from '../../context/storefrontContext.js';
+import { LaunchNotice } from '../../components/commerce/LaunchNotice.jsx';
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { PageMeta } from "../../components/common/PageMeta.jsx";
@@ -296,7 +297,7 @@ export function ProductPage() {
                 : "Indisponível no momento"}
             </p>
           )}
-          {mode !== 'commerce' ? <p>Compras online em breve. <Link to="/contato">Fale conosco</Link></p> : <div className="add-to-cart">
+          {mode !== 'commerce' ? <LaunchNotice compact /> : <div className="add-to-cart">
             <div
               className="quantity-control"
               aria-label="Quantidade a adicionar"

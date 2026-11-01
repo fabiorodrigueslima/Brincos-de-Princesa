@@ -2632,3 +2632,63 @@ p.admin-alert {
     padding: 0.45rem 0.9rem;
   }
 }
+
+/* Aviso "lançamento em breve" enquanto a loja não vende online. */
+.launch-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.5rem);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(201, 165, 121, 0.3), transparent 45%),
+    var(--wine-dark);
+  color: var(--ivory);
+}
+.launch-notice > div {
+  flex: 1 1 26rem;
+  max-width: 44rem;
+}
+.launch-notice .eyebrow {
+  color: var(--gold-light);
+}
+.launch-notice h2 {
+  color: var(--white);
+  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+}
+.launch-notice p:not(.eyebrow) {
+  margin-top: 0.7rem;
+  color: rgba(254, 254, 251, 0.85);
+}
+.launch-notice .button-primary {
+  background: var(--ivory);
+  color: var(--wine-dark);
+}
+.launch-notice .button-primary:hover {
+  background: var(--gold-light);
+}
+.launch-notice + .shop-section {
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+.launch-notice-compact {
+  display: grid;
+  gap: 0.9rem;
+  margin-block: 1.25rem 2rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--gold-light);
+  border-left: 4px solid var(--wine);
+  border-radius: 0.9rem;
+  background: var(--cream);
+}
+.launch-notice-compact p {
+  color: var(--ink);
+}
+.launch-notice-compact strong {
+  color: var(--wine);
+}
+.launch-notice-compact .button {
+  justify-self: start;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { LaunchNotice } from "../../components/commerce/LaunchNotice.jsx";
 import { ProductCard } from "../../components/commerce/ProductCard.jsx";
 import {
   ArrowIcon,
@@ -103,6 +104,7 @@ export function HomePage() {
         </div>
       </section>
 
+      {newProducts.length > 0 && <LaunchNotice />}
       {newProducts.length > 0 && (
         <section className="section container home-new-products">
           <SectionHeading
