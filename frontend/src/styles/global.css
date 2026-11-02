@@ -1639,8 +1639,47 @@ main {
   border-bottom: 1px solid var(--beige);
   font-size: 0.78rem;
 }
-.product-facts span {
+.product-facts span,
+.product-facts dt {
   color: var(--muted);
+}
+.product-facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+/* Seções "Sobre a peça", "Detalhes" e "Cuidados" da página da peça. */
+.product-section {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--beige);
+}
+.product-section h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+}
+.product-section p {
+  color: var(--muted);
+  white-space: pre-line;
+}
+.product-section .product-facts {
+  border-top: 0;
+}
+.product-section .product-facts > div:first-child {
+  padding-top: 0;
+}
+.artisan-note {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  border-left: 3px solid var(--gold);
+  background: var(--cream);
+}
+.artisan-note strong {
+  color: var(--wine);
+}
+.artisan-note p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.85rem;
 }
 .purchase-note {
   margin-top: 2rem;
