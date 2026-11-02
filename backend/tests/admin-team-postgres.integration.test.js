@@ -10,6 +10,7 @@ const suffix = `${process.pid}-${Date.now()}`
 const ownerEmail = `team-owner-${suffix}@example.com`
 const invitedEmail = `team-invited-${suffix}@example.com`
 let admin, ownerId
+const removedIds = []
 
 describe('admin invites with isolated PostgreSQL', () => {
   beforeAll(async () => {
@@ -19,7 +20,8 @@ describe('admin invites with isolated PostgreSQL', () => {
   })
   afterAll(async () => {
     if (!admin) return
-    const ids = (await admin.query({ text: `SELECT id FROM app.usuarios_admin WHERE email = ANY($1)`, values: [[ownerEmail, invitedEmail, `other-${suffix}@example.com`]] })).rows.map((row) => row.id)
+    const ids = [...(await admin.query({ text: `SELECT id FROM app.usuarios_admin WHERE email = ANY($1)`, values: [[ownerEmail, invitedEmail, `other-${suffix}@example.com`]] })).rows.map((row) => row.id), ...removedIds]
+    await admin.query({ text: `DELETE FROM app.admin_convites WHERE usuario_id = ANY($1)`, values: [ids] })
     await admin.query({ text: `DELETE FROM app.admin_convites WHERE criado_por = ANY($1)`, values: [ids] })
     await admin.query({ text: `DELETE FROM app.sessoes WHERE admin_id = ANY($1)`, values: [ids] })
     await admin.query({ text: `DELETE FROM app.audit_logs WHERE admin_id = ANY($1)`, values: [ids] })
@@ -69,5 +71,21 @@ describe('admin invites with isolated PostgreSQL', () => {
     await expect(adminTeamService.setActive(Number(ownerId), false, invitedId)).rejects.toMatchObject({ code: 'LAST_OWNER' })
     await adminTeamService.setActive(Number(invitedId), true, ownerId)
     expect((await adminTeamRepository.list()).admins.find((row) => String(row.id) === String(invitedId))).toMatchObject({ ativo: true })
+  })
+
+  it('removes only deactivated administrators, keeps their history and frees the e-mail for a new invite', async () => {
+    const invitedId = (await admin.query({ text: `SELECT id FROM app.usuarios_admin WHERE email=$1`, values: [invitedEmail] })).rows[0].id
+    removedIds.push(invitedId)
+    await expect(adminTeamService.remove(Number(invitedId), ownerId)).rejects.toMatchObject({ code: 'ADMIN_STILL_ACTIVE' })
+    await expect(adminTeamService.remove(Number(ownerId), ownerId)).rejects.toMatchObject({ code: 'CANNOT_REMOVE_SELF' })
+    await adminTeamService.setActive(Number(invitedId), false, ownerId)
+    await adminTeamService.remove(Number(invitedId), ownerId)
+    expect((await adminTeamRepository.list()).admins.some((row) => String(row.id) === String(invitedId))).toBe(false)
+    // The row stays for the audit trail, with the e-mail replaced.
+    expect((await admin.query({ text: `SELECT email,ativo FROM app.usuarios_admin WHERE id=$1`, values: [invitedId] })).rows[0]).toEqual({ email: `removido-${invitedId}@removido.invalid`, ativo: false })
+    await expect(adminTeamService.setActive(Number(invitedId), true, ownerId)).rejects.toMatchObject({ code: 'ADMIN_NOT_FOUND' })
+    await expect(adminTeamService.remove(Number(invitedId), ownerId)).rejects.toMatchObject({ code: 'ADMIN_NOT_FOUND' })
+    const again = await adminTeamService.createInvite({ name: 'Volta', email: invitedEmail, role: 'MANAGER', createdBy: ownerId })
+    expect(again.invite.email).toBe(invitedEmail)
   })
 })

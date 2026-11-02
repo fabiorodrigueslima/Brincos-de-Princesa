@@ -19,6 +19,7 @@ import {
   createInvite,
   revokeInvite,
   setAdminActive,
+  removeAdmin,
   inspectInvite,
   acceptInvite,
   createVariant,
@@ -88,6 +89,7 @@ adminRouter.get("/team", requireRole("OWNER"), team);
 adminRouter.post("/team/invites", requireCsrf, requireRole("OWNER"), validateRequest(inviteCreateSchema, "body"), createInvite);
 adminRouter.delete("/team/invites/:id", requireCsrf, requireRole("OWNER"), validateRequest(idParamsSchema, "params"), revokeInvite);
 adminRouter.post("/team/:id/active", requireCsrf, requireRole("OWNER"), validateRequest(idParamsSchema, "params"), validateRequest(adminActiveSchema, "body"), setAdminActive);
+adminRouter.delete("/team/:id", requireCsrf, requireRole("OWNER"), validateRequest(idParamsSchema, "params"), removeAdmin);
 adminRouter.get("/dashboard", dashboard);
 adminRouter.get(
   "/products",

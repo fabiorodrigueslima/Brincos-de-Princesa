@@ -72,7 +72,10 @@ export function TeamPanel({ csrfToken, currentUserId }) {
         <p>{roleLabel[admin.papel] ?? admin.papel} · último acesso: {date(admin.ultimo_login_em)}</p>
         {String(admin.id) !== String(currentUserId) && (admin.ativo
           ? <button type="button" className="admin-danger" onClick={() => window.confirm(`Desativar o acesso de ${admin.nome}? A pessoa sai do painel na hora.`) && act(() => mutateAdminResource(`team/${admin.id}/active`, 'POST', { active: false }, csrfToken), 'Acesso desativado.')}>Desativar acesso</button>
-          : <button type="button" className="button button-ghost" onClick={() => act(() => mutateAdminResource(`team/${admin.id}/active`, 'POST', { active: true }, csrfToken), 'Acesso reativado.')}>Reativar acesso</button>)}
+          : <div className="admin-status-actions admin-team-actions">
+            <button type="button" className="button button-ghost" onClick={() => act(() => mutateAdminResource(`team/${admin.id}/active`, 'POST', { active: true }, csrfToken), 'Acesso reativado.')}>Reativar acesso</button>
+            <button type="button" className="admin-danger" onClick={() => window.confirm(`Remover ${admin.nome} da lista? O acesso é encerrado de vez. Para voltar, será preciso um novo convite.`) && act(() => mutateAdminResource(`team/${admin.id}`, 'DELETE', undefined, csrfToken), `${admin.nome} foi removido(a) da lista.`)}>Remover da lista</button>
+          </div>)}
       </article>)}</div>
     </section>
     {state.data.invites.length > 0 && <section className="admin-panel-section">

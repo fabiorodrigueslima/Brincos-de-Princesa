@@ -9,6 +9,7 @@ describe('admin team API', () => {
     expect((await request(app).get('/api/v1/admin/team')).status).toBe(401)
     expect((await request(app).post('/api/v1/admin/team/invites').send({ name: 'Ana', email: 'ana@example.com', role: 'OWNER' })).status).toBe(401)
     expect((await request(app).post('/api/v1/admin/team/1/active').send({ active: false })).status).toBe(401)
+    expect((await request(app).delete('/api/v1/admin/team/1')).status).toBe(401)
   })
 
   it('rejects malformed invite tokens and weak passwords before touching the database', async () => {

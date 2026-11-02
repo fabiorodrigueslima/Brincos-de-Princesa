@@ -218,3 +218,4 @@ export async function acceptInvite(req,res) {
   await adminAuthRepository.audit({ adminId: admin.id, action: 'ADMIN_INVITE_ACCEPT', resourceType: 'ADMIN_USER', resourceId: String(admin.id), requestId: req.requestId });
   res.status(201).json({ data: admin });
 }
+export async function removeAdmin(req,res) { res.json({data:await audited(req,'ADMIN_REMOVE','ADMIN_USER',()=>adminTeamService.remove(req.validated.params.id,req.admin.admin_id))}); }

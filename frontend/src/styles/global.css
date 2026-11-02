@@ -2989,3 +2989,10 @@ p.admin-alert {
 .admin-login form > .button:not(button) {
   justify-self: stretch;
 }
+.admin-team-actions {
+  justify-content: flex-start;
+}
+.admin-team-actions .button {
+  min-height: 2.6rem;
+  cursor: pointer;
+}

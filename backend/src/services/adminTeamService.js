@@ -26,6 +26,7 @@ export function createAdminTeamService(repository = adminTeamRepository) {
     },
     revokeInvite: (id) => repository.revokeInvite(id),
     setActive: (id, active, actorId) => repository.setActive(id, active, actorId),
+    remove: (id, actorId) => repository.remove(id, actorId),
   }
 }
 export const adminTeamService = createAdminTeamService()
