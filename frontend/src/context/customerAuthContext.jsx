@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { customerLogin, customerLogout, customerMe, customerRegister } from '../services/api.js'
+import { useStorefront } from './storefrontContext.js'
 
 const CustomerAuthContext = createContext(null)
 const guestSession = {
@@ -14,6 +15,9 @@ const guestSession = {
 }
 
 export function CustomerAuthProvider({ children }) {
+  const { mode, loading: storefrontLoading } = useStorefront()
+  // Customer accounts only exist while the store sells online; in catalog mode the API answers 503.
+  const accountsEnabled = mode === 'commerce'
   const [session, setSession] = useState({ user: null, csrfToken: '', loading: true })
 
   const refresh = useCallback(async (signal) => {
@@ -29,12 +33,13 @@ export function CustomerAuthProvider({ children }) {
   }, [])
 
   useEffect(() => {
+    if (!accountsEnabled) return
     const controller = new AbortController()
     // A sessão inicial é sincronizada com a API externa ao ciclo de renderização.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh(controller.signal).catch(() => {})
     return () => controller.abort()
-  }, [refresh])
+  }, [accountsEnabled, refresh])
 
   const signIn = async (credentials) => {
     const response = await customerLogin(credentials)
@@ -53,7 +58,8 @@ export function CustomerAuthProvider({ children }) {
     setSession({ user: null, csrfToken: '', loading: false })
   }
 
-  const value = { ...session, refresh, signIn, signUp, signOut }
+  const current = accountsEnabled ? session : { user: null, csrfToken: '', loading: storefrontLoading }
+  const value = { ...current, refresh, signIn, signUp, signOut }
   return <CustomerAuthContext.Provider value={value}>{children}</CustomerAuthContext.Provider>
 }
 
