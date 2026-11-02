@@ -1182,11 +1182,12 @@ main {
 }
 
 @media (max-width: 480px) {
+  /* Small enough for long words like "Transformada" to fit whole on a phone. */
   h1 {
-    font-size: clamp(2.8rem, 15vw, 4rem);
+    font-size: clamp(2rem, 10.5vw, 3rem);
   }
   h2 {
-    font-size: clamp(2.2rem, 12vw, 3.2rem);
+    font-size: clamp(1.8rem, 9vw, 2.6rem);
   }
   h1,
   h2,
@@ -1570,6 +1571,15 @@ main {
 }
 .product-info h1 {
   font-size: clamp(3rem, 6vw, 5rem);
+}
+@media (max-width: 480px) {
+  .product-info h1 {
+    font-size: clamp(2rem, 10.5vw, 3rem);
+  }
+  .catalog-state h1,
+  .catalog-state h2 {
+    font-size: 1.45rem;
+  }
 }
 .detail-price {
   margin-top: 1.2rem;
@@ -2296,7 +2306,7 @@ main {
   margin: 0;
 }
 .admin-login h1 {
-  font-size: clamp(2rem, 7vw, 2.6rem);
+  font-size: clamp(1.75rem, 7vw, 2.6rem);
 }
 .admin-login form > p:not(.eyebrow):not(.admin-message) {
   color: var(--muted);
