@@ -2,6 +2,7 @@ import pg from 'pg'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { adminAuthRepository } from '../src/repositories/adminAuthRepository.js'
 import { adminRepository } from '../src/repositories/adminRepository.js'
+import { catalogRepository } from '../src/repositories/catalogRepository.js'
 import { hashPassword } from '../src/security/password.js'
 
 const { Client }=pg;const url=process.env.TEST_DATABASE_ADMIN_URL;const suffix=`${process.pid}-${Date.now()}`
@@ -25,6 +26,19 @@ describe('admin operations with isolated PostgreSQL',()=>{
     await expect(adminRepository.setPrimaryImage(999999999)).rejects.toMatchObject({code:'IMAGE_NOT_FOUND'})
     await expect(adminRepository.product(999999999)).rejects.toMatchObject({code:'PRODUCT_NOT_FOUND'})
     await admin.query({text:`DELETE FROM app.produto_imagens WHERE id = ANY($1)`,values:[[first.id,second.id]]})
+  })
+  it('hides a collection from the public catalog without deleting it and shows it again with its description',async()=>{
+    const id=(await adminRepository.createCollection({name:'Coleção esconder',slug:`esconder-${suffix}`,description:'Descrição guardada',active:true,featured:true})).id
+    const publicSlugs=async()=>(await catalogRepository.listCollections()).map((collection)=>collection.slug)
+    expect(await publicSlugs()).toContain(`esconder-${suffix}`)
+    await adminRepository.deactivateCollection(Number(id))
+    expect(await publicSlugs()).not.toContain(`esconder-${suffix}`)
+    const hidden=(await adminRepository.collections()).find((row)=>String(row.id)===String(id))
+    expect(hidden).toMatchObject({ativa:false,descricao:'Descrição guardada',destaque:true})
+    await adminRepository.updateCollection(Number(id),{name:hidden.nome,slug:hidden.slug,description:hidden.descricao,active:true,featured:hidden.destaque})
+    expect(await publicSlugs()).toContain(`esconder-${suffix}`)
+    expect((await admin.query({text:`SELECT descricao,ativa FROM app.colecoes WHERE id=$1`,values:[id]})).rows[0]).toEqual({descricao:'Descrição guardada',ativa:true})
+    await admin.query({text:`DELETE FROM app.colecoes WHERE id=$1`,values:[id]})
   })
   it('creates, updates and deactivates categories and collections',async()=>{categoryId=(await adminRepository.createCategory({name:'Categoria teste',slug:`categoria-${suffix}`,description:null,active:true,order:1})).id;await expect(adminRepository.updateCategory(Number(categoryId),{name:'Categoria atualizada',slug:`categoria-${suffix}`,description:'ok',active:true,order:2})).resolves.toMatchObject({id:categoryId});await expect(adminRepository.deactivateCategory(Number(categoryId))).resolves.toMatchObject({ativa:false});collectionId=(await adminRepository.createCollection({name:'Coleção teste',slug:`colecao-${suffix}`,description:null,active:true,featured:false})).id;await expect(adminRepository.updateCollection(Number(collectionId),{name:'Coleção atualizada',slug:`colecao-${suffix}`,description:'ok',active:true,featured:true})).resolves.toMatchObject({id:collectionId});await expect(adminRepository.deactivateCollection(Number(collectionId))).resolves.toMatchObject({ativa:false})})
 })

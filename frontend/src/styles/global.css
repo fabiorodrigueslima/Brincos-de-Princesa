@@ -3035,3 +3035,6 @@ p.admin-alert {
   min-height: 2.6rem;
   cursor: pointer;
 }
+.admin-cards article > .admin-danger {
+  justify-self: start;
+}

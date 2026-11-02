@@ -272,7 +272,8 @@ export const adminRepository = {
   async collections() {
     return (
       await query(
-        `SELECT id,nome,slug,ativa,destaque FROM app.colecoes ORDER BY nome`,
+        // descricao is returned so reactivating from the panel keeps the description.
+        `SELECT id,nome,slug,descricao,ativa,destaque FROM app.colecoes ORDER BY nome`,
       )
     ).rows;
   },
