@@ -370,6 +370,13 @@ main {
 .hero-copy h1 {
   max-width: 750px;
 }
+/* Side by side with the photo the text column is only ~30% of the screen,
+   so the title must be small enough for "Transformada" to fit there. */
+@media (min-width: 1081px) {
+  .hero-copy h1 {
+    font-size: clamp(2.6rem, 3.8vw, 5.6rem);
+  }
+}
 .hero-copy > p:not(.eyebrow) {
   max-width: 610px;
   margin-top: 1.4rem;
