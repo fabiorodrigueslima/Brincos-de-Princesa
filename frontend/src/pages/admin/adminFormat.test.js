@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatPrice, slugify, toPrice } from './adminFormat.js'
+import { formatPrice, roleLabel, slugify, toPrice } from './adminFormat.js'
 
 describe('admin product helpers', () => {
   it('builds the store address from the product name', () => {
@@ -18,6 +18,12 @@ describe('admin product helpers', () => {
     expect(toPrice('')).toBeNull()
     expect(toPrice('abc')).toBeNull()
     expect(toPrice('-5')).toBeNull()
+  })
+
+  it('names admin roles in Portuguese', () => {
+    expect(roleLabel.OWNER).toBe('Dona/Dono')
+    expect(roleLabel.MANAGER).toBe('Gerente')
+    expect(roleLabel.FULFILLMENT).toBe('Expedição')
   })
 
   it('shows prices with a comma', () => {

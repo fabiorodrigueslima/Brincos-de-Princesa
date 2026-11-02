@@ -1,5 +1,6 @@
-// Helpers shared by the admin product screens.
+// Helpers shared by the admin screens.
 export const productStatusLabel = { DRAFT: 'Rascunho', ACTIVE: 'Publicado', ARCHIVED: 'Arquivado' }
+export const roleLabel = { OWNER: 'Dona/Dono', MANAGER: 'Gerente', FULFILLMENT: 'Expedição' }
 
 // "Brinco Folha Dourada!" -> "brinco-folha-dourada"
 export function slugify(text) {

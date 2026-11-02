@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getAdminResource, mutateAdminResource } from '../../services/api.js'
+import { roleLabel } from './adminFormat.js'
 
-const roleLabel = { OWNER: 'Dona/Dono', MANAGER: 'Gerente', FULFILLMENT: 'Expedição' }
 const date = (value) => value ? new Date(value).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'nunca'
 
 function InviteForm({ csrfToken, onCreated }) {
