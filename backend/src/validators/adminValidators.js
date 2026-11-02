@@ -14,6 +14,12 @@ export const settingSchema = z.object({ reservationMinutes: z.number().int().min
 export const imageUploadQuerySchema=z.object({productId:z.coerce.number().int().positive(),alt:z.string().trim().min(2).max(180),primary:z.enum(['true','false']).default('false').transform(v=>v==='true')}).strict()
 export const categorySchema=z.object({name:z.string().trim().min(2).max(100),slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(120),description:z.string().max(3000).nullable().optional(),active:z.boolean().default(true),order:z.number().int().min(-32768).max(32767).default(0)}).strict()
 export const collectionSchema=z.object({name:z.string().trim().min(2).max(120),slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(140),description:z.string().max(5000).nullable().optional(),active:z.boolean().default(true),featured:z.boolean().default(false)}).strict()
+const inviteToken = z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'Convite inválido.')
+export const inviteCreateSchema = z.object({ name: z.string().trim().min(2).max(120), email: z.string().trim().toLowerCase().email().max(254), role: z.enum(['OWNER','MANAGER','FULFILLMENT']) }).strict()
+export const inviteTokenSchema = z.object({ token: inviteToken }).strict()
+// New administrators choose their own password; it is stricter than the login minimum.
+export const inviteAcceptSchema = z.object({ token: inviteToken, password: z.string().min(10, 'A senha deve ter no mínimo 10 caracteres.').max(200) }).strict()
+export const adminActiveSchema = z.object({ active: z.boolean() }).strict()
 export const incidentListSchema=z.object({status:z.enum(['OPEN','RESOLVED']).optional()}).strict()
 export const incidentResolutionSchema=z.object({resolution:z.string().trim().min(3).max(1000)}).strict()
 export const privacyListSchema=z.object({status:z.enum(['OPEN','IN_REVIEW','COMPLETED','DENIED']).optional()}).strict()

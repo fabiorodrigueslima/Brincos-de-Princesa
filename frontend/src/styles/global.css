@@ -2952,3 +2952,40 @@ p.admin-alert {
     justify-content: flex-start;
   }
 }
+
+/* Painel: equipe e convites. */
+.admin-invite-result {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid var(--gold-light);
+  border-left: 4px solid var(--wine);
+  border-radius: 0.8rem;
+  background: var(--cream);
+}
+.admin-invite-result input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--gold-light);
+  border-radius: 0.5rem;
+  background: var(--white);
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+}
+.admin-invite-result .admin-status-actions {
+  justify-content: flex-start;
+}
+.admin-login small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.admin-login input[readonly] {
+  background: var(--cream);
+  color: var(--muted);
+}
+.admin-login form > .button:not(button) {
+  justify-self: stretch;
+}

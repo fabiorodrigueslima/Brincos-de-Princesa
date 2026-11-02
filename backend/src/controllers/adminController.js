@@ -2,6 +2,7 @@ import { imageService } from '../services/imageService.js';
 import { env } from '../config/env.js';
 import { adminRepository } from "../repositories/adminRepository.js";
 import { adminAuthRepository } from "../repositories/adminAuthRepository.js";
+import { adminTeamService } from "../services/adminTeamService.js";
 
 async function audited(req, action, type, work) {
   try {
@@ -206,3 +207,14 @@ export async function paymentIncidents(req,res) { res.json({data:await adminRepo
 export async function resolvePaymentIncident(req,res) { res.json({data:await audited(req,'PAYMENT_INCIDENT_RESOLVE','PAYMENT_INCIDENT',()=>adminRepository.resolvePaymentIncident(req.validated.params.id,req.validated.body.resolution,req.admin.admin_id))}); }
 export async function privacyRequests(req,res) { res.json({data:await adminRepository.privacyRequests(req.validated.query)}); }
 export async function updatePrivacyRequest(req,res) { res.json({data:await audited(req,'PRIVACY_REQUEST_UPDATE','PRIVACY_REQUEST',()=>adminRepository.updatePrivacyRequest(req.validated.params.id,req.validated.body.status,req.validated.body.note,req.admin.admin_id))}); }
+export async function team(_req,res) { res.json({data:await adminTeamService.list()}); }
+export async function createInvite(req,res) { res.status(201).json({data:await audited(req,'ADMIN_INVITE_CREATE','ADMIN_INVITE',()=>adminTeamService.createInvite({...req.validated.body,createdBy:req.admin.admin_id}))}); }
+export async function revokeInvite(req,res) { res.json({data:await audited(req,'ADMIN_INVITE_REVOKE','ADMIN_INVITE',()=>adminTeamService.revokeInvite(req.validated.params.id))}); }
+export async function setAdminActive(req,res) { res.json({data:await audited(req,req.validated.body.active?'ADMIN_ACTIVATE':'ADMIN_DEACTIVATE','ADMIN_USER',()=>adminTeamService.setActive(req.validated.params.id,req.validated.body.active,req.admin.admin_id))}); }
+// Public: the invited person has no session yet; the single-use token is the credential.
+export async function inspectInvite(req,res) { res.json({data:await adminTeamService.inspect(req.validated.body.token)}); }
+export async function acceptInvite(req,res) {
+  const admin = await adminTeamService.accept(req.validated.body);
+  await adminAuthRepository.audit({ adminId: admin.id, action: 'ADMIN_INVITE_ACCEPT', resourceType: 'ADMIN_USER', resourceId: String(admin.id), requestId: req.requestId });
+  res.status(201).json({ data: admin });
+}

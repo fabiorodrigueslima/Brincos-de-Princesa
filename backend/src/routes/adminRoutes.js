@@ -15,6 +15,12 @@ import {
   createProduct,
   product,
   setPrimaryImage,
+  team,
+  createInvite,
+  revokeInvite,
+  setAdminActive,
+  inspectInvite,
+  acceptInvite,
   createVariant,
   dashboard,
   order,
@@ -57,6 +63,10 @@ import {
   incidentResolutionSchema,
   privacyListSchema,
   privacyStatusSchema,
+  inviteCreateSchema,
+  inviteTokenSchema,
+  inviteAcceptSchema,
+  adminActiveSchema,
 } from "../validators/adminValidators.js";
 
 export const adminRouter = Router();
@@ -69,7 +79,15 @@ adminRouter.post(
 );
 adminRouter.get("/auth/me", requireAdmin, me);
 adminRouter.post("/auth/logout", requireAdmin, requireCsrf, logout);
+// Invite links work without a session; they share the login rate limit.
+adminRouter.post("/invites/inspect", adminLoginRateLimit, validateRequest(inviteTokenSchema, "body"), inspectInvite);
+adminRouter.post("/invites/accept", adminLoginRateLimit, validateRequest(inviteAcceptSchema, "body"), acceptInvite);
 adminRouter.use(requireAdmin);
+// Team management is restricted to store owners.
+adminRouter.get("/team", requireRole("OWNER"), team);
+adminRouter.post("/team/invites", requireCsrf, requireRole("OWNER"), validateRequest(inviteCreateSchema, "body"), createInvite);
+adminRouter.delete("/team/invites/:id", requireCsrf, requireRole("OWNER"), validateRequest(idParamsSchema, "params"), revokeInvite);
+adminRouter.post("/team/:id/active", requireCsrf, requireRole("OWNER"), validateRequest(idParamsSchema, "params"), validateRequest(adminActiveSchema, "body"), setAdminActive);
 adminRouter.get("/dashboard", dashboard);
 adminRouter.get(
   "/products",

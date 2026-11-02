@@ -22,6 +22,7 @@ import { CustomerAuthPage } from "./pages/public/CustomerAuthPage.jsx";
 import { CustomerActivationPage } from './pages/public/CustomerActivationPage.jsx';
 import { OrderPage } from "./pages/public/OrderPage.jsx";
 import { AdminPage } from "./pages/admin/AdminPage.jsx";
+import { AdminInvitePage } from "./pages/admin/AdminInvitePage.jsx";
 import "./styles/global.css";
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="admin" element={<AdminPage />} />
+        <Route path="admin/convite" element={<AdminInvitePage />} />
         <Route element={<SiteLayout />}>
           <Route index element={<HomePage />} />
           <Route path="inicio" element={<Navigate to="/" replace />} />

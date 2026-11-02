@@ -43,6 +43,12 @@ export function adminLogin(credentials, signal) {
     body: credentials,
   });
 }
+export function inspectAdminInvite(token, signal) {
+  return request("/admin/invites/inspect", { signal, method: "POST", body: { token } });
+}
+export function acceptAdminInvite(token, password, signal) {
+  return request("/admin/invites/accept", { signal, method: "POST", body: { token, password } });
+}
 export function getStorefront(signal) {
   return request('/storefront', { signal });
 }
