@@ -9,3 +9,5 @@ Disallow: /cadastro
 Disallow: /recuperar-senha
 Disallow: /redefinir-senha
 Disallow: /ativar-conta
+
+Sitemap: https://www.brincosdeprincesa.com.br/sitemap.xml

@@ -8,6 +8,7 @@ import { errorHandler } from './middlewares/errorHandler.js'
 import { notFound } from './middlewares/notFound.js'
 import { requestContext } from './middlewares/requestContext.js'
 import { apiRouter } from './routes/index.js'
+import { sitemapService } from './services/sitemapService.js'
 import { corsPolicy, publicRateLimit, securityHeaders } from './security/httpSecurity.js'
 
 export const app = express()
@@ -24,5 +25,13 @@ if (env.STORAGE_PROVIDER === 'local' && env.NODE_ENV !== 'production') app.use('
 app.use('/api/internal/jobs', createJobRouter())
 app.use('/api/v1/webhooks', webhookRouter)
 app.use('/api/v1', publicRateLimit, apiRouter)
+// Served at the site root through a Vercel rewrite, so search engines find it at /sitemap.xml.
+app.get('/sitemap.xml', publicRateLimit, async (_req, res, next) => {
+  try {
+    const xml = await sitemapService.build(env.PUBLIC_FRONTEND_URL ?? 'http://localhost:5173')
+    res.setHeader('Cache-Control', 'public, max-age=3600')
+    res.type('application/xml').send(xml)
+  } catch (error) { next(error) }
+})
 app.use(notFound)
 app.use(errorHandler)
