@@ -18,7 +18,7 @@ export function CollectionPage() {
   }, [page, slug])
 
   if (state.loading) return <div className="catalog-state product-state" aria-live="polite"><span className="loader" />Carregando coleção…</div>
-  if (state.error === 'not-found') return <section className="catalog-state product-state container"><PageMeta title="Coleção não encontrada" description="A coleção solicitada não foi encontrada." /><h1>Coleção não encontrada.</h1><p>Ela pode ainda não estar publicada ou o endereço pode ter mudado.</p><Link className="button button-primary" to="/colecoes">Voltar às coleções</Link></section>
+  if (state.error === 'not-found') return <section className="catalog-state product-state container"><PageMeta title="Coleção não encontrada" description="A coleção solicitada não foi encontrada." noindex /><h1>Coleção não encontrada.</h1><p>Ela pode ainda não estar publicada ou o endereço pode ter mudado.</p><Link className="button button-primary" to="/colecoes">Voltar às coleções</Link></section>
   if (state.error) return <section className="catalog-state product-state container"><PageMeta title="Coleção indisponível" description="Não foi possível carregar esta coleção." /><h1>Não foi possível abrir esta coleção.</h1><p>{state.error}</p><Link className="button button-primary" to="/colecoes">Voltar às coleções</Link></section>
 
   return <>

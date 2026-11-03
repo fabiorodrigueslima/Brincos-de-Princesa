@@ -103,6 +103,7 @@ export function ProductPage() {
             error.notFound ? "Produto não encontrado" : "Produto indisponível"
           }
           description="Não foi possível acessar este produto."
+          noindex={error.notFound}
         />
         <h1>
           {error.notFound
