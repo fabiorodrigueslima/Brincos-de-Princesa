@@ -7,7 +7,16 @@ export const contact = {
   tiktok: 'https://www.tiktok.com/@brinco.de.princes',
   facebook: 'https://www.facebook.com/share/1ETwNcWhKS/',
   youtube: 'https://www.youtube.com/@neida.botanica',
-  email: '',
+  email: 'neidemcoelho978@gmail.com',
+}
+
+// Identificação de quem vende, exigida para lojas online (Decreto 7.962/2013).
+// Aparece no rodapé e nas páginas de Privacidade, Termos e Trocas.
+export const store = {
+  brand: 'Brinco de Princesa',
+  legalName: 'Lucineide Martins de Sa',
+  cnpj: '60.041.861/0001-40',
+  city: 'Brasília – DF',
 }
 
 const whatsappMessage = 'Olá! Vi as peças no site da Brinco de Princesa e gostaria de saber mais.'

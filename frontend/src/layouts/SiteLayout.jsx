@@ -12,6 +12,7 @@ import {
 } from "../components/common/Icons.jsx";
 import { ScrollToTop } from "../components/common/ScrollToTop.jsx";
 import { WhatsAppButton } from "../components/common/WhatsAppButton.jsx";
+import { store } from "../config/contact.js";
 import { useCart } from "../context/cartContextValue.js";
 import { useCustomerAuth } from "../context/customerAuthContext.jsx";
 
@@ -127,6 +128,7 @@ export function SiteLayout() {
             <div>
               <strong>Brinco de Princesa</strong>
               <p>Biojoias artesanais em cerâmica.</p>
+              <p className="footer-legal">{store.legalName}<br />CNPJ {store.cnpj}<br />{store.city}</p>
             </div>
           </div>
           <div>

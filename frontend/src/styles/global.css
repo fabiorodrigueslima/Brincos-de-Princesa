@@ -943,6 +943,11 @@ main {
   max-width: 240px;
   font-size: 0.8rem;
 }
+.footer-brand .footer-legal {
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
 .footer-grid > div:not(.footer-brand) {
   display: flex;
   flex-direction: column;

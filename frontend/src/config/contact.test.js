@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { contact, contactChannels, formatWhatsapp, orderChannel } from './contact.js'
+import { contact, contactChannels, formatWhatsapp, orderChannel, store } from './contact.js'
 
 describe('contact channels', () => {
   it('shows nothing until real data is configured', () => {
@@ -42,7 +42,12 @@ describe('contact channels', () => {
   })
 
   it('publishes every configured brand channel', () => {
-    expect(contactChannels(contact).map((channel) => channel.key)).toEqual(['whatsapp', 'instagram', 'tiktok', 'facebook', 'youtube'])
+    expect(contactChannels(contact).map((channel) => channel.key)).toEqual(['whatsapp', 'instagram', 'tiktok', 'facebook', 'youtube', 'email'])
     expect(orderChannel(contact).key).toBe('whatsapp')
+  })
+
+  it('identifies the seller as required for online stores', () => {
+    expect(store.legalName).toBe('Lucineide Martins de Sa')
+    expect(store.cnpj).toMatch(/^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/)
   })
 })

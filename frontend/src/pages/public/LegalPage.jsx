@@ -1,87 +1,137 @@
 import { PageHero } from "../../components/common/PageHero.jsx";
 import { PageMeta } from "../../components/common/PageMeta.jsx";
+import { contact, store } from "../../config/contact.js";
 
+const UPDATED_AT = "2 de novembro de 2026";
+const seller = `${store.legalName}, CNPJ ${store.cnpj}, ${store.city}`;
+
+// Texto de cada seção: uma string ou uma lista de parágrafos.
 const content = {
   privacy: {
     label: "Privacidade",
     title: "Política de Privacidade",
-    description: "Como a Brinco de Princesa protege dados pessoais neste site.",
+    description: "Como a Brinco de Princesa cuida dos seus dados pessoais.",
     intro:
-      "Esta versão descreve o catálogo e o carrinho local atualmente disponíveis. Ela deverá ser revisada antes da ativação de contas, checkout, pagamentos, analytics ou formulários.",
+      "Explicamos de forma simples quais dados pessoais tratamos, para quê e como você pode exercer seus direitos, conforme a Lei Geral de Proteção de Dados (LGPD).",
     sections: [
       [
-        "Dados tratados atualmente",
-        "Neste estágio, o site oferece catálogo público e carrinho anônimo armazenado no navegador. Não há cadastro, checkout, newsletter, analytics ou formulário de contato. O servidor poderá tratar registros técnicos mínimos para segurança e disponibilidade, sem receber dados de cartão.",
+        "Quem cuida dos seus dados",
+        `A responsável pelos dados pessoais tratados pela ${store.brand} é ${seller}. Para qualquer assunto sobre privacidade, escreva para ${contact.email}.`,
       ],
       [
-        "Carrinho local",
-        "O carrinho guarda no navegador apenas identificadores de variantes e quantidades. Preços e disponibilidade são consultados novamente no servidor; nenhum pedido ou reserva de estoque é criado nessa etapa.",
+        "Ao navegar no site",
+        [
+          "O site funciona como catálogo: você pode ver as peças sem cadastro. Não usamos cookies de publicidade nem ferramentas de medição de visitas.",
+          "Para manter o site no ar e protegido, nossos fornecedores de hospedagem registram dados técnicos de acesso, como endereço IP, data, hora e páginas abertas. Esses registros servem apenas para segurança e funcionamento.",
+        ],
       ],
       [
-        "Cookies",
-        "A aplicação foi planejada para utilizar apenas cookies essenciais quando funcionalidades de sessão e segurança forem ativadas. Cookies de publicidade ou medição não foram adicionados.",
+        "Ao fazer um pedido ou falar com a gente",
+        [
+          "Os pedidos são combinados pelo WhatsApp, Instagram ou e-mail. Nessa conversa, tratamos os dados que você nos enviar, como nome, telefone, e-mail e endereço de entrega, para responder, produzir, entregar a peça e prestar atendimento depois da compra.",
+          "Nas conversas por WhatsApp, Instagram ou Facebook, valem também as regras de privacidade dessas plataformas.",
+        ],
       ],
       [
-        "Compras futuras",
-        "Quando a loja for ativada, dados estritamente necessários para pedido, entrega, atendimento e obrigações aplicáveis serão tratados. Finalidades, retenções, fornecedores e direitos serão detalhados antes do lançamento.",
+        "Com quem compartilhamos",
+        "Somente com quem é necessário para atender você: a empresa de pagamento escolhida (por exemplo, Mercado Pago), a transportadora ou os Correios para a entrega, e os serviços que hospedam o site e guardam as fotos das peças. Não vendemos nem alugamos dados pessoais.",
+      ],
+      [
+        "Por quanto tempo guardamos",
+        "Guardamos os dados enquanto forem necessários para o atendimento e pelo tempo exigido por lei, por exemplo para fins fiscais. Depois disso, eles são apagados ou anonimizados.",
       ],
       [
         "Seus direitos",
-        "O canal para solicitações de titulares será publicado junto aos dados oficiais de contato. Pedidos serão analisados conforme a LGPD e as obrigações de retenção aplicáveis.",
+        `Você pode pedir a confirmação de que tratamos seus dados, o acesso, a correção, a exclusão ou a portabilidade deles, e informações sobre o compartilhamento. Basta escrever para ${contact.email}. Respondemos o quanto antes, nos prazos da LGPD.`,
+      ],
+      [
+        "Mudanças nesta política",
+        "Se a forma de tratar dados mudar, por exemplo quando as compras passarem a ser feitas diretamente pelo site, esta página será atualizada e a data no topo mudará.",
       ],
     ],
   },
   terms: {
     label: "Transparência",
     title: "Termos de Uso",
-    description: "Condições atuais de uso do site Brinco de Princesa.",
+    description: "Condições de uso do site e de compra das peças Brinco de Princesa.",
     intro:
-      "Este site apresenta um catálogo em desenvolvimento e um carrinho local. A navegação e a inclusão de itens no carrinho não criam pedido, reserva, compra ou obrigação de venda.",
+      "Estas são as regras para usar o site e comprar as peças da Brinco de Princesa. Ao usar o site ou fazer um pedido, você concorda com elas.",
     sections: [
       [
-        "Conteúdo institucional",
-        "Textos e imagens apresentam a proposta da marca. As fotografias editoriais atuais são conceituais e serão substituídas ou complementadas por imagens oficiais.",
+        "Quem vende",
+        `As peças da ${store.brand} são vendidas por ${seller}. Contato: WhatsApp, Instagram ou ${contact.email}.`,
       ],
       [
-        "Catálogo e carrinho",
-        "O catálogo pode apresentar dados de produto, preço e disponibilidade fornecidos pelo servidor. O carrinho permite organizar escolhas, mas não reserva estoque e não conclui contratação. Dados marcados como demonstração não constituem oferta comercial.",
+        "Como funciona a compra",
+        [
+          "O site é um catálogo. Para comprar, você chama a gente pelo WhatsApp, Instagram ou e-mail. Na conversa, confirmamos a peça, a disponibilidade, o valor final, a forma de pagamento, o frete e o prazo.",
+          "O pedido só fica confirmado depois que você recebe essa confirmação e o pagamento é aprovado.",
+        ],
       ],
       [
-        "Checkout em preparação",
-        "Pagamento, cálculo de frete, criação de pedido e confirmação de compra ainda não estão disponíveis neste site. Nenhuma modalidade ou condição comercial é prometida nesta etapa.",
+        "Preços e disponibilidade",
+        "Os preços estão em reais (R$). Como as peças são feitas em pequenas quantidades, a disponibilidade pode mudar. Se houver diferença entre o site e o atendimento, vale o que for confirmado antes do pagamento.",
+      ],
+      [
+        "Peças artesanais",
+        "Cada peça é feita à mão, muitas com folhas e elementos naturais. Pequenas diferenças de cor, textura, formato e tamanho em relação às fotos são parte do processo artesanal e não são defeito.",
+      ],
+      [
+        "Prazo de produção e entrega",
+        "O prazo de produção e o de entrega são informados no atendimento, antes do pagamento. Peças personalizadas ou sob encomenda podem ter prazos maiores, também combinados antes.",
+      ],
+      [
+        "Trocas e devoluções",
+        "As regras de desistência, troca e defeito estão na página Trocas e Devoluções.",
+      ],
+      [
+        "Conteúdo do site",
+        "Fotos, textos, marca e criações da Brinco de Princesa são protegidos. Não é permitido copiar ou usar esse conteúdo para fins comerciais sem autorização.",
       ],
       [
         "Uso adequado",
-        "Não é permitido tentar comprometer a segurança, contornar controles, automatizar abuso ou utilizar o conteúdo de forma ilícita.",
+        "Não é permitido tentar invadir, sobrecarregar ou atrapalhar o funcionamento do site.",
       ],
       [
         "Atualizações",
-        "Estes termos serão atualizados antes da abertura comercial da loja para refletir compra, entrega, pagamento e atendimento.",
+        "Estes termos podem mudar, por exemplo quando a compra passar a ser feita diretamente pelo site. A data da versão fica no topo desta página.",
       ],
     ],
   },
   returns: {
     label: "Atendimento",
     title: "Trocas e Devoluções",
-    description: "Informações preliminares sobre trocas e devoluções.",
+    description: "Como desistir, trocar ou resolver um defeito em uma peça Brinco de Princesa.",
     intro:
-      "A política comercial definitiva será publicada antes da primeira venda e deverá refletir a legislação aplicável e as características das peças artesanais.",
+      "Queremos que você ame sua peça. Se algo não sair como esperado, veja abaixo como resolver.",
     sections: [
       [
-        "Antes da compra",
-        "Materiais, medidas, peso, variações artesanais, cuidados e prazo de produção serão informados na página de cada produto.",
+        "Desistência em até 7 dias",
+        [
+          "Compras feitas fora de loja física (pelo WhatsApp, Instagram, e-mail ou pelo site) podem ser canceladas em até 7 dias corridos depois de receber a peça, sem precisar explicar o motivo, conforme o artigo 49 do Código de Defesa do Consumidor.",
+          `Para desistir, avise pelo WhatsApp ou pelo e-mail ${contact.email} dentro desse prazo. Vamos orientar como devolver a peça, que deve voltar sem sinais de uso e, se possível, na embalagem original.`,
+          "Devolvemos todos os valores pagos, incluindo o frete de envio, pela mesma forma de pagamento ou outra que combinarmos com você.",
+        ],
       ],
       [
-        "Direito de arrependimento",
-        "Compras online terão procedimento compatível com o direito de arrependimento e demais direitos do consumidor aplicáveis. Prazos e canal operacional serão detalhados antes do lançamento.",
+        "Peça com defeito",
+        [
+          "Se a peça chegar com defeito ou apresentar um problema de fabricação, avise em até 90 dias, contados do recebimento ou, para defeitos que só aparecem com o tempo, de quando você perceber o problema.",
+          "Envie fotos e uma breve descrição. Resolvemos em até 30 dias, com conserto ou troca da peça. Se não for possível, você pode escolher o dinheiro de volta ou um abatimento no preço.",
+          "Diferenças naturais do trabalho artesanal (veja os Termos de Uso) e desgaste por uso, contato com água, perfume ou produtos químicos, ou quedas não são considerados defeito.",
+        ],
       ],
       [
-        "Defeito ou avaria",
-        "O atendimento solicitará apenas as informações necessárias para identificar o pedido e avaliar a ocorrência, oferecendo as soluções previstas na legislação.",
+        "Troca por outro modelo",
+        "Fora dos casos acima, a troca por outra peça pode ser combinada no atendimento, conforme a disponibilidade.",
       ],
       [
         "Peças personalizadas",
-        "Condições específicas dependerão do grau de personalização e serão apresentadas claramente antes da contratação, sem afastar direitos que não possam ser renunciados.",
+        "Peças feitas sob medida ou personalizadas têm as condições explicadas antes do pedido. Os direitos garantidos por lei continuam valendo.",
+      ],
+      [
+        "Fale com a gente",
+        `WhatsApp, Instagram ou ${contact.email}. Atendimento de ${seller}.`,
       ],
     ],
   },
@@ -95,12 +145,14 @@ export function LegalPage({ type }) {
       <PageHero eyebrow={page.label} title={page.title} text={page.intro} />
       <article className="legal-content container narrow">
         <p className="legal-status">
-          Versão preliminar — atualizada em 11 de agosto de 2026.
+          Atualizada em {UPDATED_AT}. Responsável: {seller}.
         </p>
         {page.sections.map(([title, text]) => (
           <section key={title}>
             <h2>{title}</h2>
-            <p>{text}</p>
+            {(Array.isArray(text) ? text : [text]).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </section>
         ))}
       </article>
