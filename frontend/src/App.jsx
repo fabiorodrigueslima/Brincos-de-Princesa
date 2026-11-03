@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { CommerceGate } from './components/commerce/CommerceGate.jsx';
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { SiteLayout } from "./layouts/SiteLayout.jsx";
@@ -21,85 +22,99 @@ import { CustomerAccountPage } from "./pages/public/CustomerAccountPage.jsx";
 import { CustomerAuthPage } from "./pages/public/CustomerAuthPage.jsx";
 import { CustomerActivationPage } from './pages/public/CustomerActivationPage.jsx';
 import { OrderPage } from "./pages/public/OrderPage.jsx";
-import { AdminPage } from "./pages/admin/AdminPage.jsx";
-import { AdminInvitePage } from "./pages/admin/AdminInvitePage.jsx";
 import "./styles/global.css";
+
+// The admin panel is only for the store team: it is downloaded when /admin opens,
+// so shoppers never load its code.
+const AdminPage = lazy(() =>
+  import("./pages/admin/AdminPage.jsx").then((module) => ({ default: module.AdminPage })),
+);
+const AdminInvitePage = lazy(() =>
+  import("./pages/admin/AdminInvitePage.jsx").then((module) => ({ default: module.AdminInvitePage })),
+);
+const adminLoading = (
+  <main className="admin-login">
+    <p role="status">Carregando o painel…</p>
+  </main>
+);
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="admin" element={<AdminPage />} />
-        <Route path="admin/convite" element={<AdminInvitePage />} />
-        <Route element={<SiteLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="inicio" element={<Navigate to="/" replace />} />
-          <Route path="sobre" element={<AboutPage />} />
-          <Route path="colecoes" element={<CollectionsPage />} />
-          <Route path="colecoes/:slug" element={<CollectionPage />} />
-          <Route path="loja" element={<StorePreviewPage />} />
-          <Route
-            path="brincos"
-            element={<CategoryCatalogPage category="brincos" />}
-          />
-          <Route
-            path="aneis"
-            element={<CategoryCatalogPage category="aneis" />}
-          />
-          <Route
-            path="colares"
-            element={<CategoryCatalogPage category="colares" />}
-          />
-          <Route
-            path="pulseiras"
-            element={<CategoryCatalogPage category="pulseiras" />}
-          />
-          <Route
-            path="novidades"
-            element={
-              <StorePreviewPage
-                title="Peças recém-chegadas"
-                eyebrow="Novidades"
-                description="Conheça as peças publicadas mais recentemente no catálogo."
-              />
-            }
-          />
-          <Route
-            path="promocoes"
-            element={
-              <StorePreviewPage
-                promotions
-                title="Ofertas da coleção"
-                eyebrow="Promoções"
-                description="Peças com preço promocional real, validado diretamente pelo catálogo."
-                emptyText="Nenhuma promoção está disponível no momento."
-              />
-            }
-          />
-          <Route path="cursos" element={<CoursesPage />} />
-          <Route path="cursos/:slug" element={<CoursePage />} />
-          <Route path="produto/:slug" element={<ProductPage />} />
-          <Route path="carrinho" element={<CommerceGate><CartPage /></CommerceGate>} />
-          <Route path="checkout" element={<CommerceGate><CheckoutPage /></CommerceGate>} />
-          <Route path="pedido/:code" element={<CommerceGate><OrderPage /></CommerceGate>} />
-          <Route path="login" element={<CommerceGate><CustomerAuthPage mode="login" /></CommerceGate>} />
-          <Route path="cadastro" element={<CommerceGate><CustomerAuthPage mode="register" /></CommerceGate>} />
-          <Route path="ativar-conta" element={<CommerceGate><CustomerActivationPage /></CommerceGate>} />
-          <Route path="recuperar-senha" element={<CommerceGate><CustomerAuthPage mode="forgot" /></CommerceGate>} />
-          <Route path="redefinir-senha" element={<CommerceGate><CustomerAuthPage mode="reset" /></CommerceGate>} />
-          <Route path="minha-conta" element={<CommerceGate><CustomerAccountPage /></CommerceGate>} />
-          <Route path="personalizados" element={<PersonalizadosPage />} />
-          <Route path="como-e-feito" element={<ProcessPage />} />
-          <Route path="contato" element={<ContactPage />} />
-          <Route path="privacidade" element={<LegalPage type="privacy" />} />
-          <Route path="termos" element={<LegalPage type="terms" />} />
-          <Route
-            path="trocas-e-devolucoes"
-            element={<LegalPage type="returns" />}
-          />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={adminLoading}>
+        <Routes>
+          <Route path="admin" element={<AdminPage />} />
+          <Route path="admin/convite" element={<AdminInvitePage />} />
+          <Route element={<SiteLayout />}>
+            <Route index element={<HomePage />} />
+            <Route path="inicio" element={<Navigate to="/" replace />} />
+            <Route path="sobre" element={<AboutPage />} />
+            <Route path="colecoes" element={<CollectionsPage />} />
+            <Route path="colecoes/:slug" element={<CollectionPage />} />
+            <Route path="loja" element={<StorePreviewPage />} />
+            <Route
+              path="brincos"
+              element={<CategoryCatalogPage category="brincos" />}
+            />
+            <Route
+              path="aneis"
+              element={<CategoryCatalogPage category="aneis" />}
+            />
+            <Route
+              path="colares"
+              element={<CategoryCatalogPage category="colares" />}
+            />
+            <Route
+              path="pulseiras"
+              element={<CategoryCatalogPage category="pulseiras" />}
+            />
+            <Route
+              path="novidades"
+              element={
+                <StorePreviewPage
+                  title="Peças recém-chegadas"
+                  eyebrow="Novidades"
+                  description="Conheça as peças publicadas mais recentemente no catálogo."
+                />
+              }
+            />
+            <Route
+              path="promocoes"
+              element={
+                <StorePreviewPage
+                  promotions
+                  title="Ofertas da coleção"
+                  eyebrow="Promoções"
+                  description="Peças com preço promocional real, validado diretamente pelo catálogo."
+                  emptyText="Nenhuma promoção está disponível no momento."
+                />
+              }
+            />
+            <Route path="cursos" element={<CoursesPage />} />
+            <Route path="cursos/:slug" element={<CoursePage />} />
+            <Route path="produto/:slug" element={<ProductPage />} />
+            <Route path="carrinho" element={<CommerceGate><CartPage /></CommerceGate>} />
+            <Route path="checkout" element={<CommerceGate><CheckoutPage /></CommerceGate>} />
+            <Route path="pedido/:code" element={<CommerceGate><OrderPage /></CommerceGate>} />
+            <Route path="login" element={<CommerceGate><CustomerAuthPage mode="login" /></CommerceGate>} />
+            <Route path="cadastro" element={<CommerceGate><CustomerAuthPage mode="register" /></CommerceGate>} />
+            <Route path="ativar-conta" element={<CommerceGate><CustomerActivationPage /></CommerceGate>} />
+            <Route path="recuperar-senha" element={<CommerceGate><CustomerAuthPage mode="forgot" /></CommerceGate>} />
+            <Route path="redefinir-senha" element={<CommerceGate><CustomerAuthPage mode="reset" /></CommerceGate>} />
+            <Route path="minha-conta" element={<CommerceGate><CustomerAccountPage /></CommerceGate>} />
+            <Route path="personalizados" element={<PersonalizadosPage />} />
+            <Route path="como-e-feito" element={<ProcessPage />} />
+            <Route path="contato" element={<ContactPage />} />
+            <Route path="privacidade" element={<LegalPage type="privacy" />} />
+            <Route path="termos" element={<LegalPage type="terms" />} />
+            <Route
+              path="trocas-e-devolucoes"
+              element={<LegalPage type="returns" />}
+            />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }
