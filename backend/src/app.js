@@ -8,6 +8,7 @@ import { errorHandler } from './middlewares/errorHandler.js'
 import { notFound } from './middlewares/notFound.js'
 import { requestContext } from './middlewares/requestContext.js'
 import { apiRouter } from './routes/index.js'
+import { sharePreviewService } from './services/sharePreviewService.js'
 import { sitemapService } from './services/sitemapService.js'
 import { corsPolicy, publicRateLimit, securityHeaders } from './security/httpSecurity.js'
 
@@ -31,6 +32,15 @@ app.get('/sitemap.xml', publicRateLimit, async (_req, res, next) => {
     const xml = await sitemapService.build(env.PUBLIC_FRONTEND_URL ?? 'http://localhost:5173')
     res.setHeader('Cache-Control', 'public, max-age=3600')
     res.type('application/xml').send(xml)
+  } catch (error) { next(error) }
+})
+// Only link-preview robots reach this (Vercel routes them by user-agent): see sharePreviewService.
+app.get('/produto/:slug', publicRateLimit, async (req, res, next) => {
+  try {
+    const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(req.params.slug) && req.params.slug.length <= 180 ? req.params.slug : ''
+    const preview = await sharePreviewService.product(slug, env.PUBLIC_FRONTEND_URL ?? 'http://localhost:5173')
+    res.setHeader('Cache-Control', 'public, max-age=600')
+    res.status(preview.status).type('html').send(preview.html)
   } catch (error) { next(error) }
 })
 app.use(notFound)

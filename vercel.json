@@ -72,6 +72,19 @@
       }
     },
     {
+      "source": "/produto/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Slackbot|LinkedInBot|Discordbot|Pinterestbot|SkypeUriPreview).*"
+        }
+      ],
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
       "source": "/:path*",
       "destination": {
         "service": "frontend"
