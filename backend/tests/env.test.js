@@ -88,6 +88,18 @@ describe('environment configuration', () => {
     expect(env.SUPERFRETE_API_BASE_URL).toContain('sandbox')
   })
 
+  it('accepts fixed-price shipping in production without any SuperFrete settings', async () => {
+    stubProductionStorage()
+    vi.stubEnv('SHIPPING_PROVIDER', 'configurable')
+    vi.stubEnv('SHIPPING_FIXED_PRICE', '25.00')
+    vi.stubEnv('SHIPPING_LOCAL_PICKUP', 'true')
+    delete process.env.SUPERFRETE_TOKEN
+    delete process.env.SUPERFRETE_ORIGIN_CEP
+    delete process.env.SUPERFRETE_API_BASE_URL
+    const { env } = await import('../src/config/env.js')
+    expect(env).toMatchObject({ SHIPPING_PROVIDER: 'configurable', SHIPPING_FIXED_PRICE: '25.00', SHIPPING_LOCAL_PICKUP: true })
+  })
+
   it('rejects localhost in the production origin allowlist', async () => {
     stubProductionStorage()
     vi.stubEnv('FRONTEND_ORIGINS', 'https://localhost')

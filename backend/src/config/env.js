@@ -113,7 +113,9 @@ const schema = z
   .superRefine((value, context) => {
     if (value.NODE_ENV === 'production') {
       const issue = (field) => context.addIssue({ code: 'custom', path: [field], message: 'configuração de produção inválida' });
-      for (const field of (value.SITE_MODE === 'catalog' ? ['PUBLIC_BACKEND_URL','PUBLIC_FRONTEND_URL'] : ['PUBLIC_BACKEND_URL','PUBLIC_FRONTEND_URL','SUPERFRETE_API_BASE_URL','EMAIL_WEBHOOK_URL','MERCADO_PAGO_API_URL'])) {
+      // Only the services actually in use must point to real HTTPS endpoints.
+      const commerceUrls = ['MERCADO_PAGO_API_URL', ...(value.SHIPPING_PROVIDER === 'superfrete' ? ['SUPERFRETE_API_BASE_URL'] : []), ...(value.EMAIL_PROVIDER === 'http' ? ['EMAIL_WEBHOOK_URL'] : [])];
+      for (const field of ['PUBLIC_BACKEND_URL','PUBLIC_FRONTEND_URL', ...(value.SITE_MODE === 'catalog' ? [] : commerceUrls)]) {
         try { const url = new URL(value[field]); if (url.protocol !== 'https:' || url.username || url.password || /localhost|127\.0\.0\.1|\[::1\]/.test(url.hostname) || (value.VERCEL_ENV !== 'preview' && /sandbox/.test(url.hostname))) issue(field); } catch { issue(field); }
       }
       for (const origin of value.FRONTEND_ORIGINS.split(',')) {
@@ -139,11 +141,12 @@ const schema = z
         message: "deve ser 'mercado-pago' em produção",
       });
     }
-    if (value.NODE_ENV === "production" && value.SITE_MODE !== 'catalog' && value.SHIPPING_PROVIDER !== "superfrete") {
+    // Fixed-price shipping ("configurable") or SuperFrete quotes; never no shipping at all.
+    if (value.NODE_ENV === "production" && value.SITE_MODE !== 'catalog' && value.SHIPPING_PROVIDER === "disabled") {
       context.addIssue({
         code: "custom",
         path: ["SHIPPING_PROVIDER"],
-        message: "deve ser 'superfrete' em produção",
+        message: "deve ser 'configurable' ou 'superfrete' em produção",
       });
     }
     const requireField = (enabled, field, message) => {

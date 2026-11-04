@@ -14,7 +14,7 @@ const checks = [
   ["Backend URL", isUrl(env.PUBLIC_BACKEND_URL), "required"],
   [
     "Shipping provider",
-    env.NODE_ENV !== "production" || env.SHIPPING_PROVIDER === "superfrete",
+    env.NODE_ENV !== "production" || env.SHIPPING_PROVIDER !== "disabled",
     env.NODE_ENV === "production" ? "required" : "optional",
   ],
   [
