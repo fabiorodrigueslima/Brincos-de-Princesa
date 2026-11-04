@@ -52,6 +52,22 @@ describe('CSRF across multiple tabs with real sessions', () => {
     expect((await updateSettings(cookie, tabs[0].body.data.csrfToken, 30)).status).toBe(200)
   })
 
+  it('refuses to turn on online sales while payment or email are missing, and always allows turning them off', async () => {
+    const login = await request(app).post('/api/v1/admin/auth/login').send({ email: await adminEmail(), password })
+    const cookie = sessionCookie(login)
+    const csrf = login.body.data.csrfToken
+    const toggle = (value) => request(app).put('/api/v1/admin/settings').set('Origin', origin).set('Cookie', cookie).set('X-CSRF-Token', csrf).send({ checkoutEnabled: value })
+    const refused = await toggle(true)
+    expect(refused.status).toBe(409)
+    expect(refused.body.error.code).toBe('SALES_NOT_READY')
+    expect(refused.body.error.message).toContain('Mercado Pago')
+    const off = await toggle(false)
+    expect(off.status).toBe(200)
+    expect(off.body.data).toEqual({ checkoutEnabled: false })
+    const settings = await request(app).get('/api/v1/admin/settings').set('Cookie', cookie)
+    expect(settings.body.sales.ready).toBe(false)
+  })
+
   it('keeps rejecting missing, forged and cross-session admin tokens', async () => {
     const email = await adminEmail()
     const first = await request(app).post('/api/v1/admin/auth/login').send({ email, password })

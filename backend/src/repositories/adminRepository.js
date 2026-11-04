@@ -390,4 +390,11 @@ export const adminRepository = {
     });
     return { reservationMinutes: value };
   },
+  async updateCheckoutEnabled(value, adminId) {
+    await query({
+      text: `UPDATE app.configuracoes SET valor=to_jsonb($1::boolean),atualizado_por=$2 WHERE chave='checkout.enabled'`,
+      values: [value, adminId],
+    });
+    return { checkoutEnabled: value };
+  },
 };

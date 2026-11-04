@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { OrderDetail, PaymentIncidents, PrivacyRequests, StockAdjust } from './AdminOperations.jsx'
 import { ProductEditor } from './ProductEditor.jsx'
+import { SettingsPanel } from './SettingsPanel.jsx'
 import { TeamPanel } from './TeamPanel.jsx'
 import { productStatusLabel, roleLabel, slugify, toPrice } from './adminFormat.js'
 import { PageMeta } from '../../components/common/PageMeta.jsx'
@@ -42,7 +43,8 @@ function CollectionCard({ row, csrfToken, onChanged }) {
   </>
 }
 
-function Resource({ section, csrfToken, userId }) {
+function Resource({ section, csrfToken, userId, role }) {
+  if(section==='settings')return <SettingsPanel csrfToken={csrfToken} canEdit={role==='OWNER'}/>
   if(section==='team')return <TeamPanel csrfToken={csrfToken} currentUserId={userId}/>
   if(section==='payment-incidents')return <PaymentIncidents csrfToken={csrfToken}/>
   if(section==='privacy-requests')return <PrivacyRequests csrfToken={csrfToken}/>
@@ -58,7 +60,6 @@ function ResourceList({ section, csrfToken }) {
   if(state.error)return <div className="admin-state" role="alert">{state.error}</div>
   if(!state.data)return <div className="admin-state" role="status">Carregando…</div>
   if(section==='dashboard')return <div className="admin-metrics">{Object.entries(state.data).map(([key,value])=><article key={key}><strong>{value}</strong><span>{({active_products:'Produtos ativos',pending_orders:'Aguardando pagamento',paid_orders:'Pedidos pagos',active_reservations:'Reservas ativas',published_courses:'Cursos publicados',open_payment_incidents:'Ocorrências de pagamento abertas',open_privacy_requests:'Solicitações LGPD abertas',overdue_privacy_requests:'Solicitações LGPD atrasadas'})[key]??key}</span></article>)}</div>
-  if(section==='settings')return <div className="admin-settings"><h2>Integrações</h2><p>Frete: {state.integrations?.shipping?'configurado':'não configurado'}</p><p>Pagamento: {state.integrations?.payment?'configurado':'não configurado'}</p><p>Armazenamento de imagens: {state.integrations?.imageStorage?'configurado':'não configurado'}</p><h2>Configurações seguras</h2>{state.data.map(item=><p key={item.chave}><strong>{item.descricao}</strong>: {JSON.stringify(item.valor)}</p>)}</div>
   const rows=Array.isArray(state.data)?state.data:[]
   const created=(id)=>{setRevision(v=>v+1);if(section==='products'&&id)setEditing(id)}
   if(!rows.length)return <><AdminCreate section={section} csrfToken={csrfToken} onCreated={created}/><div className="admin-state">Nenhum registro encontrado.</div></>
@@ -70,4 +71,4 @@ export function AdminPage(){const [session,setSession]=useState(null);const [che
   if(checking)return <div className="admin-state">Verificando acesso…</div>
   if(!session)return <Login onSuccess={setSession}/>
   if(!['OWNER','MANAGER','FULFILLMENT'].includes(session.user.role))return <main className="admin-login"><PageMeta title="Acesso negado" description="Área administrativa restrita." noindex /><h1>Acesso negado</h1><p>Sua sessão não possui permissão para acessar o painel administrativo.</p></main>
-  return <div className="admin-shell"><PageMeta title="Painel administrativo" description="Operação da Brinco de Princesa." noindex /><a className="skip-link" href="#admin-content">Ir para o conteúdo</a><aside><strong>Brinco de Princesa</strong><span>{session.user.name}<small>{roleLabel[session.user.role] ?? session.user.role}</small></span><nav aria-label="Seções administrativas">{sections.filter(item=>!item.roles||item.roles.includes(session.user.role)).map(item=><button key={item.key} className={section===item.key?'active':''} onClick={()=>setSection(item.key)}>{item.label}</button>)}</nav><button className="admin-logout" onClick={async()=>{if(session.csrfToken)await adminLogout(session.csrfToken);setSession(null)}}>Sair</button></aside><main id="admin-content"><header><p className="eyebrow">Operação</p><h1>{sections.find(item=>item.key===section)?.label}</h1></header><Resource section={section} csrfToken={session.csrfToken} userId={session.user.id}/></main></div>}
+  return <div className="admin-shell"><PageMeta title="Painel administrativo" description="Operação da Brinco de Princesa." noindex /><a className="skip-link" href="#admin-content">Ir para o conteúdo</a><aside><strong>Brinco de Princesa</strong><span>{session.user.name}<small>{roleLabel[session.user.role] ?? session.user.role}</small></span><nav aria-label="Seções administrativas">{sections.filter(item=>!item.roles||item.roles.includes(session.user.role)).map(item=><button key={item.key} className={section===item.key?'active':''} onClick={()=>setSection(item.key)}>{item.label}</button>)}</nav><button className="admin-logout" onClick={async()=>{if(session.csrfToken)await adminLogout(session.csrfToken);setSession(null)}}>Sair</button></aside><main id="admin-content"><header><p className="eyebrow">Operação</p><h1>{sections.find(item=>item.key===section)?.label}</h1></header><Resource section={section} csrfToken={session.csrfToken} userId={session.user.id} role={session.user.role}/></main></div>}

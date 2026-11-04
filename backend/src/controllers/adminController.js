@@ -1,5 +1,7 @@
 import { imageService } from '../services/imageService.js';
 import { env } from '../config/env.js';
+import { salesReadiness } from '../services/salesReadiness.js';
+import { AppError } from '../utils/AppError.js';
 import { adminRepository } from "../repositories/adminRepository.js";
 import { adminAuthRepository } from "../repositories/adminAuthRepository.js";
 import { adminTeamService } from "../services/adminTeamService.js";
@@ -186,17 +188,21 @@ export async function deactivateCollection(req, res) {
 export async function settings(_req, res) {
   res.json({
     data: await adminRepository.settings(),
-    integrations: { shipping: env.SHIPPING_PROVIDER !== 'disabled', payment: env.PAYMENT_PROVIDER !== 'disabled', imageStorage: env.STORAGE_PROVIDER !== 'disabled' },
+    integrations: { shipping: env.SHIPPING_PROVIDER !== 'disabled', payment: env.PAYMENT_PROVIDER !== 'disabled', email: env.EMAIL_PROVIDER !== 'disabled', imageStorage: env.STORAGE_PROVIDER !== 'disabled' },
+    sales: salesReadiness(),
   });
 }
 export async function updateSettings(req, res) {
+  const { reservationMinutes, checkoutEnabled } = req.validated.body;
+  if (checkoutEnabled === true) {
+    const { ready, missing } = salesReadiness();
+    if (!ready) throw new AppError(409, "SALES_NOT_READY", `Ainda não dá para ligar as vendas: ${missing.join(" ")}`);
+  }
   res.json({
-    data: await audited(req, "SETTINGS_UPDATE", "SETTINGS", () =>
-      adminRepository.updateReservationMinutes(
-        req.validated.body.reservationMinutes,
-        req.admin.admin_id,
-      ),
-    ),
+    data: await audited(req, "SETTINGS_UPDATE", "SETTINGS", async () => ({
+      ...(reservationMinutes === undefined ? {} : await adminRepository.updateReservationMinutes(reservationMinutes, req.admin.admin_id)),
+      ...(checkoutEnabled === undefined ? {} : await adminRepository.updateCheckoutEnabled(checkoutEnabled, req.admin.admin_id)),
+    })),
   });
 }
 
