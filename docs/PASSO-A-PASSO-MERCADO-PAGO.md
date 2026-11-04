@@ -2,7 +2,7 @@
 
 Guia para fazer **junto com a Neide**, na conta Mercado Pago **dela** (a conta que vai receber o dinheiro das vendas).
 
-Fazer este guia **não liga as vendas**. O site continua em modo catálogo até tudo da Parte 4 estar pronto. Pode fazer com calma.
+Fazer este guia **não liga as vendas**. O site continua em modo catálogo até seguir o guia [`PASSO-A-PASSO-LIGAR-VENDAS.md`](PASSO-A-PASSO-LIGAR-VENDAS.md). Pode fazer com calma.
 
 > **Regra de ouro:** o *Access Token* e a *Assinatura secreta* são como a senha da conta de recebimento.
 > Nunca mande por WhatsApp, e-mail ou print. Copie e cole direto no lugar certo.
@@ -60,16 +60,10 @@ Projeto do site → **Settings** → **Environment Variables** → **Add New**. 
 | `MERCADO_PAGO_WEBHOOK_SECRET` | Assinatura secreta da Parte 3 |
 | `MERCADO_PAGO_API_URL` | `https://api.mercadopago.com` |
 
-**Não mude** `SITE_MODE` nem `PAYMENT_PROVIDER` agora. Eles ficam como estão até a Parte 4.
+**Não mude** `SITE_MODE` agora. Enquanto ele for `catalog`, o pagamento fica desligado mesmo com essas variáveis preenchidas.
 
-## Parte 4: o que ainda falta antes de vender pelo site
+## Parte 4: depois do Mercado Pago
 
-- [ ] Páginas legais com CNPJ ou CPF (Privacidade, Termos, Trocas)
-- [ ] Frete: conta no SuperFrete e configuração
-- [ ] Serviço de envio de e-mails (confirmação de pedido)
-- [ ] Verificar se o plano da Vercel suporta as tarefas automáticas (expirar reservas, enviar e-mails)
-- [ ] Testes com as credenciais de teste: pagamento aprovado, recusado, pendente e estorno
-- [ ] Uma compra real de valor baixo, conferindo pedido, pagamento e estoque
-- [ ] Só então: `SITE_MODE=commerce` e `PAYMENT_PROVIDER=mercado-pago` na Vercel
+Frete, e-mails, tarefas automáticas e o botão de ligar as vendas estão em [`PASSO-A-PASSO-LIGAR-VENDAS.md`](PASSO-A-PASSO-LIGAR-VENDAS.md).
 
 Detalhes técnicos: [`MERCADO-PAGO.md`](MERCADO-PAGO.md) e [`../DEPLOY.md`](../DEPLOY.md).
