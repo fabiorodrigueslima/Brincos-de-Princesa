@@ -199,6 +199,9 @@ export function createPaymentRepository(runTransaction = transaction) {
             values: [state.pedido_id],
           });
           await client.query({text:`INSERT INTO app.email_outbox(event_key,template,recipient,variables) SELECT $1,'payment-confirmed',email_cliente,jsonb_build_object('code',codigo_publico) FROM app.pedidos WHERE id=$2 ON CONFLICT(event_key) DO NOTHING`,values:[`payment-confirmed:${state.pedido_id}`,state.pedido_id]});
+          // Tells the store a sale was paid, so the owner does not depend on checking the panel.
+          const paidOrder = await client.query({ text: "SELECT codigo_publico FROM app.pedidos WHERE id=$1", values: [state.pedido_id] });
+          await enqueueOpsAlert(client, { key: `order-paid:${state.pedido_id}`, kind: "ORDER_PAID", title: "Nova venda paga no site", reference: paidOrder.rows[0].codigo_publico, adminSection: "orders" });
           await finishEvent(client, inserted.rows[0].id, "PROCESSED");
           return { approved: true };
         }

@@ -100,6 +100,26 @@ describe('environment configuration', () => {
     expect(env).toMatchObject({ SHIPPING_PROVIDER: 'configurable', SHIPPING_FIXED_PRICE: '25.00', SHIPPING_LOCAL_PICKUP: true })
   })
 
+  it('accepts Resend for emails in production and requires its key and sender', async () => {
+    stubProductionStorage()
+    vi.stubEnv('EMAIL_PROVIDER', 'resend')
+    delete process.env.EMAIL_WEBHOOK_URL
+    delete process.env.EMAIL_WEBHOOK_TOKEN
+    vi.stubEnv('RESEND_API_KEY', 're_test_only')
+    vi.stubEnv('EMAIL_FROM', 'Brinco de Princesa <pedidos@brincosdeprincesa.com.br>')
+    const { env } = await import('../src/config/env.js')
+    expect(env.EMAIL_PROVIDER).toBe('resend')
+    vi.resetModules()
+    delete process.env.RESEND_API_KEY
+    await expect(import('../src/config/env.js')).rejects.toThrow(/RESEND_API_KEY/)
+  })
+
+  it('rejects selling without any email service', async () => {
+    stubProductionStorage()
+    vi.stubEnv('EMAIL_PROVIDER', 'disabled')
+    await expect(import('../src/config/env.js')).rejects.toThrow(/EMAIL_PROVIDER/)
+  })
+
   it('rejects localhost in the production origin allowlist', async () => {
     stubProductionStorage()
     vi.stubEnv('FRONTEND_ORIGINS', 'https://localhost')

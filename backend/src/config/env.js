@@ -87,7 +87,11 @@ const schema = z
       .max(720)
       .default(168),
     ADMIN_SESSION_HOURS: z.coerce.number().int().min(1).max(24).default(8),
-    EMAIL_PROVIDER: z.enum(["disabled", "http"]).default("disabled"),
+    EMAIL_PROVIDER: z.enum(["disabled", "http", "resend"]).default("disabled"),
+    RESEND_API_KEY: z.string().trim().min(1).optional(),
+    // Sender shown to customers, e.g. "Brinco de Princesa <pedidos@brincosdeprincesa.com.br>".
+    EMAIL_FROM: z.string().trim().min(3).max(200).optional(),
+    EMAIL_REPLY_TO: z.string().trim().email().max(254).optional(),
     EMAIL_WEBHOOK_URL: z.string().url().optional(),
     EMAIL_WEBHOOK_TOKEN: z.string().min(1).optional(),
     // Store inbox for operational alerts (payment incidents, LGPD deadlines).
@@ -123,7 +127,7 @@ const schema = z
       }
       if (value.SITE_MODE !== 'catalog' && (!value.CRON_SECRET || /^CHANGEME/i.test(value.CRON_SECRET))) issue('CRON_SECRET');
       if (value.RATE_LIMIT_STORE === 'memory') issue('RATE_LIMIT_STORE');
-      if (value.SITE_MODE !== 'catalog' && value.EMAIL_PROVIDER !== 'http') issue('EMAIL_PROVIDER');
+      if (value.SITE_MODE !== 'catalog' && value.EMAIL_PROVIDER === 'disabled') issue('EMAIL_PROVIDER');
       // Selling without anyone being alerted about payment incidents is not allowed.
       if (value.SITE_MODE !== 'catalog' && !value.OPS_ALERT_EMAIL) issue('OPS_ALERT_EMAIL');
     }
@@ -177,6 +181,8 @@ const schema = z
       "PUBLIC_FRONTEND_URL",
       "obrigatória para Mercado Pago",
     );
+    requireField(value.EMAIL_PROVIDER === "resend", "RESEND_API_KEY", "obrigatória para Resend");
+    requireField(value.EMAIL_PROVIDER === "resend", "EMAIL_FROM", "obrigatória para Resend");
     requireField(
       value.EMAIL_PROVIDER === "http",
       "EMAIL_WEBHOOK_URL",

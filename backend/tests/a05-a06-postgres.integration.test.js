@@ -62,7 +62,7 @@ afterEach(async () => {
     await admin.query({ text: `DELETE FROM app.${table} WHERE pedido_id=ANY($1::bigint[])`, values: [orderIds] })
   }
   await admin.query({ text: 'DELETE FROM app.idempotency_keys WHERE recurso_id=ANY($1::text[])', values: [orderIds.map(String)] })
-  await admin.query({ text: "DELETE FROM app.email_outbox WHERE event_key=ANY($1::text[])", values: [orderIds.flatMap(id => [`order-received:${id}`, `payment-confirmed:${id}`])] })
+  await admin.query({ text: "DELETE FROM app.email_outbox WHERE event_key=ANY($1::text[])", values: [orderIds.flatMap(id => [`order-received:${id}`, `payment-confirmed:${id}`, `ops-alert:order-paid:${id}`])] })
   await admin.query({ text: 'DELETE FROM app.pedidos WHERE cliente_id=ANY($1::bigint[])', values: [ids] })
   await admin.query({ text: 'DELETE FROM app.enderecos WHERE cliente_id=ANY($1::bigint[])', values: [ids] })
   await admin.query({ text: 'DELETE FROM app.clientes WHERE id=ANY($1::bigint[])', values: [ids] })

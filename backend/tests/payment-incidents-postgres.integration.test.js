@@ -81,7 +81,7 @@ describe("payment incidents and recovery with isolated PostgreSQL", () => {
       await admin.query(`DELETE FROM app.${table} WHERE pedido_id IN ${orders}`);
     await admin.query({ text: "DELETE FROM app.webhook_eventos WHERE gateway_event_id LIKE $1", values: [`evt-inc-${suffix}%`] });
     await admin.query(`DELETE FROM app.idempotency_keys WHERE recurso_id IN (SELECT id::text FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%')`);
-    await admin.query(`DELETE FROM app.email_outbox WHERE event_key LIKE ANY(ARRAY(SELECT 'order-received:'||id FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%' UNION ALL SELECT 'payment-confirmed:'||id FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%'))`);
+    await admin.query(`DELETE FROM app.email_outbox WHERE event_key LIKE ANY(ARRAY(SELECT 'order-received:'||id FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%' UNION ALL SELECT 'payment-confirmed:'||id FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%' UNION ALL SELECT 'ops-alert:order-paid:'||id FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%'))`);
     await admin.query("DELETE FROM app.pedidos WHERE codigo_publico LIKE 'BP-8%'");
     await admin.query({ text: "DELETE FROM app.produto_variantes WHERE id=ANY($1)", values: [variants] });
     await admin.query({ text: "DELETE FROM app.produtos WHERE id=$1", values: [productId] });
@@ -133,6 +133,8 @@ describe("payment incidents and recovery with isolated PostgreSQL", () => {
     const key = `attempt-dup-${suffix}`;
     await readyPayment(created.id, key);
     await expect(paymentRepo.processWebhook(event(created.code, `pay-dup1-${suffix}`, key))).resolves.toEqual({ approved: true });
+    const saleAlert = await admin.query({ text: "SELECT recipient,variables FROM app.email_outbox WHERE event_key=$1", values: [`ops-alert:order-paid:${created.id}`] });
+    expect(saleAlert.rows).toEqual([{ recipient: "alertas-loja@example.invalid", variables: expect.objectContaining({ kind: "ORDER_PAID", reference: created.code }) }]);
     await expect(paymentRepo.processWebhook(event(created.code, `pay-dup2-${suffix}`, key))).resolves.toMatchObject({ latePayment: true, incident: { type: "LATE_PAYMENT" } });
     await expect(paymentRepo.processWebhook(event(created.code, `pay-dup2-${suffix}`, key, "REFUNDED"))).resolves.toEqual({ processed: true });
     expect(await orderStatus(created.id)).toBe("PAID");
