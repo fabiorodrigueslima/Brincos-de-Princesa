@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "frontend", "--port", "5175", "--strictPort"],
+      "port": 5175
+    },
+    {
+      "name": "loja-vendas",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "frontend", "--port", "5173", "--strictPort"],
+      "port": 5173
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start", "--workspace", "backend"],
+      "port": 3000
+    }
+  ]
+}
