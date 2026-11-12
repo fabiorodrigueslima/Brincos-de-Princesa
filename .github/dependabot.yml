@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Espera uma semana antes de propor versões novas: pacotes sequestrados costumam ser removidos nesse prazo.
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 5
+    groups:
+      correcoes:
+        update-types: [patch, minor]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
