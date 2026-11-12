@@ -45,6 +45,21 @@ export function renderEmail(template, variables, { siteUrl }) {
         ],
         action: { label: 'Ver meus pedidos', url: `${site}/minha-conta` },
       })
+    case 'order-shipped':
+      return message({
+        subject: `Seu pedido ${variables.code} foi enviado`,
+        title: 'Seu pedido está a caminho!',
+        paragraphs: [
+          `O pedido ${variables.code} foi enviado.`,
+          `Código de rastreio: ${variables.trackingCode}`,
+          variables.trackingUrl
+            ? 'Use o botão abaixo para acompanhar a entrega.'
+            : 'Você pode acompanhar a entrega no site dos Correios (rastreamento.correios.com.br) com o código acima.',
+        ],
+        action: variables.trackingUrl
+          ? { label: 'Acompanhar entrega', url: variables.trackingUrl }
+          : { label: 'Ver meus pedidos', url: `${site}/minha-conta` },
+      })
     case 'password-reset':
       return message({
         subject: 'Crie uma nova senha',

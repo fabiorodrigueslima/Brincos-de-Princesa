@@ -47,6 +47,26 @@ function NoteAction({ label, placeholder, options, onSubmit }) {
   </form>
 }
 
+// Marking an order as shipped requires the carrier's tracking code; the customer gets it by e-mail.
+function ShipAction({ onSubmit }) {
+  const [code, setCode] = useState('')
+  const [url, setUrl] = useState('')
+  const [note, setNote] = useState('Enviado pelos Correios')
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (event) => {
+    event.preventDefault(); setBusy(true); setMessage('')
+    try { await onSubmit({ trackingCode: code.trim().toUpperCase(), trackingUrl: url.trim() || undefined, reason: note.trim() }) } catch (error) { setMessage(error.message) } finally { setBusy(false) }
+  }
+  return <form className="admin-action" onSubmit={submit}>
+    <label>Código de rastreio<input value={code} onChange={(event) => setCode(event.target.value)} pattern="[A-Za-z0-9\-]{4,40}" placeholder="Ex.: AA123456789BR" required /></label>
+    <label>Link de rastreio (opcional)<input type="url" value={url} onChange={(event) => setUrl(event.target.value)} pattern="https://.*" maxLength="500" placeholder="https://…" /></label>
+    <label>Observação (fica no histórico)<input value={note} onChange={(event) => setNote(event.target.value)} minLength="3" maxLength="240" required /></label>
+    <button className="button button-primary" disabled={busy}>{busy ? 'Salvando…' : 'Marcar como enviado e avisar a cliente'}</button>
+    <p role="status">{message}</p>
+  </form>
+}
+
 export function PaymentIncidents({ csrfToken }) {
   const [state, reload] = useResource('payment-incidents')
   if (state.error) return <div className="admin-state" role="alert">{state.error}</div>
@@ -96,7 +116,9 @@ export function OrderDetail({ id, csrfToken, onChanged }) {
     {order.incidents.some((incident) => incident.status === 'OPEN') && <p className="admin-alert" role="alert">Há ocorrência de pagamento aberta para este pedido. Consulte a seção Ocorrências.</p>}
     <h3>Histórico</h3>
     <ul>{order.history.map((entry) => <li key={entry.id}>{date(entry.criado_em)} — {orderStatusLabel[entry.status_novo] ?? entry.status_novo}{entry.motivo ? `: ${entry.motivo}` : ''}</li>)}</ul>
-    {next.length > 0 && <NoteAction label="Alterar status" placeholder="Motivo (fica no histórico)" options={next.map((status) => [status, orderStatusLabel[status]])} onSubmit={async (reason, status) => { await mutateAdminResource(`orders/${id}/status`, 'POST', { status, reason }, csrfToken); reload(); onChanged?.() }} />}
+    {order.codigo_rastreio && <p>Rastreio: <strong>{order.codigo_rastreio}</strong>{order.rastreio_url && <> · <a href={order.rastreio_url} target="_blank" rel="noopener noreferrer">acompanhar</a></>} · enviado em {date(order.enviado_em)}</p>}
+    {order.status === 'READY_TO_SHIP' && <ShipAction onSubmit={async (body) => { await mutateAdminResource(`orders/${id}/status`, 'POST', { status: 'SHIPPED', ...body }, csrfToken); reload(); onChanged?.() }} />}
+    {next.length > 0 && order.status !== 'READY_TO_SHIP' && <NoteAction label="Alterar status" placeholder="Motivo (fica no histórico)" options={next.map((status) => [status, orderStatusLabel[status]])} onSubmit={async (reason, status) => { await mutateAdminResource(`orders/${id}/status`, 'POST', { status, reason }, csrfToken); reload(); onChanged?.() }} />}
   </div>
 }
 

@@ -9,7 +9,13 @@ export const variantSchema = z.object({ name: z.string().trim().min(1).max(120),
 // Optional first variant created in the same transaction as the product.
 export const productCreateSchema = productSchema.extend({ initialVariant: variantSchema.optional() })
 export const stockSchema = z.object({ delta: z.number().int().min(-32767).max(32767).refine((value) => value !== 0), reason: z.string().trim().min(3).max(240) }).strict()
-export const statusSchema = z.object({ status: z.enum(['IN_PRODUCTION','READY_TO_SHIP','SHIPPED','DELIVERED','CANCELLED']), reason: z.string().trim().min(3).max(240) }).strict()
+// Tracking code: letters, digits and hyphens (Correios: AA123456789BR). Required when marking as SHIPPED.
+const trackingCode = z.string().trim().toUpperCase().regex(/^[A-Z0-9-]{4,40}$/, 'Código de rastreio inválido.')
+const trackingUrl = z.string().trim().max(500).url().refine((value) => value.startsWith('https://'), 'O link de rastreio deve começar com https://')
+export const statusSchema = z.object({ status: z.enum(['IN_PRODUCTION','READY_TO_SHIP','SHIPPED','DELIVERED','CANCELLED']), reason: z.string().trim().min(3).max(240), trackingCode: trackingCode.optional(), trackingUrl: trackingUrl.optional() }).strict().superRefine((value, ctx) => {
+  if (value.status === 'SHIPPED' && !value.trackingCode) ctx.addIssue({ code: 'custom', path: ['trackingCode'], message: 'Informe o código de rastreio para marcar como enviado.' })
+  if (value.status !== 'SHIPPED' && (value.trackingCode || value.trackingUrl)) ctx.addIssue({ code: 'custom', path: ['trackingCode'], message: 'O rastreio só é informado ao marcar como enviado.' })
+})
 export const settingSchema = z.object({ reservationMinutes: z.number().int().min(5).max(1440).optional(), checkoutEnabled: z.boolean().optional() }).strict().refine((value) => Object.keys(value).length > 0, 'Nada para alterar.')
 export const imageUploadQuerySchema=z.object({productId:z.coerce.number().int().positive(),alt:z.string().trim().min(2).max(180),primary:z.enum(['true','false']).default('false').transform(v=>v==='true')}).strict()
 export const categorySchema=z.object({name:z.string().trim().min(2).max(100),slug:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(120),description:z.string().max(3000).nullable().optional(),active:z.boolean().default(true),order:z.number().int().min(-32768).max(32767).default(0)}).strict()

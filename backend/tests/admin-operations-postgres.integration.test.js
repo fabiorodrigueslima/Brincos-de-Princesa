@@ -66,7 +66,7 @@ afterAll(async () => {
   for (const table of ['pagamento_ocorrencias', 'pagamentos', 'movimentos_estoque', 'reservas_estoque', 'pedido_status_historico', 'pedido_itens'])
     await admin.query({ text: `DELETE FROM app.${table} WHERE pedido_id IN ${orders}`, values: [created.customers] })
   await admin.query({ text: `DELETE FROM app.idempotency_keys WHERE recurso_id IN (SELECT id::text FROM app.pedidos WHERE cliente_id=ANY($1::bigint[]))`, values: [created.customers] })
-  await admin.query({ text: `DELETE FROM app.email_outbox WHERE event_key IN (SELECT 'order-received:'||id FROM app.pedidos WHERE cliente_id=ANY($1::bigint[]))`, values: [created.customers] })
+  await admin.query({ text: `DELETE FROM app.email_outbox WHERE event_key IN (SELECT kind||id FROM app.pedidos, unnest(ARRAY['order-received:','order-shipped:']) kind WHERE cliente_id=ANY($1::bigint[]))`, values: [created.customers] })
   await admin.query({ text: 'DELETE FROM app.pedidos WHERE cliente_id=ANY($1::bigint[])', values: [created.customers] })
   await admin.query({ text: 'DELETE FROM app.privacy_request_eventos WHERE request_id IN (SELECT id FROM app.privacy_requests WHERE cliente_id=ANY($1::bigint[]))', values: [created.customers] })
   await admin.query({ text: 'DELETE FROM app.privacy_requests WHERE cliente_id=ANY($1::bigint[])', values: [created.customers] })
@@ -158,6 +158,26 @@ describe('payment incidents and orders in the admin panel', () => {
     expect(detail.body.data).not.toHaveProperty('access_token_hash')
     expect(detail.body.data.incidents).toEqual([expect.objectContaining({ tipo: 'LATE_PAYMENT', status: 'RESOLVED' })])
     expect((await as(owner, 'get', '/admin/orders/999999999')).status).toBe(404)
+  })
+
+  it('requires a tracking code to ship, e-mails it once and shows it to the customer', async () => {
+    const customer = await customerSession()
+    const order = await placeOrder(customer.id)
+    await admin.query({ text: "UPDATE app.pedidos SET status='PAID' WHERE id=$1", values: [order.id] })
+    const status = (body) => as(fulfillment, 'post', `/admin/orders/${order.id}/status`).send(body)
+    expect((await status({ status: 'IN_PRODUCTION', reason: 'Produzindo', trackingCode: 'AA123456789BR' })).status).toBe(400)
+    expect((await status({ status: 'IN_PRODUCTION', reason: 'Produzindo' })).status).toBe(200)
+    expect((await status({ status: 'READY_TO_SHIP', reason: 'Embalado' })).status).toBe(200)
+    expect((await status({ status: 'SHIPPED', reason: 'Correios' })).status).toBe(400)
+    expect((await status({ status: 'SHIPPED', reason: 'Correios', trackingCode: 'AA123', trackingUrl: 'http://inseguro.example' })).status).toBe(400)
+    expect((await status({ status: 'SHIPPED', reason: 'Correios', trackingCode: 'aa123456789br' })).status).toBe(200)
+    expect((await status({ status: 'SHIPPED', reason: 'De novo', trackingCode: 'BB123456789BR' })).body.error.code).toBe('INVALID_STATUS_TRANSITION')
+
+    const emails = (await admin.query({ text: "SELECT template,recipient,variables FROM app.email_outbox WHERE event_key=$1", values: [`order-shipped:${order.id}`] })).rows
+    expect(emails).toEqual([{ template: 'order-shipped', recipient: 'ops@example.invalid', variables: { code: order.code, trackingCode: 'AA123456789BR' } }])
+    const seen = await as(customer, 'get', `/customers/orders/${order.code}`)
+    expect(seen.body.data).toMatchObject({ status: 'SHIPPED', codigo_rastreio: 'AA123456789BR', rastreio_url: null })
+    expect(seen.body.data.enviado_em).toBeTruthy()
   })
 
   it('lets only the owner reopen an order from the account, on any device', async () => {

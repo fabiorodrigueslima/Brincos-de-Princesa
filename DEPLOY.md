@@ -100,7 +100,7 @@ O cron de expiração remove uploads abandonados em lotes. Exclusão remota incl
 
 ## E-mail e jobs
 
-O adaptador HTTP envia `POST` com `Authorization: Bearer`, JSON `{template,to,variables}`. Templates exigidos: `password-reset` (`resetUrl`), `account-activation` (`activationUrl`), `order-received` e `payment-confirmed` (código do pedido nas variáveis persistidas) e `ops-alert` (`kind`, `title`, `reference`, `adminSection`; enviado para `OPS_ALERT_EMAIL`, sem dados pessoais de clientes). O serviço receptor deve renderizar e entregar essas mensagens e retornar HTTP 2xx somente após aceitar o envio.
+O adaptador HTTP envia `POST` com `Authorization: Bearer`, JSON `{template,to,variables}`. Templates exigidos: `password-reset` (`resetUrl`), `account-activation` (`activationUrl`), `order-received` e `payment-confirmed` (código do pedido nas variáveis persistidas), `order-shipped` (`code`, `trackingCode` e, opcional, `trackingUrl`) e `ops-alert` (`kind`, `title`, `reference`, `adminSection`; enviado para `OPS_ALERT_EMAIL`, sem dados pessoais de clientes). O serviço receptor deve renderizar e entregar essas mensagens e retornar HTTP 2xx somente após aceitar o envio.
 
 A outbox é persistente e o job usa `Idempotency-Key` derivado de `event_key`. O receptor deve deduplicar essa chave: a entrega é pelo menos uma vez, e interrupção após envio pode provocar repetição. Lotes de 10, até cinco tentativas, retomada de itens PROCESSING após dez minutos. Monitore FAILED com cinco tentativas, idade dos pendentes e falhas do cron; reprocessamento exige investigação da causa e ação administrativa deliberada.
 

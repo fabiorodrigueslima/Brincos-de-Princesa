@@ -80,6 +80,7 @@ describe("PostgreSQL migrations", () => {
       "018_data_retention.sql",
       "019_login_throttle.sql",
       "020_admin_invites.sql",
+      "021_order_tracking.sql",
     ]);
     expect(first.pending).toBe(0);
     expect(second.applied).toEqual([]);
@@ -104,6 +105,7 @@ describe("PostgreSQL migrations", () => {
       "018_data_retention.sql",
       "019_login_throttle.sql",
       "020_admin_invites.sql",
+      "021_order_tracking.sql",
     ]);
     expect(recorded.rows[0]).toMatchObject({ version: 1, name: "baseline" });
     expect(recorded.rows[0].checksum.trim()).toMatch(/^[a-f0-9]{64}$/);

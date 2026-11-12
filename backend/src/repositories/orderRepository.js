@@ -198,7 +198,7 @@ async function findOrder(runTransaction, accessCondition, values) {
   return runTransaction(async (client) => {
     await releaseExpiredReservations(client);
     const result = await client.query({
-      text: `SELECT p.id,p.codigo_publico,p.status,p.nome_cliente,p.email_cliente,p.subtotal,p.frete,p.frete_metodo,p.frete_transportadora,p.frete_prazo_dias,p.endereco_entrega,p.total,p.criado_em,pa.status pagamento_status,pa.metodo FROM app.pedidos p LEFT JOIN LATERAL (SELECT status,metodo FROM app.pagamentos WHERE pedido_id=p.id ORDER BY id DESC LIMIT 1) pa ON TRUE WHERE p.codigo_publico=$1 AND ${accessCondition}`,
+      text: `SELECT p.id,p.codigo_publico,p.status,p.nome_cliente,p.email_cliente,p.subtotal,p.frete,p.frete_metodo,p.frete_transportadora,p.frete_prazo_dias,p.endereco_entrega,p.total,p.criado_em,p.codigo_rastreio,p.rastreio_url,p.enviado_em,pa.status pagamento_status,pa.metodo FROM app.pedidos p LEFT JOIN LATERAL (SELECT status,metodo FROM app.pagamentos WHERE pedido_id=p.id ORDER BY id DESC LIMIT 1) pa ON TRUE WHERE p.codigo_publico=$1 AND ${accessCondition}`,
       values,
     });
     if (!result.rowCount) return null;

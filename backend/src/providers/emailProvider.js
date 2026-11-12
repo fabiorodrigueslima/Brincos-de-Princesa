@@ -21,7 +21,7 @@ export function createHttpEmailProvider({
   config = env,
 } = {}) {
   const send = async (template, to, variables, idempotencyKey) => {
-      if (!['password-reset','account-activation','order-received','payment-confirmed','ops-alert'].includes(template)) throw new AppError(422, 'EMAIL_TEMPLATE_INVALID', 'Template não suportado.');
+      if (!['password-reset','account-activation','order-received','payment-confirmed','order-shipped','ops-alert'].includes(template)) throw new AppError(422, 'EMAIL_TEMPLATE_INVALID', 'Template não suportado.');
       let response;
       try {
         response = await fetchImpl(config.EMAIL_WEBHOOK_URL, {
