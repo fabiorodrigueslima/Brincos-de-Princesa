@@ -120,6 +120,7 @@ export async function updateOrderStatus(req, res) {
         req.validated.body.status,
         req.validated.body.reason,
         req.admin.admin_id,
+        { code: req.validated.body.trackingCode, url: req.validated.body.trackingUrl },
       ),
     ),
   });

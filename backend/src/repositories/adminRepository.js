@@ -201,7 +201,7 @@ export const adminRepository = {
       reservations: reservations.rows,
     };
   },
-  async updateOrderStatus(id, status, reason, adminId) {
+  async updateOrderStatus(id, status, reason, adminId, tracking = {}) {
     const transitions = {
       PENDING_PAYMENT: ["CANCELLED"],
       PAID: ["IN_PRODUCTION"],
@@ -231,10 +231,23 @@ export const adminRepository = {
           await client.query({ text: `INSERT INTO app.movimentos_estoque(variante_id,pedido_id,admin_id,tipo,quantidade,saldo_apos,motivo) VALUES($1,$2,$3,'RELEASE',$4,$5,$6)`, values: [reservation.variante_id,id,adminId,-reservation.quantidade,stock.rows[0].saldo,reason] });
         }
       }
-      await client.query({
-        text: `UPDATE app.pedidos SET status=$1 WHERE id=$2`,
-        values: [status, id],
-      });
+      if (status === "SHIPPED") {
+        // The customer is told in the same transaction, so the e-mail exists only if the status change commits.
+        const shipped = await client.query({
+          text: `UPDATE app.pedidos SET status=$1,codigo_rastreio=$3,rastreio_url=$4,enviado_em=now() WHERE id=$2 RETURNING codigo_publico,email_cliente`,
+          values: [status, id, tracking.code, tracking.url ?? null],
+        });
+        const order = shipped.rows[0];
+        await client.query({
+          text: `INSERT INTO app.email_outbox(event_key,template,recipient,variables) VALUES($1,'order-shipped',$2,$3) ON CONFLICT(event_key) DO NOTHING`,
+          values: [`order-shipped:${id}`, order.email_cliente, { code: order.codigo_publico, trackingCode: tracking.code, ...(tracking.url ? { trackingUrl: tracking.url } : {}) }],
+        });
+      } else {
+        await client.query({
+          text: `UPDATE app.pedidos SET status=$1 WHERE id=$2`,
+          values: [status, id],
+        });
+      }
       await client.query({
         text: `INSERT INTO app.pedido_status_historico(pedido_id,status_anterior,status_novo,admin_id,motivo)VALUES($1,$2,$3,$4,$5)`,
         values: [id, current.rows[0].status, status, adminId, reason],

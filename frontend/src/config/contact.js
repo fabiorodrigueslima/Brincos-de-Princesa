@@ -17,7 +17,14 @@ export const store = {
   legalName: 'Lucineide Martins de Sa',
   cnpj: '60.041.861/0001-40',
   city: 'Brasília – DF',
+  // Endereço físico completo (rua, número, bairro, CEP), exigido pelo Decreto 7.962/2013
+  // antes de vender pelo site. Pode ser um endereço comercial ou caixa postal.
+  // Vazio: o site mostra só a cidade.
+  address: '',
 }
+
+// Linha de identificação usada no rodapé e nas páginas legais.
+export const sellerLocation = (source = store) => source.address?.trim() || source.city
 
 const whatsappMessage = 'Olá! Vi as peças no site da Brinco de Princesa e gostaria de saber mais.'
 

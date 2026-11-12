@@ -27,6 +27,16 @@ describe('emails sent through Resend', () => {
     expect(body.html).toContain('https://www.brincosdeprincesa.com.br/minha-conta')
   })
 
+  it('tells the customer the order was shipped, with the tracking code and link', async () => {
+    const withLink = renderEmail('order-shipped', { code: 'BDP-9', trackingCode: 'AA123456789BR', trackingUrl: 'https://rastreio.example/AA123456789BR' }, { siteUrl: config.PUBLIC_FRONTEND_URL })
+    expect(withLink.subject).toBe('Seu pedido BDP-9 foi enviado')
+    expect(withLink.text).toContain('AA123456789BR')
+    expect(withLink.html).toContain('href="https://rastreio.example/AA123456789BR"')
+    const withoutLink = renderEmail('order-shipped', { code: 'BDP-9', trackingCode: 'AA123456789BR' }, { siteUrl: config.PUBLIC_FRONTEND_URL })
+    expect(withoutLink.text).toContain('rastreamento.correios.com.br')
+    expect(withoutLink.html).toContain('https://www.brincosdeprincesa.com.br/minha-conta')
+  })
+
   it('sends password recovery with the reset link', async () => {
     const { fetchImpl, email } = provider()
     await email.sendPasswordReset({ email: 'cliente@example.com', resetUrl: 'https://www.brincosdeprincesa.com.br/redefinir-senha?token=abc' })
