@@ -168,11 +168,10 @@ const schema = z
     requireField(superFrete, "SUPERFRETE_TOKEN", "obrigatória para SuperFrete");
     requireField(superFrete, "SUPERFRETE_ORIGIN_CEP", "obrigatória para SuperFrete");
     const mercadoPago = value.PAYMENT_PROVIDER === "mercado-pago";
-    // The OAuth application is all-or-nothing: half of it can only fail later, in the panel.
+    // A partly configured OAuth application must never stop the site: the panel just shows
+    // "not prepared yet" (paymentConnectionService.configured) until all three exist.
     const oauthFields = ["MERCADO_PAGO_CLIENT_ID", "MERCADO_PAGO_CLIENT_SECRET", "PAYMENT_TOKEN_KEY"];
     const oauthSet = oauthFields.filter((field) => value[field]);
-    if (oauthSet.length && oauthSet.length < oauthFields.length)
-      for (const field of oauthFields) if (!value[field]) context.addIssue({ code: "custom", path: [field], message: "obrigatória para Conectar Mercado Pago" });
     // Mercado Pago needs either a fixed token or the OAuth application (the store connects in the panel).
     requireField(
       mercadoPago && oauthSet.length < oauthFields.length,

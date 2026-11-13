@@ -73,3 +73,13 @@ describe('catalog-only publication', () => {
     expect((await request(app).get('/api/v1/admin/auth/me')).status).toBe(401);
   }, COLD_IMPORT_TIMEOUT_MS);
 });
+
+describe('partly configured Mercado Pago connection', () => {
+  it('never stops the site when only the encryption key is set', async () => {
+    catalogProduction();
+    vi.stubEnv('PAYMENT_TOKEN_KEY', Buffer.alloc(32, 7).toString('base64'));
+    const { env } = await import('../src/config/env.js');
+    expect(env.PAYMENT_TOKEN_KEY).toBeTruthy();
+    expect(env.MERCADO_PAGO_CLIENT_ID).toBeUndefined();
+  }, COLD_IMPORT_TIMEOUT_MS);
+});
