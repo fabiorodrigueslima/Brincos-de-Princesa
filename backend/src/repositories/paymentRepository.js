@@ -205,6 +205,16 @@ export function createPaymentRepository(runTransaction = transaction) {
           await finishEvent(client, inserted.rows[0].id, "PROCESSED");
           return { approved: true };
         }
+        // A boleto was generated: keep the pieces reserved until it can still be paid, plus the
+        // days a bank takes to confirm it (compensation), so an on-time payment never arrives
+        // after the stock was released. Capped, and only while the order still awaits payment.
+        if (event.status === "PENDING" && event.paymentType === "ticket" && event.payableUntil && state.pedido_status === "PENDING_PAYMENT") {
+          await client.query({
+            text: `UPDATE app.reservas_estoque SET expira_em=GREATEST(expira_em, LEAST($2::timestamptz + interval '4 days', now() + interval '10 days'))
+                   WHERE pedido_id=$1 AND status='ACTIVE' AND expira_em>now()`,
+            values: [state.pedido_id, event.payableUntil],
+          });
+        }
         let incident = null;
         if (
           ["DECLINED", "CANCELLED"].includes(event.status) &&

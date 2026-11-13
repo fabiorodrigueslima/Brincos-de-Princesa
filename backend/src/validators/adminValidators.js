@@ -34,3 +34,5 @@ export const privacyStatusSchema=z.object({status:z.enum(['IN_REVIEW','COMPLETED
 // "Esqueci a senha" do painel: mesma regra de senha do convite (mínimo 10 caracteres).
 export const adminForgotSchema = z.object({ email: z.string().trim().email().max(254) }).strict()
 export const adminResetSchema = z.object({ token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'Link inválido.'), password: z.string().min(10, 'A senha deve ter no mínimo 10 caracteres.').max(200) }).strict()
+// Payment methods chosen in the panel. At least one must stay on.
+export const paymentMethodsSchema = z.object({ pix: z.boolean(), credit: z.boolean(), debit: z.boolean(), boleto: z.boolean(), maxInstallments: z.number().int().min(1).max(12) }).strict().refine((value) => value.pix || value.credit || value.debit || value.boleto, { message: 'Deixe pelo menos uma forma de pagamento ligada.', path: ['pix'] })

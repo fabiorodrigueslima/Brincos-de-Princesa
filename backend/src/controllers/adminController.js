@@ -1,6 +1,6 @@
 import { imageService } from '../services/imageService.js';
 import { env } from '../config/env.js';
-import { salesReadiness } from '../services/salesReadiness.js';
+import { currentSalesReadiness } from '../services/salesReadiness.js';
 import { AppError } from '../utils/AppError.js';
 import { adminRepository } from "../repositories/adminRepository.js";
 import { adminAuthRepository } from "../repositories/adminAuthRepository.js";
@@ -190,13 +190,13 @@ export async function settings(_req, res) {
   res.json({
     data: await adminRepository.settings(),
     integrations: { shipping: env.SHIPPING_PROVIDER !== 'disabled', payment: env.PAYMENT_PROVIDER !== 'disabled', email: env.EMAIL_PROVIDER !== 'disabled', imageStorage: env.STORAGE_PROVIDER !== 'disabled' },
-    sales: salesReadiness(),
+    sales: await currentSalesReadiness(),
   });
 }
 export async function updateSettings(req, res) {
   const { reservationMinutes, checkoutEnabled } = req.validated.body;
   if (checkoutEnabled === true) {
-    const { ready, missing } = salesReadiness();
+    const { ready, missing } = await currentSalesReadiness();
     if (!ready) throw new AppError(409, "SALES_NOT_READY", `Ainda não dá para ligar as vendas: ${missing.join(" ")}`);
   }
   res.json({

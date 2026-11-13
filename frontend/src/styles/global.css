@@ -3019,6 +3019,22 @@ p.admin-alert {
   height: 1.1rem;
   accent-color: var(--wine);
 }
+/* Payments: method name above its short explanation. */
+.admin-payments .admin-check {
+  align-items: flex-start;
+}
+.admin-payments .admin-check input {
+  flex: none;
+  margin-top: 0.2rem;
+}
+.admin-payments .admin-check span {
+  display: grid;
+  gap: 0.1rem;
+}
+.admin-payments .admin-check small {
+  opacity: 0.75;
+  font-size: 0.82rem;
+}
 .admin-muted {
   opacity: 0.7;
 }
