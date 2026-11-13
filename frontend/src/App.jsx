@@ -32,6 +32,12 @@ const AdminPage = lazy(() =>
 const AdminInvitePage = lazy(() =>
   import("./pages/admin/AdminInvitePage.jsx").then((module) => ({ default: module.AdminInvitePage })),
 );
+const AdminForgotPasswordPage = lazy(() =>
+  import("./pages/admin/AdminPasswordPage.jsx").then((module) => ({ default: module.AdminForgotPasswordPage })),
+);
+const AdminResetPasswordPage = lazy(() =>
+  import("./pages/admin/AdminPasswordPage.jsx").then((module) => ({ default: module.AdminResetPasswordPage })),
+);
 const adminLoading = (
   <main className="admin-login">
     <p role="status">Carregando o painel…</p>
@@ -45,6 +51,8 @@ export default function App() {
         <Routes>
           <Route path="admin" element={<AdminPage />} />
           <Route path="admin/convite" element={<AdminInvitePage />} />
+          <Route path="admin/esqueci-a-senha" element={<AdminForgotPasswordPage />} />
+          <Route path="admin/redefinir-senha" element={<AdminResetPasswordPage />} />
           <Route element={<SiteLayout />}>
             <Route index element={<HomePage />} />
             <Route path="inicio" element={<Navigate to="/" replace />} />

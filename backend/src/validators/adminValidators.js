@@ -31,3 +31,6 @@ export const incidentResolutionSchema=z.object({resolution:z.string().trim().min
 export const privacyListSchema=z.object({status:z.enum(['OPEN','IN_REVIEW','COMPLETED','DENIED']).optional()}).strict()
 // A note is mandatory: denials must state the reason to the data subject (LGPD art. 18, §4).
 export const privacyStatusSchema=z.object({status:z.enum(['IN_REVIEW','COMPLETED','DENIED']),note:z.string().trim().min(3).max(2000)}).strict()
+// "Esqueci a senha" do painel: mesma regra de senha do convite (mínimo 10 caracteres).
+export const adminForgotSchema = z.object({ email: z.string().trim().email().max(254) }).strict()
+export const adminResetSchema = z.object({ token: z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'Link inválido.'), password: z.string().min(10, 'A senha deve ter no mínimo 10 caracteres.').max(200) }).strict()

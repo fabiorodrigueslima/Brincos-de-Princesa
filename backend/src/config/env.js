@@ -112,8 +112,9 @@ const schema = z
       .default("brinco-de-princesa/products"),
   })
   // Catalog mode keeps commerce providers off; product photos may still use Cloudinary
-  // so the store can be prepared before sales open.
-  .transform(value => value.SITE_MODE === 'catalog' ? { ...value, PAYMENT_PROVIDER: 'disabled', SHIPPING_PROVIDER: 'disabled', EMAIL_PROVIDER: 'disabled', STORAGE_PROVIDER: value.STORAGE_PROVIDER === 'cloudinary' ? 'cloudinary' : 'disabled' } : value)
+  // so the store can be prepared before sales open. E-mail stays as configured: the panel's
+  // password recovery needs it even without sales (order e-mails only exist in commerce mode).
+  .transform(value => value.SITE_MODE === 'catalog' ? { ...value, PAYMENT_PROVIDER: 'disabled', SHIPPING_PROVIDER: 'disabled', STORAGE_PROVIDER: value.STORAGE_PROVIDER === 'cloudinary' ? 'cloudinary' : 'disabled' } : value)
   .superRefine((value, context) => {
     if (value.NODE_ENV === 'production') {
       const issue = (field) => context.addIssue({ code: 'custom', path: [field], message: 'configuração de produção inválida' });

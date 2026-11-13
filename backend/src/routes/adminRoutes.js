@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { directUploadService } from '../services/directUploadService.js';
 import express, { Router } from "express";
-import { login, logout, me } from "../controllers/adminAuthController.js";
+import { forgotPassword, login, logout, me, resetPassword } from "../controllers/adminAuthController.js";
 import { validateRequest } from "../middlewares/validateRequest.js";
 import { requireAdmin, requireCsrf, sensitiveNoStore } from "../middlewares/adminSecurity.js";
 import { adminLoginRateLimit } from "../security/httpSecurity.js";
-import { adminLoginSchema } from "../validators/adminValidators.js";
+import { adminForgotSchema, adminLoginSchema, adminResetSchema } from "../validators/adminValidators.js";
 import { requireRole } from "../middlewares/adminSecurity.js";
 import {
   adjustStock,
@@ -80,6 +80,9 @@ adminRouter.post(
 );
 adminRouter.get("/auth/me", requireAdmin, me);
 adminRouter.post("/auth/logout", requireAdmin, requireCsrf, logout);
+// Password recovery works without a session; it shares the login rate limit.
+adminRouter.post("/auth/forgot", adminLoginRateLimit, validateRequest(adminForgotSchema, "body"), forgotPassword);
+adminRouter.post("/auth/reset", adminLoginRateLimit, validateRequest(adminResetSchema, "body"), resetPassword);
 // Invite links work without a session; they share the login rate limit.
 adminRouter.post("/invites/inspect", adminLoginRateLimit, validateRequest(inviteTokenSchema, "body"), inspectInvite);
 adminRouter.post("/invites/accept", adminLoginRateLimit, validateRequest(inviteAcceptSchema, "body"), acceptInvite);
