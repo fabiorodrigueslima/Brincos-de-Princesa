@@ -1,13 +1,9 @@
 // The Express API as a single Netlify Function. netlify.toml rewrites /api/*, /sitemap.xml
 // and (for link-preview robots, via the edge function) /produto/* to this function.
+// Must stay the first import: it sets NODE_ENV/TRUST_PROXY before the app reads its config.
+import '../lib/runtime-defaults.mjs'
 import serverless from 'serverless-http'
-
-// Set before the app reads its config. Netlify does not set NODE_ENV for functions, and without
-// "production" the API would skip its production protections (secure cookies, HSTS, shared
-// rate limits, required settings). Requests always arrive through Netlify's proxy (one hop).
-process.env.NODE_ENV ??= 'production'
-process.env.TRUST_PROXY ??= '1'
-const { app } = await import('../../backend/src/app.js')
+import { app } from '../../backend/src/app.js'
 
 const FUNCTION_PREFIX = /^\/\.netlify\/functions\/api(?=\/|$)/
 
