@@ -49,6 +49,12 @@ export function inspectAdminInvite(token, signal) {
 export function acceptAdminInvite(token, password, signal) {
   return request("/admin/invites/accept", { signal, method: "POST", body: { token, password } });
 }
+export function requestAdminPasswordReset(email, signal) {
+  return request("/admin/auth/forgot", { signal, method: "POST", body: { email } });
+}
+export function resetAdminPassword(token, password, signal) {
+  return request("/admin/auth/reset", { signal, method: "POST", body: { token, password } });
+}
 export function getStorefront(signal) {
   return request('/storefront', { signal });
 }

@@ -19,9 +19,18 @@ describe('catalog-only publication', () => {
   it('boots production without commerce credentials and disables provider transports', async () => {
     catalogProduction();
     vi.stubEnv('PAYMENT_PROVIDER', 'mercado-pago');
-    vi.stubEnv('EMAIL_PROVIDER', 'http');
     const { env } = await import('../src/config/env.js');
     for (const field of ['PAYMENT_PROVIDER', 'SHIPPING_PROVIDER', 'EMAIL_PROVIDER', 'STORAGE_PROVIDER']) expect(env[field]).toBe('disabled');
+  }, COLD_IMPORT_TIMEOUT_MS);
+
+  it('keeps e-mail on in catalog mode so the panel can recover passwords', async () => {
+    catalogProduction();
+    vi.stubEnv('EMAIL_PROVIDER', 'resend');
+    vi.stubEnv('RESEND_API_KEY', 're_test_only');
+    vi.stubEnv('EMAIL_FROM', 'Brinco de Princesa <nao-responda@brincosdeprincesa.com.br>');
+    const { env } = await import('../src/config/env.js');
+    expect(env.EMAIL_PROVIDER).toBe('resend');
+    expect(env.PAYMENT_PROVIDER).toBe('disabled');
   }, COLD_IMPORT_TIMEOUT_MS);
 
   it('keeps Cloudinary photo storage in catalog mode, but never local or HTTP storage', async () => {

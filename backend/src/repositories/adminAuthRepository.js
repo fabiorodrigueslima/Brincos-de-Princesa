@@ -1,7 +1,34 @@
-import { query } from "../config/database.js";
+import { query, transaction } from "../config/database.js";
+import { AppError } from "../utils/AppError.js";
 
-export function createAdminAuthRepository(db = query) {
+export function createAdminAuthRepository(db = query, tx = transaction) {
   return {
+    // A new link replaces any previous unused one, so only the latest e-mail works.
+    async createReset(adminId, tokenHash) {
+      await tx(async (client) => {
+        await client.query({ text: `UPDATE app.password_reset_tokens SET usado_em=now() WHERE admin_id=$1 AND usado_em IS NULL`, values: [adminId] });
+        await client.query({ text: `INSERT INTO app.password_reset_tokens(admin_id,token_hash,expira_em) VALUES($1,$2,now()+interval '30 minutes')`, values: [adminId, tokenHash] });
+      });
+    },
+    // Sets the new password, clears lockouts and ends every open session of that administrator.
+    async consumeReset(tokenHash, passwordHash) {
+      return tx(async (client) => {
+        const found = await client.query({
+          text: `SELECT t.id,t.admin_id FROM app.password_reset_tokens t JOIN app.usuarios_admin u ON u.id=t.admin_id WHERE t.token_hash=$1 AND t.usado_em IS NULL AND t.expira_em>now() AND u.ativo FOR UPDATE OF t`,
+          values: [tokenHash],
+        });
+        if (!found.rowCount) throw new AppError(400, "RESET_TOKEN_INVALID", "Link de redefinição inválido ou expirado. Peça um novo.");
+        const { id, admin_id: adminId } = found.rows[0];
+        await client.query({ text: `UPDATE app.password_reset_tokens SET usado_em=now() WHERE id=$1`, values: [id] });
+        await client.query({
+          text: `UPDATE app.usuarios_admin SET password_hash=$2,senha_alterada_em=now(),tentativas_login_falhas=0,bloqueado_ate=NULL,atualizado_em=now() WHERE id=$1`,
+          values: [adminId, passwordHash],
+        });
+        await client.query({ text: `UPDATE app.sessoes SET revogada_em=now() WHERE admin_id=$1 AND revogada_em IS NULL`, values: [adminId] });
+        await client.query({ text: `DELETE FROM app.login_throttle WHERE escopo='ADMIN' AND conta_id=$1`, values: [adminId] });
+        return Number(adminId);
+      });
+    },
     async findByEmail(email) {
       const result = await db({
         text: `SELECT id,email,nome,password_hash,papel,ativo,tentativas_login_falhas,bloqueado_ate FROM app.usuarios_admin WHERE lower(email)=lower($1)`,

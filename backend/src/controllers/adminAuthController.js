@@ -39,3 +39,9 @@ export async function logout(req, res) {
   });
   res.status(204).end();
 }
+export async function forgotPassword(req, res) {
+  res.status(202).json({ data: await adminAuthService.forgot(req.validated.body.email, req.requestId) });
+}
+export async function resetPassword(req, res) {
+  res.json({ data: await adminAuthService.resetPassword(req.validated.body.token, req.validated.body.password, req.requestId) });
+}
