@@ -37,6 +37,9 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Fails the build on high or critical vulnerabilities in what reaches production.
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
       - name: Create isolated database roles
         run: |
           psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'

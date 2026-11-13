@@ -10,7 +10,7 @@ import { requestContext } from './middlewares/requestContext.js'
 import { apiRouter } from './routes/index.js'
 import { sharePreviewService } from './services/sharePreviewService.js'
 import { sitemapService } from './services/sitemapService.js'
-import { corsPolicy, publicRateLimit, securityHeaders } from './security/httpSecurity.js'
+import { corsPolicy, jobsRateLimit, publicRateLimit, securityHeaders, webhookRateLimit } from './security/httpSecurity.js'
 
 export const app = express()
 export default app
@@ -23,8 +23,8 @@ app.use(corsPolicy)
 app.use(express.json({ limit: '100kb', strict: true }))
 app.use(['/api/v1/cart', '/api/v1/checkout', '/api/v1/orders', '/api/v1/customers', '/api/v1/webhooks', '/api/internal/jobs'], catalogMode)
 if (env.STORAGE_PROVIDER === 'local' && env.NODE_ENV !== 'production') app.use('/uploads', express.static(resolve(process.cwd(),'uploads'),{fallthrough:false,index:false,maxAge:'1h'}))
-app.use('/api/internal/jobs', createJobRouter())
-app.use('/api/v1/webhooks', webhookRouter)
+app.use('/api/internal/jobs', jobsRateLimit, createJobRouter())
+app.use('/api/v1/webhooks', webhookRateLimit, webhookRouter)
 app.use('/api/v1', publicRateLimit, apiRouter)
 // Served at the site root through a Vercel rewrite, so search engines find it at /sitemap.xml.
 app.get('/sitemap.xml', publicRateLimit, async (_req, res, next) => {
