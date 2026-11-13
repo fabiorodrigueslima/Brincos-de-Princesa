@@ -74,6 +74,12 @@ const schema = z
     PAYMENT_PROVIDER: z.enum(["disabled", "mercado-pago"]).default("disabled"),
     MERCADO_PAGO_ACCESS_TOKEN: z.string().min(1).optional(),
     MERCADO_PAGO_WEBHOOK_SECRET: z.string().min(16).optional(),
+    // "Conectar Mercado Pago" (OAuth): the developer's application plus the key that encrypts
+    // the store's tokens in the database. With these, no store credential is needed here.
+    MERCADO_PAGO_CLIENT_ID: z.string().trim().regex(/^\d{6,30}$/).optional(),
+    MERCADO_PAGO_CLIENT_SECRET: z.string().trim().min(16).optional(),
+    MERCADO_PAGO_AUTH_URL: z.string().url().default("https://auth.mercadopago.com/authorization"),
+    PAYMENT_TOKEN_KEY: z.string().trim().refine((value) => Buffer.from(value, 'base64').length === 32, 'deve ter 32 bytes em base64').optional(),
     MERCADO_PAGO_API_URL: z
       .string()
       .url()
@@ -162,10 +168,16 @@ const schema = z
     requireField(superFrete, "SUPERFRETE_TOKEN", "obrigatória para SuperFrete");
     requireField(superFrete, "SUPERFRETE_ORIGIN_CEP", "obrigatória para SuperFrete");
     const mercadoPago = value.PAYMENT_PROVIDER === "mercado-pago";
+    // The OAuth application is all-or-nothing: half of it can only fail later, in the panel.
+    const oauthFields = ["MERCADO_PAGO_CLIENT_ID", "MERCADO_PAGO_CLIENT_SECRET", "PAYMENT_TOKEN_KEY"];
+    const oauthSet = oauthFields.filter((field) => value[field]);
+    if (oauthSet.length && oauthSet.length < oauthFields.length)
+      for (const field of oauthFields) if (!value[field]) context.addIssue({ code: "custom", path: [field], message: "obrigatória para Conectar Mercado Pago" });
+    // Mercado Pago needs either a fixed token or the OAuth application (the store connects in the panel).
     requireField(
-      mercadoPago,
+      mercadoPago && oauthSet.length < oauthFields.length,
       "MERCADO_PAGO_ACCESS_TOKEN",
-      "obrigatória para Mercado Pago",
+      "obrigatória para Mercado Pago sem Conectar Mercado Pago",
     );
     requireField(
       mercadoPago,

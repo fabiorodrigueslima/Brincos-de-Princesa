@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { OrderDetail, PaymentIncidents, PrivacyRequests, StockAdjust } from './AdminOperations.jsx'
 import { ProductEditor } from './ProductEditor.jsx'
 import { SettingsPanel } from './SettingsPanel.jsx'
+import { PaymentsPanel } from './PaymentsPanel.jsx'
 import { TeamPanel } from './TeamPanel.jsx'
 import { productStatusLabel, roleLabel, slugify, toPrice } from './adminFormat.js'
 import { PageMeta } from '../../components/common/PageMeta.jsx'
@@ -45,7 +46,7 @@ function CollectionCard({ row, csrfToken, onChanged }) {
 }
 
 function Resource({ section, csrfToken, userId, role }) {
-  if(section==='settings')return <SettingsPanel csrfToken={csrfToken} canEdit={role==='OWNER'}/>
+  if(section==='settings')return <><SettingsPanel csrfToken={csrfToken} canEdit={role==='OWNER'}/>{role==='OWNER'&&<PaymentsPanel csrfToken={csrfToken}/>}</>
   if(section==='team')return <TeamPanel csrfToken={csrfToken} currentUserId={userId}/>
   if(section==='payment-incidents')return <PaymentIncidents csrfToken={csrfToken}/>
   if(section==='privacy-requests')return <PrivacyRequests csrfToken={csrfToken}/>
@@ -67,7 +68,7 @@ function ResourceList({ section, csrfToken }) {
   return <><AdminCreate section={section} csrfToken={csrfToken} onCreated={created}/><div className="admin-cards">{rows.map((row,index)=><article key={row.id??index}>{section==='products'&&<><span className={`admin-status admin-status-${String(row.status).toLowerCase()}`}>{productStatusLabel[row.status]??row.status}</span><h2>{row.nome}</h2><p>{row.categoria||'Sem categoria'}</p><p>{money(row.preco_inicial)} · {row.estoque_disponivel} disponíveis</p><button type="button" className="button button-primary admin-edit" onClick={()=>setEditing(row.id)}>Editar, fotos e publicar</button></>}{section==='stock'&&<><h2>{row.produto}</h2><p>{row.variante} · SKU {row.sku}</p><p>Físico: {row.estoque} · Reservado: {row.estoque_reservado} · Disponível: {row.disponivel}</p><StockAdjust variantId={row.id} csrfToken={csrfToken} onChanged={()=>setRevision(v=>v+1)}/></>}{section==='orders'&&<><h2>{row.codigo_publico}</h2><p>{row.status} · Pagamento: {row.pagamento_status||'sem cobrança'}</p><p>{money(row.total)} · {new Date(row.criado_em).toLocaleString('pt-BR')} · {row.nome_cliente}</p><details><summary>Detalhes e status</summary><OrderDetail id={row.id} csrfToken={csrfToken} onChanged={()=>setRevision(v=>v+1)}/></details></>}{section==='courses'&&<><h2>{row.nome}</h2><p>{row.status} · {row.sessoes} turmas</p></>}{section==='categories'&&<><h2>{row.nome}</h2><p>{row.ativa?'Ativa':'Inativa'} · {row.slug}</p></>}{section==='collections'&&<CollectionCard row={row} csrfToken={csrfToken} onChanged={()=>setRevision(v=>v+1)}/>}</article>)}</div></>
 }
 
-export function AdminPage(){const [session,setSession]=useState(null);const [checking,setChecking]=useState(true);const [section,setSection]=useState('dashboard')
+export function AdminPage(){const [session,setSession]=useState(null);const [checking,setChecking]=useState(true);const [section,setSection]=useState(()=>new URLSearchParams(window.location.search).has('pagamentos')?'settings':'dashboard')
   useEffect(()=>{adminMe().then(({data})=>setSession(data)).catch(()=>{}).finally(()=>setChecking(false))},[])
   if(checking)return <div className="admin-state">Verificando acesso…</div>
   if(!session)return <Login onSuccess={setSession}/>

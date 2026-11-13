@@ -5,7 +5,8 @@ import { forgotPassword, login, logout, me, resetPassword } from "../controllers
 import { validateRequest } from "../middlewares/validateRequest.js";
 import { requireAdmin, requireCsrf, sensitiveNoStore } from "../middlewares/adminSecurity.js";
 import { adminLoginRateLimit } from "../security/httpSecurity.js";
-import { adminForgotSchema, adminLoginSchema, adminResetSchema } from "../validators/adminValidators.js";
+import { adminForgotSchema, adminLoginSchema, adminResetSchema, paymentMethodsSchema } from "../validators/adminValidators.js";
+import { disconnectMercadoPago, mercadoPagoCallback, paymentSettings, startMercadoPagoConnection, updatePaymentMethods } from "../controllers/adminPaymentController.js";
 import { requireRole } from "../middlewares/adminSecurity.js";
 import {
   adjustStock,
@@ -80,6 +81,9 @@ adminRouter.post(
 );
 adminRouter.get("/auth/me", requireAdmin, me);
 adminRouter.post("/auth/logout", requireAdmin, requireCsrf, logout);
+// Mercado Pago sends the browser back here after the owner authorizes; the admin cookie
+// (SameSite=strict) does not come along, so the single-use state identifies who connected.
+adminRouter.get("/payments/mercado-pago/callback", adminLoginRateLimit, mercadoPagoCallback);
 // Password recovery works without a session; it shares the login rate limit.
 adminRouter.post("/auth/forgot", adminLoginRateLimit, validateRequest(adminForgotSchema, "body"), forgotPassword);
 adminRouter.post("/auth/reset", adminLoginRateLimit, validateRequest(adminResetSchema, "body"), resetPassword);
@@ -167,6 +171,11 @@ adminRouter.post("/payment-incidents/:id/resolve",requireCsrf,requireRole("OWNER
 adminRouter.get("/privacy-requests",requireRole("OWNER","MANAGER"),validateRequest(privacyListSchema,"query"),privacyRequests);
 adminRouter.post("/privacy-requests/:id/status",requireCsrf,requireRole("OWNER","MANAGER"),validateRequest(idParamsSchema,"params"),validateRequest(privacyStatusSchema,"body"),updatePrivacyRequest);
 adminRouter.get("/settings", requireRole("OWNER", "MANAGER"), settings);
+// Payments: only the store owner connects accounts or changes how customers pay.
+adminRouter.get("/payments", requireRole("OWNER"), paymentSettings);
+adminRouter.post("/payments/mercado-pago/connect", requireCsrf, requireRole("OWNER"), startMercadoPagoConnection);
+adminRouter.delete("/payments/mercado-pago", requireCsrf, requireRole("OWNER"), disconnectMercadoPago);
+adminRouter.put("/payments/methods", requireCsrf, requireRole("OWNER"), validateRequest(paymentMethodsSchema, "body"), updatePaymentMethods);
 adminRouter.put(
   "/settings",
   requireCsrf,

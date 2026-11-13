@@ -89,6 +89,33 @@ describe("payment incidents and recovery with isolated PostgreSQL", () => {
     await admin.end();
   });
 
+  it("keeps the pieces reserved while a boleto can still be paid, then confirms it", async () => {
+    const created = await order();
+    const key = `attempt-boleto-${suffix}`;
+    await readyPayment(created.id, key);
+    const payableUntil = new Date(Date.now() + 3 * 86400000).toISOString();
+    const pending = { ...event(created.code, `pay-boleto-${suffix}`, key, "PENDING"), paymentType: "ticket", payableUntil };
+    await expect(paymentRepo.processWebhook(pending)).resolves.toEqual({ processed: true });
+    const until = (await admin.query({ text: "SELECT expira_em FROM app.reservas_estoque WHERE pedido_id=$1", values: [created.id] })).rows[0].expira_em;
+    // Due date plus the days a bank takes to confirm the boleto.
+    expect(new Date(until).getTime()).toBeGreaterThan(Date.parse(payableUntil) + 3 * 86400000);
+    await orderRepo.expireReservations();
+    expect(await orderStatus(created.id)).toBe("PENDING_PAYMENT");
+    await expect(paymentRepo.processWebhook(event(created.code, `pay-boleto-${suffix}`, key))).resolves.toEqual({ approved: true });
+    expect(await orderStatus(created.id)).toBe("PAID");
+  });
+
+  it("does not extend the reservation for a pending Pix", async () => {
+    const created = await order();
+    const key = `attempt-pix-${suffix}`;
+    await readyPayment(created.id, key);
+    const before = (await admin.query({ text: "SELECT expira_em FROM app.reservas_estoque WHERE pedido_id=$1", values: [created.id] })).rows[0].expira_em;
+    const pending = { ...event(created.code, `pay-pix-${suffix}`, key, "PENDING"), paymentType: "bank_transfer", payableUntil: new Date(Date.now() + 86400000).toISOString() };
+    await expect(paymentRepo.processWebhook(pending)).resolves.toEqual({ processed: true });
+    const after = (await admin.query({ text: "SELECT expira_em FROM app.reservas_estoque WHERE pedido_id=$1", values: [created.id] })).rows[0].expira_em;
+    expect(new Date(after).getTime()).toBe(new Date(before).getTime());
+  });
+
   it("records a payment approved after the order was cancelled without touching stock", async () => {
     const created = await order();
     await readyPayment(created.id, `attempt-late-${suffix}`);
