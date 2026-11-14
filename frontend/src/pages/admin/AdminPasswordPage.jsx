@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PageMeta } from '../../components/common/PageMeta.jsx'
 import { requestAdminPasswordReset, resetAdminPassword } from '../../services/api.js'
+import { TurnstileWidget } from '../../components/common/TurnstileWidget.jsx'
+import { useHumanCheck } from '../../context/useHumanCheck.js'
 
 // The token travels in the URL fragment (#...), which browsers never send to servers or logs.
 const readToken = () => window.location.hash.replace(/^#/, '')
@@ -16,9 +18,12 @@ export function AdminForgotPasswordPage() {
   const [sent, setSent] = useState(false)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const human = useHumanCheck('admin-forgot')
   const submit = async (event) => {
-    event.preventDefault(); setMessage(''); setBusy(true)
-    try { await requestAdminPasswordReset(email.trim()); setSent(true) } catch (error) { setMessage(error.message) } finally { setBusy(false) }
+    event.preventDefault(); setMessage('')
+    if (!human.ready) { setMessage('Confirme que você não é um robô.'); return }
+    setBusy(true)
+    try { await requestAdminPasswordReset(email.trim(), undefined, human.token); setSent(true) } catch (error) { setMessage(error.message) } finally { setBusy(false); human.reset() }
   }
   if (sent) return card('Verifique seu e-mail', <><p className="eyebrow">Recuperar acesso</p><h1>Verifique seu e-mail</h1><p>Se <strong>{email}</strong> for um acesso do painel, você vai receber em instantes um link para criar uma senha nova. O link vale por 30 minutos e funciona uma vez só.</p><p>Não chegou? Veja a caixa de spam ou peça de novo daqui a alguns minutos.</p><Link className="button button-primary" to="/admin">Voltar para o login</Link></>)
   return card('Esqueci a senha', <>
@@ -26,6 +31,7 @@ export function AdminForgotPasswordPage() {
     <h1>Esqueci a senha</h1>
     <p>Digite o e-mail do seu acesso ao painel. Vamos enviar um link para você criar uma senha nova.</p>
     <label>E-mail<input type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
+    <TurnstileWidget {...human.widget} />
     <p className="admin-message" role="alert">{message}</p>
     <button className="button button-primary" disabled={busy}>{busy ? 'Enviando…' : 'Enviar link'}</button>
     <p><Link to="/admin">Voltar para o login</Link></p>

@@ -3093,3 +3093,7 @@ p.admin-alert {
 .admin-cards article > .admin-danger {
   justify-self: start;
 }
+
+/* Cloudflare Turnstile anti-robot box (forms with sign-up or recovery e-mails). */
+.turnstile-box { margin: 0.75rem 0; min-height: 65px; }
+.turnstile-box [role="alert"] { color: #9b1c1c; font-size: 0.9rem; }

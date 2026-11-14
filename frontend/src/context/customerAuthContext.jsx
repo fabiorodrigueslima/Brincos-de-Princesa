@@ -47,8 +47,8 @@ export function CustomerAuthProvider({ children }) {
     return response.data.user
   }
 
-  const signUp = async (credentials) => {
-    const response = await customerRegister(credentials)
+  const signUp = async (credentials, humanToken) => {
+    const response = await customerRegister(credentials, undefined, humanToken)
     setSession({ user: response.data.user, csrfToken: response.data.csrfToken, loading: false })
     return response.data.user
   }
