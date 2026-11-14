@@ -116,5 +116,27 @@ export const customerAuthRateLimit = rateLimit({
   },
 });
 
+// Payment notifications: generous enough for Mercado Pago retries, but no endless hammering
+// of the signature check from one address.
+export const webhookRateLimit = rateLimit({
+  store: env.NODE_ENV === 'production' || env.RATE_LIMIT_STORE === 'postgres' ? new PostgresRateLimitStore('webhookRateLimit') : undefined,
+  windowMs: 15 * 60 * 1000,
+  limit: 600,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: { code: "RATE_LIMITED", message: "Muitas notificações. Tente novamente mais tarde." } },
+});
+
+// Scheduled tasks run every 1 and 5 minutes (about 18 calls per 15 minutes); the margin covers
+// retries, while guessing the CRON_SECRET from one address stays impractical.
+export const jobsRateLimit = rateLimit({
+  store: env.NODE_ENV === 'production' || env.RATE_LIMIT_STORE === 'postgres' ? new PostgresRateLimitStore('jobsRateLimit') : undefined,
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: { code: "RATE_LIMITED", message: "Muitas chamadas. Aguarde." } },
+});
+
 export const customerRegistrationRateLimit = rateLimit({windowMs:900000,limit:5,store:env.NODE_ENV==='production'||env.RATE_LIMIT_STORE==='postgres'?new PostgresRateLimitStore('registration'):undefined});
 export const customerRecoveryRateLimit = rateLimit({windowMs:900000,limit:5,store:env.NODE_ENV==='production'||env.RATE_LIMIT_STORE==='postgres'?new PostgresRateLimitStore('recovery'):undefined});
