@@ -15,13 +15,13 @@ Os 20 itens da lista *"20 coisas para o Claude antes de lançar seu app"*, verif
 | 9 | Proteger cookies | ✅ | `HttpOnly`, `Secure`, prefixo `__Host-`, `SameSite=strict` (painel) e `lax` (loja), mais token CSRF com verificação de origem. |
 | 10 | Hash nas senhas | ✅ | scrypt (N=32768) com sal, comparação em tempo constante e hash fictício para contas que não existem (não revela quais e-mails existem). |
 | 11 | Rate limit | ✅ + 🔧 | Limites guardados no PostgreSQL (valem entre todas as cópias da função): site 300/15 min, login e cadastro 5–10/15 min, checkout, pedidos e recuperação, além do bloqueio progressivo de login por rede e por conta. 🔧 **Novos:** aviso de pagamento (webhook) 600/15 min e tarefas automáticas 60/15 min. |
-| 12 | Bot protection | ⚠️ parcial | Há rate limit, bloqueio progressivo de login e respostas iguais para e-mails que existem e que não existem. **Falta** um desafio anti-robô (por exemplo, Cloudflare Turnstile, gratuito) no cadastro e no "esqueci a senha". Recomendado antes de divulgar muito a loja. |
+| 12 | Bot protection | ✅ + 🔧 | Rate limit, bloqueio progressivo de login e respostas iguais para e-mails que existem e que não existem. 🔧 **Novo (14/11):** desafio anti-robô **Cloudflare Turnstile** (gratuito) no cadastro, no "esqueci a senha" da cliente e do painel e no pedido de ativação. O servidor confere cada token direto na Cloudflare (uso único, formulário certo) e recusa se a Cloudflare não responder. Liga só quando as duas chaves estão no Netlify. |
 | 13 | Queries parametrizadas | ✅ | Todas as consultas usam `$1, $2…`. Os poucos trechos SQL montados no código são constantes internas, nunca dados do usuário. |
 | 14 | Validação dos inputs | ✅ | `zod` em corpo, parâmetros e consultas: formatos, tamanhos máximos, CEP, e-mail, valores em centavos. Corpo JSON limitado a 100 KB. |
 | 15 | Evitar vazamento de conteúdo | ✅ | Erros genéricos para o usuário (sem pilha nem mensagem interna em produção), respostas sem hashes nem tokens (testado), páginas do painel com `noindex` e `robots.txt` bloqueando as áreas privadas. |
 | 16 | Restringir uploads | ✅ | Só JPEG, PNG e WebP, com checagem dos bytes reais do arquivo (*magic bytes*), até 4–5 MB, só OWNER e MANAGER e confirmação direto na Cloudinary antes de aceitar. |
 | 17 | Limitar respostas de API | ✅ | Paginação com máximos (48 peças, 24 cursos, 50 no painel) e `LIMIT` nas consultas internas. |
-| 18 | Security headers | ✅ | CSP restritiva (`script-src 'self'`, `frame-ancestors 'none'`), HSTS com subdomínios, `nosniff`, `Referrer-Policy` e `Permissions-Policy`, conferidos no site no ar. |
+| 18 | Security headers | ✅ | CSP restritiva (`script-src 'self'` mais apenas `challenges.cloudflare.com` para o anti-robô, `frame-ancestors 'none'`), HSTS com subdomínios, `nosniff`, `Referrer-Policy` e `Permissions-Policy`, conferidos no site no ar. |
 | 19 | Forçar HTTPS | ✅ | `http://` → `https://` (301/308), HSTS de 1 ano e certificado automático no Netlify. |
 | 20 | Scan de dependências | ✅ + 🔧 | Dependabot semanal, `.npmrc` sem scripts de instalação, assinaturas verificadas e lockfile só do registro oficial. 🔧 **Novo:** o CI falha se houver vulnerabilidade **alta ou crítica** em dependência de produção (`npm audit --omit=dev`). Hoje: **0**. |
 
@@ -34,9 +34,10 @@ Os 20 itens da lista *"20 coisas para o Claude antes de lançar seu app"*, verif
   - ✅ O site usa um usuário com o **mínimo de permissões**. 🔧 Agora ele também **não consegue apagar nem reescrever** a auditoria, os movimentos de estoque e o histórico dos pedidos: se o site fosse invadido, os rastros ficariam.
   - ✅ Conexão só com TLS e senha forte, trocada nesta semana.
   - ⚠️ O Neon aceita conexões de qualquer endereço (*IP restrictions: None set*). Como o site roda em servidores do Netlify com IPs variáveis, restringir por IP não é viável no plano atual. Por isso a proteção fica na **senha forte, no TLS e no mínimo privilégio**.
-  - ⚠️ Confira no Neon que a **Data API** (menu do projeto) está **desligada**: ela exporia o banco por HTTP.
+  - ✅ **Data API do Neon:** conferida pelo próprio banco em 14/11, sem nenhum papel (`authenticator`, `anonymous`, `authenticated`), esquema ou permissão dela. O banco não fica exposto por HTTP.
+  - ✅ Senha do dono do banco (`neondb_owner`) trocada em 14/11. Ela não fica guardada no site nem no Netlify; só é usada para rodar migrations.
 
 ## Pendências fora do código
-1. Neon: confirmar a **Data API desligada** e trocar a senha do `neondb_owner`.
-2. Anti-robô (Turnstile) no cadastro e no "esqueci a senha" antes de divulgar a loja.
+1. ~~Neon: confirmar a Data API desligada e trocar a senha do `neondb_owner`.~~ Feito em 14/11.
+2. Anti-robô: código pronto; falta cadastrar as chaves do Turnstile no Netlify.
 3. Backup externo do banco.

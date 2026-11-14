@@ -49,8 +49,11 @@ export function inspectAdminInvite(token, signal) {
 export function acceptAdminInvite(token, password, signal) {
   return request("/admin/invites/accept", { signal, method: "POST", body: { token, password } });
 }
-export function requestAdminPasswordReset(email, signal) {
-  return request("/admin/auth/forgot", { signal, method: "POST", body: { email } });
+// Anti-robot (Cloudflare Turnstile) token, sent only when the form produced one.
+const humanHeaders = (token) => (token ? { "X-Turnstile-Token": token } : {});
+
+export function requestAdminPasswordReset(email, signal, humanToken) {
+  return request("/admin/auth/forgot", { signal, method: "POST", body: { email }, headers: humanHeaders(humanToken) });
 }
 export function resetAdminPassword(token, password, signal) {
   return request("/admin/auth/reset", { signal, method: "POST", body: { token, password } });
@@ -168,11 +171,12 @@ export function getCourse(slug, signal) {
   return request(`/courses/${encodeURIComponent(slug)}`, { signal });
 }
 
-export function customerRegister(credentials, signal) {
+export function customerRegister(credentials, signal, humanToken) {
   return request("/customers/auth/register", {
     signal,
     method: "POST",
     body: credentials,
+    headers: humanHeaders(humanToken),
   });
 }
 
@@ -184,11 +188,12 @@ export function customerLogin(credentials, signal) {
   });
 }
 
-export function customerForgot(credentials, signal) {
+export function customerForgot(credentials, signal, humanToken) {
   return request("/customers/auth/forgot", {
     signal,
     method: "POST",
     body: credentials,
+    headers: humanHeaders(humanToken),
   });
 }
 
@@ -203,8 +208,8 @@ export function customerReset(credentials, signal) {
 export function customerMe(signal) {
   return request("/customers/me", { signal });
 }
-export function customerRequestActivation(credentials, signal) {
-  return request('/customers/auth/activation/request', { signal, method: 'POST', body: credentials });
+export function customerRequestActivation(credentials, signal, humanToken) {
+  return request('/customers/auth/activation/request', { signal, method: 'POST', body: credentials, headers: humanHeaders(humanToken) });
 }
 export function customerActivate(credentials, signal) {
   return request('/customers/auth/activation/confirm', { signal, method: 'POST', body: credentials });

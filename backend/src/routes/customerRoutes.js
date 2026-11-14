@@ -26,6 +26,7 @@ import {
 import { sensitiveNoStore } from "../middlewares/adminSecurity.js";
 import { validateRequest } from "../middlewares/validateRequest.js";
 import { customerAuthRateLimit, customerRegistrationRateLimit, customerRecoveryRateLimit } from "../security/httpSecurity.js";
+import { requireHuman } from "../security/turnstile.js";
 import {
   customerAddressSchema,
   customerForgotSchema,
@@ -46,6 +47,7 @@ customerRouter.post(
   "/auth/register",
   customerRegistrationRateLimit,
   validateRequest(customerRegisterSchema, "body"),
+  requireHuman("register"),
   register,
 );
 customerRouter.post(
@@ -58,6 +60,7 @@ customerRouter.post(
   "/auth/forgot",
   customerRecoveryRateLimit,
   validateRequest(customerForgotSchema, "body"),
+  requireHuman("forgot"),
   forgot,
 );
 customerRouter.post(
@@ -66,7 +69,7 @@ customerRouter.post(
   validateRequest(customerResetSchema, "body"),
   reset,
 );
-customerRouter.post('/auth/activation/request', customerRecoveryRateLimit, validateRequest(customerActivationRequestSchema, 'body'), requestActivation);
+customerRouter.post('/auth/activation/request', customerRecoveryRateLimit, validateRequest(customerActivationRequestSchema, 'body'), requireHuman('activation'), requestActivation);
 customerRouter.post('/auth/activation/confirm', customerAuthRateLimit, validateRequest(customerActivationSchema, 'body'), activate);
 customerRouter.use(requireCustomer);
 customerRouter.get("/me", me);

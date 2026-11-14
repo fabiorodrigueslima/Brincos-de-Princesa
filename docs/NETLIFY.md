@@ -54,6 +54,8 @@ Em **Project configuration → Environment variables → Add a variable**. Copie
 | `CLOUDINARY_API_KEY` 🔒 | o mesmo da Vercel |
 | `CLOUDINARY_API_SECRET` 🔒 | o mesmo da Vercel |
 
+**Anti-robô (Cloudflare Turnstile, opcional):** `TURNSTILE_SITE_KEY` (pública) e `TURNSTILE_SECRET_KEY` 🔒, criadas em *Cloudflare → Turnstile → Add widget* com os domínios `brincosdeprincesa.com.br` e `www.brincosdeprincesa.com.br`. O desafio só liga quando **as duas** existem; sem elas, os formulários funcionam como antes. Como toda variável do Netlify, ela só vale a partir do **próximo deploy** (a página lê a chave pública pela API, então não é preciso mudar nada no site).
+
 `NODE_ENV` e `TRUST_PROXY` **não** precisam ser cadastradas: a função já usa `production` e `1`.
 
 A Vercel não deixa ler os valores marcados como *Sensitive* (`DATABASE_URL` e Cloudinary). Se você não os tiver guardados:

@@ -100,6 +100,10 @@ const schema = z
     EMAIL_REPLY_TO: z.string().trim().email().max(254).optional(),
     EMAIL_WEBHOOK_URL: z.string().url().optional(),
     EMAIL_WEBHOOK_TOKEN: z.string().min(1).optional(),
+    // Cloudflare Turnstile (anti-robot). Optional and never required at boot: the check only
+    // runs when both keys are set (security/turnstile.js).
+    TURNSTILE_SITE_KEY: z.string().max(200).optional(),
+    TURNSTILE_SECRET_KEY: z.string().max(200).optional(),
     // Store inbox for operational alerts (payment incidents, LGPD deadlines).
     OPS_ALERT_EMAIL: z.string().trim().email().max(254).optional(),
     STORAGE_PROVIDER: z

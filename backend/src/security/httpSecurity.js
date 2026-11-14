@@ -30,6 +30,7 @@ export const corsPolicy = cors({
     "X-Request-Id",
     "X-Order-Token",
     "Idempotency-Key",
+    "X-Turnstile-Token",
   ],
   maxAge: 600,
 });

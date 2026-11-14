@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { env } from '../config/env.js';
+import { turnstile } from '../security/turnstile.js';
 import { healthRouter } from "./healthRoutes.js";
 import { getReadiness } from "../controllers/healthController.js";
 import { catalogRouter } from "./catalogRoutes.js";
@@ -15,7 +16,8 @@ import { customerRouter } from "./customerRoutes.js";
 export const apiRouter = Router();
 apiRouter.get('/storefront', (_req, res) => {
   res.setHeader('Cache-Control', 'no-store');
-  res.json({ data: { mode: env.SITE_MODE } });
+  // The site key is public by design (Cloudflare puts it in the page); null while Turnstile is off.
+  res.json({ data: { mode: env.SITE_MODE, turnstileSiteKey: turnstile.siteKey } });
 });
 apiRouter.use("/health", healthRouter);
 apiRouter.get("/ready", getReadiness);

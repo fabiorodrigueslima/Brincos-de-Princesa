@@ -5,6 +5,7 @@ import { forgotPassword, login, logout, me, resetPassword } from "../controllers
 import { validateRequest } from "../middlewares/validateRequest.js";
 import { requireAdmin, requireCsrf, sensitiveNoStore } from "../middlewares/adminSecurity.js";
 import { adminLoginRateLimit } from "../security/httpSecurity.js";
+import { requireHuman } from "../security/turnstile.js";
 import { adminForgotSchema, adminLoginSchema, adminResetSchema, paymentMethodsSchema } from "../validators/adminValidators.js";
 import { disconnectMercadoPago, mercadoPagoCallback, paymentSettings, startMercadoPagoConnection, updatePaymentMethods } from "../controllers/adminPaymentController.js";
 import { requireRole } from "../middlewares/adminSecurity.js";
@@ -85,7 +86,7 @@ adminRouter.post("/auth/logout", requireAdmin, requireCsrf, logout);
 // (SameSite=strict) does not come along, so the single-use state identifies who connected.
 adminRouter.get("/payments/mercado-pago/callback", adminLoginRateLimit, mercadoPagoCallback);
 // Password recovery works without a session; it shares the login rate limit.
-adminRouter.post("/auth/forgot", adminLoginRateLimit, validateRequest(adminForgotSchema, "body"), forgotPassword);
+adminRouter.post("/auth/forgot", adminLoginRateLimit, validateRequest(adminForgotSchema, "body"), requireHuman("admin-forgot"), forgotPassword);
 adminRouter.post("/auth/reset", adminLoginRateLimit, validateRequest(adminResetSchema, "body"), resetPassword);
 // Invite links work without a session; they share the login rate limit.
 adminRouter.post("/invites/inspect", adminLoginRateLimit, validateRequest(inviteTokenSchema, "body"), inspectInvite);

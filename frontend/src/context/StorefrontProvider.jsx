@@ -7,7 +7,7 @@ export function StorefrontProvider({ children }) {
   useEffect(() => {
     const controller = new AbortController();
     getStorefront(controller.signal).then(({ data }) => {
-      if (!controller.signal.aborted) setState({ mode: data.mode === 'commerce' ? 'commerce' : 'catalog', loading: false });
+      if (!controller.signal.aborted) setState({ mode: data.mode === 'commerce' ? 'commerce' : 'catalog', turnstileSiteKey: typeof data.turnstileSiteKey === 'string' && data.turnstileSiteKey ? data.turnstileSiteKey : null, loading: false });
     }).catch(() => {
       if (!controller.signal.aborted) setState({ mode: null, loading: false });
     });
