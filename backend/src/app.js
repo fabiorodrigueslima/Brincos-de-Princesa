@@ -26,7 +26,7 @@ if (env.STORAGE_PROVIDER === 'local' && env.NODE_ENV !== 'production') app.use('
 app.use('/api/internal/jobs', jobsRateLimit, createJobRouter())
 app.use('/api/v1/webhooks', webhookRateLimit, webhookRouter)
 app.use('/api/v1', publicRateLimit, apiRouter)
-// Served at the site root through a Vercel rewrite, so search engines find it at /sitemap.xml.
+// Served at the site root through a Netlify redirect, so search engines find it at /sitemap.xml.
 app.get('/sitemap.xml', publicRateLimit, async (_req, res, next) => {
   try {
     const xml = await sitemapService.build(env.PUBLIC_FRONTEND_URL ?? 'http://localhost:5173')
@@ -34,7 +34,7 @@ app.get('/sitemap.xml', publicRateLimit, async (_req, res, next) => {
     res.type('application/xml').send(xml)
   } catch (error) { next(error) }
 })
-// Only link-preview robots reach this (Vercel routes them by user-agent): see sharePreviewService.
+// Only link-preview robots reach this (the Netlify edge function routes them by user-agent): see sharePreviewService.
 app.get('/produto/:slug', publicRateLimit, async (req, res, next) => {
   try {
     const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(req.params.slug) && req.params.slug.length <= 180 ? req.params.slug : ''

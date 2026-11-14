@@ -4,7 +4,7 @@ Escopo atual: primeira publicação somente do catálogo e painel, com SITE_MODE
 
 Status local: pronto para homologação. Marcar somente com evidência do ambiente correspondente; verificações locais não significam que o serviço externo foi homologado.
 
-- [ ] Plano Vercel com Services e cron de frequência compatível
+- [ ] Netlify Free (300 créditos/mês; cada deploy gasta 15) e tarefas automáticas no cron-job.org
 - [x] Banco gerenciado criado, TLS verificado e pool inicial de 3 conexões validado
 - [x] Provedor Neon escolhido pelo responsável
 - [x] Backup local custom, schema/dados e hashes gerados fora do projeto
@@ -27,7 +27,7 @@ Status local: pronto para homologação. Marcar somente com evidência do ambien
 - [ ] Cloudinary produção, quota, upload de 5 MiB e exclusão/invalidação testados
 - [ ] Serviço de e-mail implementa os quatro templates e deduplicação
 - [ ] Domínio definitivo e HTTPS ativos
-- [ ] Deep links SPA e prioridade da API confirmados no edge Vercel
+- [ ] Deep links SPA e prioridade da API confirmados no Netlify
 - [ ] CSP, cookies Secure/HttpOnly/SameSite e CSRF verificados no navegador
 - [ ] Cron autenticado ativo; chamada sem segredo recusada
 - [x] Admin inicial OWNER criado; senha aleatória verificada e salva em arquivo privado

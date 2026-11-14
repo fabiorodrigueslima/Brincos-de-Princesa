@@ -1,3 +1,5 @@
+> ⚠️ **Guia antigo, da época da Vercel.** Desde 14/11/2026 o site roda no **Netlify**: use [docs/NETLIFY.md](docs/NETLIFY.md). As partes sobre banco, migrations e segurança continuam valendo.
+
 # Deploy — Brinco de Princesa
 
 Estado: preparado para homologação. Nenhum deploy, push, pagamento real ou alteração de banco de produção foi executado nesta preparação. Use o checklist antes da abertura comercial.

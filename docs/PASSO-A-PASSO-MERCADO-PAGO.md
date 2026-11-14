@@ -27,11 +27,11 @@ Dentro da aplicação há dois tipos de credencial:
 | Tipo | Começa com | Para quê | Onde vai |
 |---|---|---|---|
 | **Teste** | `TEST-` ou é de um *usuário de teste* | Testar com pagamentos de mentira | Só no `.env` do computador |
-| **Produção** | `APP_USR-` | Receber dinheiro de verdade | Só na Vercel |
+| **Produção** | `APP_USR-` | Receber dinheiro de verdade | Só no Netlify |
 
 Do site, só usamos o **Access Token**. *Public Key*, *Client ID* e *Client Secret* **não são usados**.
 
-1. **Credenciais de produção**: o Mercado Pago pede para ativar. Informe o ramo (acessórios/joias) e o site `https://www.brincosdeprincesa.com.br`. Depois copie o **Access Token** e cole na Vercel (Parte 3).
+1. **Credenciais de produção**: o Mercado Pago pede para ativar. Informe o ramo (acessórios/joias) e o site `https://www.brincosdeprincesa.com.br`. Depois copie o **Access Token** e cole no Netlify (Parte 3).
 2. **Credenciais de teste**: copie o **Access Token** de teste e cole no `backend/.env` do computador, na linha `MERCADO_PAGO_ACCESS_TOKEN=` (tire o `# ` do começo da linha).
 
 ## Parte 3: cadastrar o aviso de pagamento (webhook)
@@ -46,11 +46,11 @@ Do site, só usamos o **Access Token**. *Public Key*, *Client ID* e *Client Secr
    ```
 
 3. Em eventos, marque só **Pagamentos**.
-4. Salve. Aparece uma **Assinatura secreta**, um código longo de cerca de 64 caracteres. Copie e cole na Vercel.
+4. Salve. Aparece uma **Assinatura secreta**, um código longo de cerca de 64 caracteres. Copie e cole no Netlify.
 
 **Observação:** o botão de *testar/simular* notificação vai dar erro enquanto o site estiver em modo catálogo. É normal: o site recusa pagamentos de propósito até a loja abrir.
 
-### Onde colar na Vercel
+### Onde colar no Netlify
 
 Projeto do site → **Settings** → **Environment Variables** → **Add New**. Em cada uma, marque **Sensitive** e o ambiente **Production**:
 

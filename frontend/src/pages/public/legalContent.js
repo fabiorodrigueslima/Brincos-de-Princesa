@@ -1,7 +1,7 @@
 import { contact, sellerLocation, store } from "../../config/contact.js";
 
 // Each mode has its own version: the texts describe how buying actually works.
-export const UPDATED_AT = { catalog: "2 de novembro de 2026", commerce: "12 de novembro de 2026" };
+export const UPDATED_AT = { catalog: "2 de novembro de 2026", commerce: "14 de novembro de 2026" };
 export const seller = `${store.legalName}, CNPJ ${store.cnpj}, ${sellerLocation()}`;
 
 // Texto de cada seção: uma string ou uma lista de parágrafos.
@@ -47,7 +47,7 @@ export function legalContent(commerce) {
           "Com quem compartilhamos",
           commerce
             ? [
-                "Somente com quem é necessário para atender você: o Mercado Pago (pagamento), os Correios ou a transportadora (entrega), e os serviços que fazem o site funcionar: Vercel (hospedagem), Neon (banco de dados), Cloudinary (fotos das peças) e Resend (envio dos e-mails do pedido).",
+                "Somente com quem é necessário para atender você: o Mercado Pago (pagamento), os Correios ou a transportadora (entrega), e os serviços que fazem o site funcionar: Netlify (hospedagem), Neon (banco de dados), Cloudinary (fotos das peças), Resend (envio dos e-mails do pedido), Cloudflare (verificação anti-robô nos formulários de cadastro e de recuperação de senha) e GitHub (cópia de segurança do banco de dados, guardada criptografada).",
                 "Alguns desses serviços guardam dados fora do Brasil, com as garantias previstas na LGPD. Não vendemos nem alugamos dados pessoais.",
               ]
             : "Somente com quem é necessário para atender você: a empresa de pagamento escolhida (por exemplo, Mercado Pago), a transportadora ou os Correios para a entrega, e os serviços que hospedam o site e guardam as fotos das peças. Não vendemos nem alugamos dados pessoais.",

@@ -1,4 +1,3 @@
-import { attachDatabasePool } from '@vercel/functions';
 import pg from "pg";
 import { env } from "./env.js";
 
@@ -15,8 +14,6 @@ const pool = env.DATABASE_URL
       ssl: env.DB_SSL ? { rejectUnauthorized: true } : false,
     })
   : null;
-
-if (pool && env.VERCEL) attachDatabasePool(pool);
 
 pool?.on("error", (error) => {
   console.error({ event: "DATABASE_POOL_ERROR", errorName: error.name });

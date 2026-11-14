@@ -2,7 +2,7 @@
 
 O carrinho, o checkout e o pagamento já estão programados e testados. Para a loja vender sozinha, faltam **contas e configurações**, todas feitas fora do código. Siga na ordem. Nada muda para as clientes até a **Etapa 6**.
 
-> **Onde ficam as configurações:** Vercel → projeto do site → **Settings** → **Environment Variables**.
+> **Onde ficam as configurações:** Netlify → projeto do site → **Project configuration** → **Environment variables**. Depois de mudar, faça um novo deploy (**Deploys → Trigger deploy**) para valerem.
 > Em cada variável, escolha o ambiente **Production**. Marque **Sensitive** nas que forem segredo (🔒).
 > Depois de mudar variáveis, faça **Redeploy** (aba Deployments → ⋯ → Redeploy) para valerem.
 
@@ -10,7 +10,7 @@ O carrinho, o checkout e o pagamento já estão programados e testados. Para a l
 
 ## Etapa 1: Mercado Pago (pagamentos)
 
-Siga o guia [`PASSO-A-PASSO-MERCADO-PAGO.md`](PASSO-A-PASSO-MERCADO-PAGO.md) com a Neide. No fim, a Vercel deve ter:
+Siga o guia [`PASSO-A-PASSO-MERCADO-PAGO.md`](PASSO-A-PASSO-MERCADO-PAGO.md) com a Neide. No fim, o Netlify deve ter:
 
 | Variável | Valor |
 |---|---|
@@ -57,7 +57,7 @@ São os e-mails de **pedido recebido**, **pagamento confirmado**, **recuperaçã
 O site precisa ser "chamado" de tempos em tempos para enviar os e-mails da fila e liberar peças de pedidos não pagos.
 
 1. Crie uma senha longa para as tarefas: use um gerador de senhas com **40 caracteres ou mais**, só letras e números. Guarde num lugar seguro.
-2. Na Vercel, crie `CRON_SECRET` 🔒 com essa senha.
+2. No Netlify, crie `CRON_SECRET` 🔒 com essa senha.
 3. Crie uma conta grátis em **https://cron-job.org** e crie **2 tarefas** (*Create cronjob*):
 
 | Tarefa | URL | Frequência |
@@ -73,7 +73,7 @@ Enquanto o site estiver em modo catálogo, essas tarefas respondem "503". **É n
 
 ## Etapa 5: trocar para o modo de vendas
 
-1. Na Vercel, mude `SITE_MODE` de `catalog` para `commerce`.
+1. No Netlify, mude `SITE_MODE` de `catalog` para `commerce`, **por último**, depois de todas as outras configurações (senão a API não sobe).
 2. Faça **Redeploy**.
 3. Abra o site. O topo deve mostrar **Carrinho**, e as peças, o botão **Adicionar ao carrinho**.
 
