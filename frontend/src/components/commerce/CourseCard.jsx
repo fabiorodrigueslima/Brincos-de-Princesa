@@ -19,6 +19,11 @@ export function CourseCard({ course }) {
           <Link to={`/cursos/${course.slug}`}>{course.name}</Link>
         </h2>
         {course.summary && <p>{course.summary}</p>}
+        {(course.workload || course.certificate) && (
+          <p className="course-card-facts">
+            {[course.workload, course.certificate && "Com certificado"].filter(Boolean).join(" · ")}
+          </p>
+        )}
         <Link className="text-link" to={`/cursos/${course.slug}`}>
           Conhecer curso <ArrowIcon />
         </Link>

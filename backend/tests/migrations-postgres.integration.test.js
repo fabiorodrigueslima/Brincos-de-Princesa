@@ -84,6 +84,7 @@ describe("PostgreSQL migrations", () => {
       "022_admin_password_reset.sql",
       "023_payment_connection.sql",
       "024_runtime_least_privilege.sql",
+      "025_course_admin.sql",
     ]);
     expect(first.pending).toBe(0);
     expect(second.applied).toEqual([]);
@@ -112,6 +113,7 @@ describe("PostgreSQL migrations", () => {
       "022_admin_password_reset.sql",
       "023_payment_connection.sql",
       "024_runtime_least_privilege.sql",
+      "025_course_admin.sql",
     ]);
     expect(recorded.rows[0]).toMatchObject({ version: 1, name: "baseline" });
     expect(recorded.rows[0].checksum.trim()).toMatch(/^[a-f0-9]{64}$/);

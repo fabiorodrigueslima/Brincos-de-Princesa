@@ -258,9 +258,22 @@ export const adminRepository = {
   async courses() {
     return (
       await query(
-        `SELECT c.id,c.nome,c.slug,c.status,c.destaque,c.publicado_em,c.atualizado_em,count(s.id)::integer sessoes FROM app.cursos c LEFT JOIN app.curso_sessoes s ON s.curso_id=c.id GROUP BY c.id ORDER BY c.atualizado_em DESC LIMIT 100`,
+        `SELECT c.id,c.nome,c.slug,c.resumo,c.descricao,c.carga_horaria,c.certificado,c.imagem_url,c.imagem_alt,c.status,c.destaque,c.publicado_em,c.atualizado_em,count(s.id)::integer sessoes FROM app.cursos c LEFT JOIN app.curso_sessoes s ON s.curso_id=c.id GROUP BY c.id ORDER BY c.atualizado_em DESC LIMIT 100`,
       )
     ).rows;
+  },
+  // A course goes live with status PUBLISHED; the first publication date is kept afterwards.
+  async createCourse(value) {
+    return (await query({ text: `INSERT INTO app.cursos(nome,slug,resumo,descricao,carga_horaria,certificado,status,destaque,publicado_em)
+      VALUES($1,$2,$3,$4,$5,$6,$7::varchar,$8,CASE WHEN $7::varchar='PUBLISHED' THEN now() ELSE NULL END) RETURNING id`,
+      values: [value.name,value.slug,value.summary,value.description,value.workload,value.certificate,value.status,value.featured] })).rows[0];
+  },
+  async updateCourse(id, value) {
+    const result = await query({ text: `UPDATE app.cursos SET nome=$1,slug=$2,resumo=$3,descricao=$4,carga_horaria=$5,certificado=$6,status=$7::varchar,destaque=$8,
+      publicado_em=CASE WHEN $7::varchar='PUBLISHED' THEN COALESCE(publicado_em,now()) ELSE publicado_em END WHERE id=$9 RETURNING id`,
+      values: [value.name,value.slug,value.summary,value.description,value.workload,value.certificate,value.status,value.featured,id] });
+    if (!result.rowCount) throw new AppError(404, "COURSE_NOT_FOUND", "Curso não encontrado.");
+    return result.rows[0];
   },
   async categories() {
     return (

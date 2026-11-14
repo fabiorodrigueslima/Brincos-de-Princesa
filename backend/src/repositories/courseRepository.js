@@ -7,7 +7,7 @@ export function createCourseRepository(dbQuery = query) {
         "SELECT count(*)::integer total FROM app.cursos WHERE status='PUBLISHED' AND publicado_em <= now()",
       );
       const result = await dbQuery({
-        text: `SELECT id,nome,slug,resumo,imagem_url,imagem_alt,destaque,publicado_em
+        text: `SELECT id,nome,slug,resumo,carga_horaria,certificado,imagem_url,imagem_alt,destaque,publicado_em
                  FROM app.cursos WHERE status='PUBLISHED' AND publicado_em <= now()
                 ORDER BY destaque DESC,publicado_em DESC,id DESC LIMIT $1 OFFSET $2`,
         values: [limit, (page - 1) * limit],
@@ -16,7 +16,7 @@ export function createCourseRepository(dbQuery = query) {
     },
     async findBySlug(slug) {
       const course = await dbQuery({
-        text: `SELECT id,nome,slug,resumo,descricao,imagem_url,imagem_alt,destaque,publicado_em
+        text: `SELECT id,nome,slug,resumo,descricao,carga_horaria,certificado,imagem_url,imagem_alt,destaque,publicado_em
                  FROM app.cursos WHERE slug=$1 AND status='PUBLISHED' AND publicado_em <= now()`,
         values: [slug],
       });

@@ -1,7 +1,7 @@
 import { courseRepository } from '../repositories/courseRepository.js'
 import { AppError } from '../utils/AppError.js'
 
-const courseDto = (row) => ({ id: row.id, name: row.nome, slug: row.slug, summary: row.resumo, description: row.descricao, featured: row.destaque, publishedAt: row.publicado_em, image: row.imagem_url ? { url: row.imagem_url, alt: row.imagem_alt || row.nome } : null })
+const courseDto = (row) => ({ id: row.id, name: row.nome, slug: row.slug, summary: row.resumo, description: row.descricao, workload: row.carga_horaria || null, certificate: Boolean(row.certificado), featured: row.destaque, publishedAt: row.publicado_em, image: row.imagem_url ? { url: row.imagem_url, alt: row.imagem_alt || row.nome } : null })
 
 export function createCourseService(repository = courseRepository) {
   return {
