@@ -5,6 +5,7 @@ import { ProductEditor } from './ProductEditor.jsx'
 import { SettingsPanel } from './SettingsPanel.jsx'
 import { PaymentsPanel } from './PaymentsPanel.jsx'
 import { TeamPanel } from './TeamPanel.jsx'
+import { CoursesPanel } from './CoursesPanel.jsx'
 import { productStatusLabel, roleLabel, slugify, toPrice } from './adminFormat.js'
 import { PageMeta } from '../../components/common/PageMeta.jsx'
 import { adminLogin, adminLogout, adminMe, getAdminResource, mutateAdminResource } from '../../services/api.js'
@@ -50,6 +51,7 @@ function Resource({ section, csrfToken, userId, role }) {
   if(section==='team')return <TeamPanel csrfToken={csrfToken} currentUserId={userId}/>
   if(section==='payment-incidents')return <PaymentIncidents csrfToken={csrfToken}/>
   if(section==='privacy-requests')return <PrivacyRequests csrfToken={csrfToken}/>
+  if(section==='courses')return <CoursesPanel csrfToken={csrfToken} canEdit={role==='OWNER'||role==='MANAGER'}/>
   return <ResourceList key={section} section={section} csrfToken={csrfToken}/>
 }
 

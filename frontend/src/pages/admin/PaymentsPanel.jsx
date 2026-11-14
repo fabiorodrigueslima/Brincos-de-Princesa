@@ -14,6 +14,21 @@ const methodLabels = [
 ]
 const date = (value) => (value ? new Date(value).toLocaleDateString('pt-BR') : '—')
 
+// Plain-language guide for connecting the store owner's own Mercado Pago account.
+function ConnectGuide({ open }) {
+  return <details className="admin-guide" open={open}>
+    <summary>Passo a passo: como conectar o Mercado Pago</summary>
+    <ol>
+      <li><strong>Antes de tudo:</strong> neste mesmo navegador, abra <strong>mercadopago.com.br</strong> e confira que está entrando na <strong>sua</strong> conta, a que vai receber o dinheiro das vendas. Se outra conta estiver aberta, saia dela primeiro.</li>
+      <li>Volte para esta tela e clique em <strong>“Conectar Mercado Pago”</strong>.</li>
+      <li>O Mercado Pago abre e pergunta se você autoriza a loja. Confira o nome da conta e clique em <strong>“Autorizar”</strong> (ou “Permitir”).</li>
+      <li>Você volta para cá sozinha e aparece <strong>“Mercado Pago conectado”</strong>.</li>
+      <li>Em “Formas de pagamento aceitas”, marque <strong>Pix, cartão de crédito, cartão de débito e boleto</strong> (as que quiser), escolha as parcelas e clique em <strong>“Salvar formas de pagamento”</strong>.</li>
+    </ol>
+    <p>O dinheiro das vendas cai direto na sua conta do Mercado Pago. Nenhuma senha fica guardada no site. A autorização vale 6 meses e é renovada sozinha; se aparecer um aviso de vencimento, é só clicar em “Conectar de novo”. Nunca passe a senha do Mercado Pago para ninguém, nem para o desenvolvedor.</p>
+  </details>
+}
+
 // "Pagamentos": the store owner connects her own Mercado Pago account and chooses how
 // customers can pay. No credential is typed or copied here.
 export function PaymentsPanel({ csrfToken }) {
@@ -64,6 +79,7 @@ export function PaymentsPanel({ csrfToken }) {
 
   return <section className="admin-settings admin-payments">
     <h2>Pagamentos</h2>
+    {connection.appConfigured && <ConnectGuide open={!connection.connected} />}
     {!connection.appConfigured
       ? <p className="admin-note">A conexão com o Mercado Pago ainda não foi preparada pelo desenvolvedor do site.</p>
       : connection.connected

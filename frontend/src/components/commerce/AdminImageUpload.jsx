@@ -21,7 +21,8 @@ async function prepareImage(file) {
   return new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
 }
 
-export function AdminImageUpload({ productId, csrfToken, onUploaded, defaultAlt = '' }) {
+// A product photo (productId) or a course cover (courseId, one photo that replaces the last).
+export function AdminImageUpload({ productId, courseId, csrfToken, onUploaded, defaultAlt = '', buttonLabel = 'Enviar foto' }) {
   const [message,setMessage] = useState('');
   const [busy,setBusy] = useState(false);
   async function submit(event) {
@@ -34,7 +35,8 @@ export function AdminImageUpload({ productId, csrfToken, onUploaded, defaultAlt 
       const file = await prepareImage(original);
       if (file.size > MAX_BYTES) throw new Error('A foto continua maior que 5 MB. Tente outra foto.');
       setMessage('Enviando a foto…');
-      const { data } = await mutateAdminResource('images/sign','POST',{ productId:Number(productId), mime:file.type, bytes:file.size, alt:form.elements.alt.value, primary:form.elements.primary.checked },csrfToken);
+      const target = courseId ? { courseId:Number(courseId) } : { productId:Number(productId), primary:form.elements.primary.checked };
+      const { data } = await mutateAdminResource('images/sign','POST',{ ...target, mime:file.type, bytes:file.size, alt:form.elements.alt.value },csrfToken);
       const body = new FormData();
       for (const [key,value] of Object.entries(data.fields)) body.append(key,String(value));
       body.append('file',file);
@@ -47,8 +49,8 @@ export function AdminImageUpload({ productId, csrfToken, onUploaded, defaultAlt 
   return <form onSubmit={submit}>
     <label>Foto<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required /></label>
     <label>Descrição da foto (para quem usa leitor de tela)<input name="alt" minLength="2" maxLength="180" defaultValue={defaultAlt} placeholder="Ex.: Brinco dourado em formato de folha" required /></label>
-    <label><input name="primary" type="checkbox" />Usar como foto principal</label>
-    <button disabled={busy}>{busy ? 'Enviando…' : 'Enviar foto'}</button>
+    {!courseId && <label><input name="primary" type="checkbox" />Usar como foto principal</label>}
+    <button disabled={busy}>{busy ? 'Enviando…' : buttonLabel}</button>
     <p role="status">{message}</p>
   </form>;
 }
