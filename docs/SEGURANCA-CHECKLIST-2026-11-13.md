@@ -40,4 +40,4 @@ Os 20 itens da lista *"20 coisas para o Claude antes de lançar seu app"*, verif
 ## Pendências fora do código
 1. ~~Neon: confirmar a Data API desligada e trocar a senha do `neondb_owner`.~~ Feito em 14/11.
 2. Anti-robô: código pronto; falta cadastrar as chaves do Turnstile no Netlify.
-3. Backup externo do banco.
+3. ~~Backup externo do banco.~~ Cópia diária criptografada no GitHub Actions, com usuário só-leitura (`docs/BACKUP.md`).
