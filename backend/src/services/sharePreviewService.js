@@ -1,8 +1,8 @@
 import { catalogService } from './catalogService.js'
 
 // Link previews (WhatsApp, Facebook, Telegram...) read only the first HTML response and never run
-// the React app, so every product used to show the generic site card. Vercel sends just those
-// preview robots here (vercel.json, or netlify/edge-functions/share-preview.js on Netlify);
+// the React app, so every product used to show the generic site card. The Netlify edge function
+// (netlify/edge-functions/share-preview.js) sends just those preview robots here;
 // visitors and search engines keep getting the normal site.
 const SITE_NAME = 'Brinco de Princesa'
 const FALLBACK_IMAGE = '/brand/brinco-de-princesa-logo.png'

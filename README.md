@@ -1,6 +1,6 @@
 # Brinco de Princesa
 
-Preparação para Vercel Services: consulte [DEPLOY.md](DEPLOY.md), [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) e o [relatório técnico](docs/PRODUCTION-READINESS-2026-10-07.md). Node 24 e npm 11; instalação reproduzível com `npm ci` na raiz. Credenciais e infraestrutura reais ainda exigem homologação.
+Hospedagem: **Netlify** (guia em [docs/NETLIFY.md](docs/NETLIFY.md)); backup em [docs/BACKUP.md](docs/BACKUP.md). Consulte também [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md) e o [relatório técnico](docs/PRODUCTION-READINESS-2026-10-07.md). Node 24 e npm 11; instalação reproduzível com `npm ci` na raiz. Credenciais e infraestrutura reais ainda exigem homologação.
 
 > Fase 8: painel administrativo protegido disponível em `/admin`. Crie o primeiro proprietário com `npm run admin:create`. Consulte [`docs/PHASE-8-ADMIN.md`](docs/PHASE-8-ADMIN.md).
 

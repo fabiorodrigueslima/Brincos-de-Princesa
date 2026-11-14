@@ -1,6 +1,6 @@
 # Hospedagem no Netlify (plano grátis)
 
-O site sai da Vercel e vai para o **Netlify Free**, que permite uso comercial sem custo. O código da loja, o banco (Neon) e as fotos (Cloudinary) continuam os mesmos. O que muda é só a "embalagem" da hospedagem:
+O site saiu da Vercel e foi para o **Netlify Free**, que permite uso comercial sem custo. O código da loja, o banco (Neon) e as fotos (Cloudinary) continuam os mesmos. O que muda é só a "embalagem" da hospedagem:
 
 | Parte | Na Vercel | No Netlify |
 |---|---|---|
@@ -9,7 +9,7 @@ O site sai da Vercel e vai para o **Netlify Free**, que permite uso comercial se
 | Prévia da peça no WhatsApp | regra por *user-agent* no `vercel.json` | Edge Function `netlify/edge-functions/share-preview.js` |
 | Regras e cabeçalhos | `vercel.json` | `netlify.toml` |
 
-A Vercel fica de reserva até o domínio apontar para o Netlify e tudo estar conferido.
+**Migração concluída em 14/11/2026:** o domínio aponta para o Netlify, o projeto da Vercel foi apagado e os registros `_vercel` saíram do registro.br. Os passos abaixo ficam como histórico.
 
 ## ⚠️ Limite do plano grátis: 300 créditos por mês
 
@@ -82,8 +82,8 @@ A Vercel não deixa ler os valores marcados como *Sensitive* (`DATABASE_URL` e C
 
 ## Passo 5 — Desligar a Vercel (depois de alguns dias estável)
 
-Na Vercel: **Settings → Git → Disconnect** (para de publicar) e, mais tarde, **Delete Project**. Até lá, ela não atrapalha: o domínio já aponta para o Netlify.
+✅ Feito em 14/11/2026: projeto `brincos-de-princesa` apagado na Vercel (os outros projetos da conta não foram tocados) e registros TXT `_vercel` removidos.
 
 ## Ao ligar as vendas
 
-Siga o [passo a passo de vendas](PASSO-A-PASSO-LIGAR-VENDAS.md), cadastrando as variáveis **no Netlify** em vez da Vercel. Depois de mudar variáveis, faça **Deploys → Trigger deploy → Deploy site** para que passem a valer. As tarefas automáticas do cron-job.org usam as mesmas URLs.
+Siga o [passo a passo de vendas](PASSO-A-PASSO-LIGAR-VENDAS.md), cadastrando as variáveis **no Netlify**. Depois de mudar variáveis, faça **Deploys → Trigger deploy → Deploy site** para que passem a valer. As tarefas automáticas do cron-job.org usam as mesmas URLs.
