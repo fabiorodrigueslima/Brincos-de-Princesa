@@ -1,0 +1,55 @@
+name: Backup do banco
+
+# Cópia diária do banco (Neon) fora do Neon, criptografada antes de sair da máquina do GitHub.
+# Usa o usuário só-leitura brinco_backup. Guia de restauração: docs/BACKUP.md.
+on:
+  schedule:
+    - cron: '17 6 * * *' # todo dia às 03:17 (horário de Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup-banco
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Copiar e criptografar o banco
+        env:
+          NEON_BACKUP_URL: ${{ secrets.NEON_BACKUP_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "${NEON_BACKUP_URL:-}" ] || [ -z "${BACKUP_PASSPHRASE:-}" ]; then
+            echo "::error::Faltam os segredos NEON_BACKUP_URL e BACKUP_PASSPHRASE (veja docs/BACKUP.md)."; exit 1
+          fi
+          stamp="$(date -u +%Y-%m-%dT%H%MZ)"
+          mkdir -p out
+          # O Neon roda PostgreSQL 18; pg_dump 18 lê o 18 e anteriores. Só o esquema da loja (43 tabelas).
+          docker run --rm -e NEON_BACKUP_URL postgres:18-alpine \
+            sh -c 'pg_dump --dbname="$NEON_BACKUP_URL" --format=custom --compress=9 --schema=app --no-owner --no-privileges' > dump.bin
+          # Confere que a cópia abre e tem os dados das tabelas antes de guardar.
+          tables="$(docker run --rm -i postgres:18-alpine pg_restore --list < dump.bin | grep -c 'TABLE DATA app ')"
+          echo "Tabelas com dados na cópia: $tables"
+          if [ "$tables" -lt 40 ]; then echo "::error::Cópia incompleta ($tables tabelas)."; exit 1; fi
+          gpg --batch --yes --pinentry-mode loopback --symmetric --cipher-algo AES256 \
+            --passphrase-file <(printf '%s' "$BACKUP_PASSPHRASE") \
+            --output "out/brincos-$stamp.dump.gpg" dump.bin
+          shred -u dump.bin
+          ls -l out
+          echo "STAMP=$stamp" >> "$GITHUB_ENV"
+
+      - name: Guardar a cópia criptografada (30 dias)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: backup-banco-${{ env.STAMP }}
+          path: out/
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
